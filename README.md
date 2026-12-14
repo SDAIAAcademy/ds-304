@@ -61,22 +61,22 @@ Every lab is a notebook in `labs/`. Open it in Google Colab from the course page
 
 | | Session | Lab | File |
 |---|---|---|---|
-| 1.1 | Day 1 · Session 1 | Frame three requests | [`D1_1_write_horizon_error.ipynb`](labs/D1_1_write_horizon_error.ipynb) |
-| 1.2 | Day 1 · Session 2 | Three time scales | [`D1_2_plot_one_region.ipynb`](labs/D1_2_plot_one_region.ipynb) |
-| 1.3 | Day 1 · Session 3 | Decompose and measure strength | [`D1_3_decompose_regional_demand.ipynb`](labs/D1_3_decompose_regional_demand.ipynb) |
-| 1.4 | Day 1 · Session 4 | The benchmark floor (AI-off) | [`D1_4_backtest_naive_seasonal.ipynb`](labs/D1_4_backtest_naive_seasonal.ipynb) |
-| 2.1 | Day 2 · Session 1 | Exponential smoothing against the floor | [`D2_1_fit_exponential_smoothing.ipynb`](labs/D2_1_fit_exponential_smoothing.ipynb) |
-| 2.2 | Day 2 · Session 2 | A seasonal ARIMA with checked residuals | [`D2_2_fit_seasonal_arima.ipynb`](labs/D2_2_fit_seasonal_arima.ipynb) |
-| 2.3 | Day 2 · Session 3 | Weather and Hijri regressors | [`D2_3_add_temperature_hijri.ipynb`](labs/D2_3_add_temperature_hijri.ipynb) |
-| 2.4 | Day 2 · Session 4 | Interval coverage in the backtest | [`D2_4_measure_80_95.ipynb`](labs/D2_4_measure_80_95.ipynb) |
-| 3.1 | Day 3 · Session 1 | Feeders that add up to their region | [`D3_1_fit_per_feeder.ipynb`](labs/D3_1_fit_per_feeder.ipynb) |
-| 3.2 | Day 3 · Session 2 | One boosted model across feeders | [`D3_2_backtest_one_boosted.ipynb`](labs/D3_2_backtest_one_boosted.ipynb) |
-| 3.3 | Day 3 · Session 3 | A pretrained forecaster, zero-shot | [`D3_3_run_pretrained_forecaster.ipynb`](labs/D3_3_run_pretrained_forecaster.ipynb) |
-| 3.4 | Day 3 · Session 4 | The scorecard | [`D3_4_fill_scorecard_accuracy.ipynb`](labs/D3_4_fill_scorecard_accuracy.ipynb) |
-| 4.1 | Day 4 · Session 1 | Three leaks in a backtest | [`D4_1_find_three_seeded.ipynb`](labs/D4_1_find_three_seeded.ipynb) |
-| 4.2 | Day 4 · Session 2 | Feeders with eight weeks of history | [`D4_2_forecast_feeder_eight.ipynb`](labs/D4_2_forecast_feeder_eight.ipynb) |
-| 4.3 | Day 4 · Session 3 | Does the average beat the best? | [`D4_3_test_whether_average.ipynb`](labs/D4_3_test_whether_average.ipynb) |
-| 4.4 | Day 4 · Session 4 | Fan chart and planner's note | [`D4_4_draw_fan_chart.ipynb`](labs/D4_4_draw_fan_chart.ipynb) |
+| 1.1 | Day 1 · Session 1 | Frame three requests | [`D1_1_write_horizon_error.ipynb`](labs/D1_1_write_horizon_error.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_1_write_horizon_error.ipynb) |
+| 1.2 | Day 1 · Session 2 | Three time scales | [`D1_2_plot_one_region.ipynb`](labs/D1_2_plot_one_region.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_2_plot_one_region.ipynb) |
+| 1.3 | Day 1 · Session 3 | Decompose and measure strength | [`D1_3_decompose_regional_demand.ipynb`](labs/D1_3_decompose_regional_demand.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_3_decompose_regional_demand.ipynb) |
+| 1.4 | Day 1 · Session 4 | The benchmark floor (AI-off) | [`D1_4_backtest_naive_seasonal.ipynb`](labs/D1_4_backtest_naive_seasonal.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_4_backtest_naive_seasonal.ipynb) |
+| 2.1 | Day 2 · Session 1 | Exponential smoothing against the floor | [`D2_1_fit_exponential_smoothing.ipynb`](labs/D2_1_fit_exponential_smoothing.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_1_fit_exponential_smoothing.ipynb) |
+| 2.2 | Day 2 · Session 2 | A seasonal ARIMA with checked residuals | [`D2_2_fit_seasonal_arima.ipynb`](labs/D2_2_fit_seasonal_arima.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_2_fit_seasonal_arima.ipynb) |
+| 2.3 | Day 2 · Session 3 | Weather and Hijri regressors | [`D2_3_add_temperature_hijri.ipynb`](labs/D2_3_add_temperature_hijri.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_3_add_temperature_hijri.ipynb) |
+| 2.4 | Day 2 · Session 4 | Interval coverage in the backtest | [`D2_4_measure_80_95.ipynb`](labs/D2_4_measure_80_95.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_4_measure_80_95.ipynb) |
+| 3.1 | Day 3 · Session 1 | Feeders that add up to their region | [`D3_1_fit_per_feeder.ipynb`](labs/D3_1_fit_per_feeder.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_1_fit_per_feeder.ipynb) |
+| 3.2 | Day 3 · Session 2 | One boosted model across feeders | [`D3_2_backtest_one_boosted.ipynb`](labs/D3_2_backtest_one_boosted.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_2_backtest_one_boosted.ipynb) |
+| 3.3 | Day 3 · Session 3 | A pretrained forecaster, zero-shot | [`D3_3_run_pretrained_forecaster.ipynb`](labs/D3_3_run_pretrained_forecaster.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_3_run_pretrained_forecaster.ipynb) |
+| 3.4 | Day 3 · Session 4 | The scorecard | [`D3_4_fill_scorecard_accuracy.ipynb`](labs/D3_4_fill_scorecard_accuracy.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_4_fill_scorecard_accuracy.ipynb) |
+| 4.1 | Day 4 · Session 1 | Three leaks in a backtest | [`D4_1_find_three_seeded.ipynb`](labs/D4_1_find_three_seeded.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_1_find_three_seeded.ipynb) |
+| 4.2 | Day 4 · Session 2 | Feeders with eight weeks of history | [`D4_2_forecast_feeder_eight.ipynb`](labs/D4_2_forecast_feeder_eight.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_2_forecast_feeder_eight.ipynb) |
+| 4.3 | Day 4 · Session 3 | Does the average beat the best? | [`D4_3_test_whether_average.ipynb`](labs/D4_3_test_whether_average.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_3_test_whether_average.ipynb) |
+| 4.4 | Day 4 · Session 4 | Fan chart and planner's note | [`D4_4_draw_fan_chart.ipynb`](labs/D4_4_draw_fan_chart.ipynb) · [Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_4_draw_fan_chart.ipynb) |
 <!-- /academy:labs -->
 
 ## Capstone
