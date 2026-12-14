@@ -16,7 +16,7 @@
       <div class="opt" data-why="Treats the scaled error as a percentage: it is a ratio of two errors, not a share of demand">It is wrong by 130% of demand on an average day</div>
       <div class="opt" data-why="Dismisses the measure because the yardstick is short: the comparison with the floor is still valid">Nothing can be said: the measure does not work at 28 days</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The yardstick is the in-sample error of "last week", one week ahead. At 28 days even the floor is above 1. A method is judged by its distance to the floor.</div>
+    <div class="callout tip why"><b>Why.</b> The yardstick is a one-week-ahead error; at 28 days even the floor is above 1. Judge the distance to the floor.</div>
   </div>
   <aside class="notes"><p>Answer: B. The colleague's conclusion happens to be right and the reason is wrong: had the method scored 1.02 it would also be "above 1" and would beat the floor.</p></aside>
 </section>
@@ -57,8 +57,8 @@
       <tr class="hl"><td>1.0</td><td class="num">156.3</td></tr>
     </table>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Why</h4><p class="small mb0">Demand moves in weather spells that last days. Yesterday is a better guide to today than any average of the past.</p></div>
-      <div class="card c-coral flat"><h4>What it means</h4><p class="small mb0">Smoothing has nothing to smooth here. The model is close to "tomorrow equals today".</p></div>
+      <div class="card c-teal flat"><h4>Why</h4><p class="small mb0">Demand moves in weather spells: yesterday beats any average of the past.</p></div>
+      <div class="card c-coral flat"><h4>What it means</h4><p class="small mb0">The model is close to "tomorrow equals today".</p></div>
     </div>
   </div>
   <aside class="notes"><p>The error is the mean absolute one-step error inside the last three years of Al-Rimal. The fitted ETS of the next slide agrees: its alpha is 1.000 to three decimals. This is not a failure of the method; it is the method telling you the series has a wandering level. Keep the finding in mind for the 28-day score.</p></aside>
@@ -85,7 +85,7 @@ U.sf(AutoETS(season_length=7, model="ANA"), train, h)   # additive error, no tre
     <div class="stat"><div class="big">1.06</div><div class="lbl">the floor: the same weekday last year</div></div>
     <div class="stat"><div class="big">-0.50</div><div class="lbl">skill: it adds half again to the floor's error</div></div>
   </div>
-  <div class="callout warn mt"><b>Why.</b> It forecasts a flat level with a weekday pattern. Over four weeks the temperature moves the level, and this model has no summer.</div>
+  <div class="callout warn mt"><b>Why.</b> A flat level with a weekday pattern has no summer.</div>
   <aside class="notes"><p>Return to the bet from the opening. The score, 1.59, sits beside the naive forecasts of Lab 1.4 (1.64 and 1.62), which is what an alpha of 1 predicts. Skill is 1 minus the ratio of the method's error to the floor's: positive beats the floor. The lesson is not "ETS is bad": it is that a method's class matters less than whether it can see the main pattern.</p></aside>
 </section>
 
@@ -123,14 +123,14 @@ np.exp(U.sf(model, np.log(train), h))</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Which change helps this model most?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">An ETS model with a weekly season forecasts a hot region's daily demand 28 days ahead. Its fitted alpha is 0.99 and it scores 1.6 against a floor of 1.1. Which change is most likely to bring it under the floor?</p>
+    <p class="lead">An ETS model with a weekly season forecasts a hot region 28 days ahead. Alpha is 0.99; it scores 1.6 against a floor of 1.1. Which change most likely brings it under the floor?</p>
     <div class="opts">
       <div class="opt" data-why="Tunes the weight the fit already chose: a lower alpha was tried by the optimiser and lost">Set alpha to 0.3 by hand for a smoother level</div>
       <div class="opt" data-why="Adds a slope where the miss is a season: a trend extrapolates the last weeks in a straight line">Add a damped trend to the weekly model</div>
       <div class="opt" data-why="Trains on more of the same blindness: more history does not give the model an annual season">Train on nine years, not three</div>
       <div class="opt" data-ok>Remove the annual season by decomposition before smoothing</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The model's error at 28 days is the summer it cannot see. A decomposition with a 365-day period hands it a series without that pattern and adds the pattern back.</div>
+    <div class="callout tip why"><b>Why.</b> The error at 28 days is the summer it cannot see. A 365-day decomposition removes that pattern and adds it back.</div>
   </div>
   <aside class="notes"><p>Answer: D. Lab 2.1 measures options B and D: the damped trend leaves the score at 1.59; decomposing first gives 0.98.</p></aside>
 </section>
@@ -150,7 +150,7 @@ np.exp(U.sf(model, np.log(train), h))</code></pre>
     <div class="card c-teal"><h4>AR · autoregression</h4><p class="small mb0">Today depends on the last few days, each with a coefficient.</p></div>
     <div class="card c-cyan"><h4>MA · moving average</h4><p class="small mb0">Today depends on the last few forecast errors.</p></div>
   </div>
-  <div class="callout tip mt"><b>Written as.</b> ARIMA(p, d, q)(P, D, Q) with a period m: the first bracket for day-to-day memory, the second for week-to-week.</div>
+  <div class="callout tip mt"><b>Written as.</b> ARIMA(p, d, q)(P, D, Q) with period m: day-to-day memory, then week-to-week.</div>
   <aside class="notes"><p>Where ETS describes a series by components, ARIMA describes it by its correlations. The two families overlap: simple exponential smoothing is ARIMA(0,1,1). For this course one model is enough: ARIMA(1,0,1)(0,1,1) with a period of 7, which is one seasonal difference with a short memory around it.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, chapter 9.</p></aside>
 </section>
 
@@ -197,7 +197,7 @@ U.sf(weekly_arima(), train, h)</code></pre>
       <li><b>Residuals</b> are the one-step errors inside the training data.</li>
       <li>A finished model leaves noise: no autocorrelation.</li>
       <li>The <b>Ljung-Box test</b> asks whether the first 14 autocorrelations together are larger than noise gives.</li>
-      <li>A small p-value: a pattern is left, and the model's intervals, which assume noise, cannot be trusted.</li>
+      <li>A small p-value: a pattern is left, and the model's intervals cannot be trusted.</li>
     </ul>
     <div class="stack">
       <div class="stat"><div class="big">0.0001</div><div class="lbl">p-value of the weekly ARIMA: not noise</div></div>
@@ -239,7 +239,7 @@ U.sf(weekly_arima(), train, h,
     <tr><td>ARIMA, weekly</td><td class="num">1.62</td><td class="num">1.06</td><td class="num">2.10</td><td class="num">0.0001</td></tr>
     <tr class="hl"><td>ARIMA, weekly + annual Fourier</td><td class="num">0.83</td><td class="num">0.71</td><td class="num">0.87</td><td class="num">0.62</td></tr>
   </table>
-  <div class="callout note small mt-s"><b>Automatic order search.</b> On two folds it scored 0.82 against 0.85 for the fixed orders, and took 53 seconds. A small gain for a large cost: know what the search buys before you run it 400 times.</div>
+  <div class="callout note small mt-s"><b>Automatic order search.</b> 0.82 against 0.85 on two folds, for 53 seconds. Know what it buys before running it 400 times.</div>
   <aside class="notes"><p>The stretch task of Lab 2.2 lets AutoARIMA choose the orders. The run time is from the course's run on a laptop and will differ on other machines; the point is the ratio. On Day 3 the same question returns with 400 feeders, where per-series search becomes the dominant cost.</p></aside>
 </section>
 
@@ -247,7 +247,7 @@ U.sf(weekly_arima(), train, h,
   <div class="kicker">Checkpoint</div>
   <h2>What does this diagnostic tell you?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">A seasonal ARIMA is fitted to three years of daily demand. The Ljung-Box p-value of its residuals is 0.0003 and its backtest score is close to the floor. What do you do next?</p>
+    <p class="lead">A seasonal ARIMA fits three years of daily demand. Its residuals' Ljung-Box p-value is 0.0003; its backtest score is close to the floor. What do you do next?</p>
     <div class="opts">
       <div class="opt" data-ok>Look for the pattern left in the residuals and give the model a term for it</div>
       <div class="opt" data-why="Reads a small p-value as a pass: here a small value means the residuals are not noise">Report the model: a p-value this small shows the fit is significant</div>
@@ -276,7 +276,7 @@ U.sf(weekly_arima(), train, h,
     <div class="arrow">+</div>
     <div class="step c-coral"><b>An ARIMA series</b>the week, the memory, the noise</div>
   </div>
-  <div class="callout warn mt"><b>The condition.</b> Every regressor must be available for the future days, at the origin. That one sentence is this session.</div>
+  <div class="callout warn mt"><b>The condition.</b> Every regressor must be available for the future days, at the origin.</div>
   <aside class="notes"><p>An ordinary regression on time series leaves correlated errors, and its standard errors and intervals are then wrong; fitting the regression and the ARIMA part together fixes that. The coefficients read like any regression's: MWh per unit of the regressor. Yesterday's remainder told us which regressors are missing: the temperature and the moving calendar.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, dynamic regression models.</p></aside>
 </section>
 
@@ -300,9 +300,9 @@ U.sf(weekly_arima(), train, h,
   <h2>The calendar is known for the future. The temperature is not.</h2>
   <div class="cols cols-2">
     <div class="card c-teal"><h4>Known at the origin</h4><p class="small mb0">Dates, weekdays, Ramadan, both Eids, national days. Use the true future values.</p></div>
-    <div class="card c-coral"><h4>Not known at the origin</h4><p class="small mb0">Any measured quantity: temperature, prices, the demand of another region. Only a forecast of it may be used.</p></div>
+    <div class="card c-coral"><h4>Not known at the origin</h4><p class="small mb0">Any measured quantity: temperature, prices, another region's demand. Only its forecast may be used.</p></div>
   </div>
-  <div class="callout tip mt"><b>In the labs.</b> The future temperature is the normal for the date plus the anomaly of the origin day, fading by a fifth each day. That is what a desk without a weather service can know.</div>
+  <div class="callout tip mt"><b>In the labs.</b> Future temperature = the normal for the date plus the origin day's anomaly, fading each day.</div>
   <aside class="notes"><p>The helper U.temp_known implements the last line. It is a deliberately simple weather forecast: persistence that decays. A real desk would use a weather provider's forecast and must then backtest with the forecasts that were issued at each origin, not with the measured temperatures: archives of issued forecasts are the hard thing to get. The slide serves LO2 and prepares LO4: using the measured temperature is the second of Day 4's three leaks.</p></aside>
 </section>
 
@@ -315,8 +315,8 @@ U.sf(weekly_arima(), train, h,
     <tr><td>Regression, weather only</td><td class="num">0.90</td><td class="num">1.34</td><td class="num">0.89</td></tr>
     <tr class="hl"><td>Regression, weather + calendar</td><td class="num">0.77</td><td class="num">0.80</td><td class="num">0.77</td></tr>
   </table>
-  <div class="callout tip small mt-s"><b>Score the days that matter apart.</b> The overall gain from the calendar includes Ramadan and national days; on Eid days alone the error falls by 40%.</div>
-  <aside class="notes"><p>This is the session's headline and LO2's second piece of evidence. With the calendar, the model is as good on Eid days as on any other day: the holiday has stopped being a surprise. Eleven days is a small sample; say so. The direction is not in doubt, the second decimal is.</p></aside>
+  <div class="callout tip small mt-s"><b>Score the days that matter apart.</b> On Eid days alone the error falls by 40%.</div>
+  <aside class="notes"><p>The overall gain from the calendar includes Ramadan and national days; the Eid column isolates the holiday. This is the session's headline and LO2's second piece of evidence. With the calendar, the model is as good on Eid days as on any other day: the holiday has stopped being a surprise. Eleven days is a small sample; say so. The direction is not in doubt, the second decimal is.</p></aside>
 </section>
 
 <section class="slide" data-label="One fold" id="the-eid-fold" data-lo="LO2">
@@ -354,15 +354,15 @@ U.sf(weekly_arima(), train, h,
     <div class="stat"><div class="big">-599</div><div class="lbl">MWh on the first day of Eid: 17% of a mean day</div></div>
     <div class="stat"><div class="big">-296</div><div class="lbl">MWh on a national day</div></div>
   </div>
-  <div class="callout note small mt"><b>One Eid regressor or two?</b> With separate regressors for the two Eids the overall score is 0.75, and the Eid days get worse: 1.00 against 0.80. Half the examples per coefficient.</div>
-  <aside class="notes"><p>Coefficients from the last fold's three training years; mean daily demand there is 3,538 MWh. A planner can sanity-check these: does one degree move demand by about 4%? Does Eid take about a sixth off? If a coefficient has the wrong sign, the model is wrong whatever its score. The stretch result is the unflattering kind worth keeping: a richer model with fewer examples per parameter did worse where it was meant to help. Three years hold three of each Eid.</p></aside>
+  <div class="callout note small mt"><b>One Eid regressor or two?</b> Two separate ones make the Eid days worse: 1.00 against 0.80.</div>
+  <aside class="notes"><p>The stretch of Lab 2.3: with separate regressors for the two Eids the overall score is 0.75 and the Eid days get worse, 1.00 against 0.80, because each coefficient has half the examples. Coefficients from the last fold's three training years; mean daily demand there is 3,538 MWh. A planner can sanity-check these: does one degree move demand by about 4%? Does Eid take about a sixth off? If a coefficient has the wrong sign, the model is wrong whatever its score. The stretch result is the unflattering kind worth keeping: a richer model with fewer examples per parameter did worse where it was meant to help. Three years hold three of each Eid.</p></aside>
 </section>
 
 <section class="slide" id="check-future-regressor" data-lo="LO2">
   <div class="kicker">Checkpoint</div>
   <h2>Which regressor may use its true future values?</h2>
   <div class="quiz" data-type="single" data-lo="LO2">
-    <p class="lead">You forecast a region's demand 28 days ahead with a regression with ARIMA errors. In the backtest, which of these regressors may be filled with its true values for the 28 test days?</p>
+    <p class="lead">A regression with ARIMA errors forecasts a region 28 days ahead. In the backtest, which regressor may be filled with its true values for the 28 test days?</p>
     <div class="opts">
       <div class="opt" data-why="Uses a measurement from the future: the temperature of a test day is not known at the origin">The measured daily temperature</div>
       <div class="opt" data-why="Uses another unknown series: the neighbour's demand on a test day is as unknown as this region's">The demand of the neighbouring region</div>
@@ -387,9 +387,9 @@ U.sf(weekly_arima(), train, h,
   <div class="cols cols-3 gap-s">
     <div class="card c-navy"><h4>Quantile</h4><p class="small mb0">The 0.9 quantile is a value demand stays under on 9 days in 10.</p></div>
     <div class="card c-teal"><h4>Interval</h4><p class="small mb0">The 80% interval runs from the 0.1 to the 0.9 quantile.</p></div>
-    <div class="card c-coral"><h4>Coverage</h4><p class="small mb0">The share of actual values that fell inside. For an 80% interval it should be near 80%.</p></div>
+    <div class="card c-coral"><h4>Coverage</h4><p class="small mb0">The share of actual values inside. For an 80% interval, near 80%.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> Intervals are printed by every library and checked by almost nobody. Too narrow, and the planner is surprised twice as often as promised.</div>
+  <div class="callout warn mt"><b>What goes wrong.</b> Every library prints intervals; almost nobody checks them.</div>
   <aside class="notes"><p>Connect to Day 1: The purchasing lead needs the 0.8 quantile, the operations engineer the 0.9. They act on the quantiles, so a quantile that is wrong costs money directly. Participants met intervals by simulation in DS-201; the new part is that a forecast's interval can be scored against what happened, fold by fold.</p></aside>
 </section>
 
@@ -436,9 +436,9 @@ pinball([10], [8], 0.9)    # 1.8
 pinball([10], [12], 0.9)   # 0.2</code></pre>
     <ul class="bullets small">
       <li>A 0.9 quantile pays nine times as much for being too low as for being too high.</li>
-      <li>That is the cost structure of Day 1's planner: the quantile <b>is</b> the cost ratio.</li>
+      <li>That is Day 1's planner: the quantile <b>is</b> the cost ratio.</li>
       <li>At 0.5 it is half the absolute error. Lower is better.</li>
-      <li>Averaged over several quantiles it scores the whole forecast distribution.</li>
+      <li>Averaged over quantiles it scores the whole distribution.</li>
     </ul>
   </div>
   <aside class="notes"><p>Pinball loss is also called quantile loss. It rewards a quantile that is both calibrated and sharp: a very wide interval has perfect coverage and a poor pinball loss. That is why the course reports both. On Days 2 and 4 pinball loss is averaged over five quantiles; on Day 3 over three (0.1, 0.5, 0.9), because the pretrained model delivers nothing further out. Either way it is divided by the same scale as the point error.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, evaluating distributional forecast accuracy.</p></aside>
@@ -453,7 +453,7 @@ pinball([10], [12], 0.9)   # 0.2</code></pre>
     <tr class="hl"><td>ARIMA + annual Fourier</td><td class="num">0.065</td><td class="num">0.209</td><td class="num">0.413</td><td class="num">0.193</td><td class="num">0.069</td><td class="num">0.190</td></tr>
     <tr><td>Regression: weather + calendar</td><td class="num">0.134</td><td class="num">0.246</td><td class="num">0.383</td><td class="num">0.197</td><td class="num">0.083</td><td class="num">0.209</td></tr>
   </table>
-  <div class="callout tip small mt-s"><b>Read by column.</b> The regression wins at the median and loses at both ends: its extreme quantiles sit too close to the middle.</div>
+  <div class="callout tip small mt-s"><b>Read by column.</b> The regression wins at the median and loses at both ends.</div>
   <aside class="notes"><p>The best point forecast is not the best probabilistic forecast. Which model is "best" depends on what the planner uses: the median, or the 0.8 quantile. The repair on the next slide keeps the regression's good median and replaces its quantiles.</p></aside>
 </section>
 
@@ -491,7 +491,7 @@ pinball([10], [12], 0.9)   # 0.2</code></pre>
     </table>
     <ul class="bullets small">
       <li>Overall 78.3%: close to the promise. By week it still moves from 69% to 89%.</li>
-      <li>364 days can show that an interval is broken, and repair most of it. They cannot tune it to a decimal.</li>
+      <li>364 days can show and repair a broken interval, not tune it to a decimal.</li>
       <li>The purchasing quantile, 0.8: demand stayed under it on 81.0% of days.</li>
     </ul>
   </div>
@@ -509,7 +509,7 @@ pinball([10], [12], 0.9)   # 0.2</code></pre>
       <div class="opt" data-why="Widens by guesswork: an arbitrary factor has no measured coverage behind it">Model P with every interval doubled in width</div>
       <div class="opt" data-why="Averages two numbers that measure different things: coverage is not improved by mixing in a point score">Neither: average the two scaled errors and report 0.775</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A quantile that is not calibrated costs the planner on every purchase. Use intervals that hold, or repair the better point forecast from its own backtest errors.</div>
+    <div class="callout tip why"><b>Why.</b> An uncalibrated quantile costs the planner on every purchase. Deliver intervals that hold, or repair P's from its backtest errors.</div>
   </div>
   <aside class="notes"><p>Answer: B. Both halves of the answer are acceptable in the capstone; what is not acceptable is delivering an interval whose coverage was never measured.</p></aside>
 </section>
@@ -523,9 +523,9 @@ pinball([10], [12], 0.9)   # 0.2</code></pre>
   <div class="kicker">Day 2 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>What a model can see</h4><p class="small mb0">Weekly ETS and weekly ARIMA both score about 1.6. Given the annual season they score 0.98 and 0.83. The input mattered more than the family.</p></div>
-    <div class="card c-coral"><h4>Known at the origin</h4><p class="small mb0">The Hijri calendar is; the temperature is not. The calendar took Eid days from 1.34 to 0.80. The measured temperature would have flattered the score by 0.22.</p></div>
-    <div class="card c-purple"><h4>Intervals are measured</h4><p class="small mb0">The best point forecast covered 63.5% with its 80% interval. Rebuilt from a year of backtest errors: 78.3%.</p></div>
+    <div class="card c-teal"><h4>What a model can see</h4><p class="small mb0">Weekly ETS and ARIMA score about 1.6; with the annual season, 0.98 and 0.83. Input beat family.</p></div>
+    <div class="card c-coral"><h4>Known at the origin</h4><p class="small mb0">The Hijri calendar is; the temperature is not. The calendar took Eid days from 1.34 to 0.80.</p></div>
+    <div class="card c-purple"><h4>Intervals are measured</h4><p class="small mb0">The best model's 80% interval covered 63.5%. Rebuilt from backtest errors: 78.3%.</p></div>
   </div>
   <aside class="notes"><p>Ask each table which of today's three models they would run every Thursday, and what it would cost to keep running. That question is Day 3's last session.</p></aside>
 </section>
@@ -533,6 +533,6 @@ pinball([10], [12], 0.9)   # 0.2</code></pre>
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 3: Many series and pretrained models</h2>
-  <p class="lead">From one region to 400 feeders: forecasts that add up, one boosted model trained across all series, a pretrained forecaster that has never seen your data, and a scorecard to choose among them. Lab 3.3 runs best in Colab: have a Google account ready.</p>
-  <aside class="notes"><p>Lab 3.3 downloads a small open-weight forecaster into the Colab runtime; locally the notebook runs with a labelled stand-in. Ask participants to open Colab once tonight to see that their account works. Every Day 3 lab starts from the data files and supplied reference results.</p></aside>
+  <p class="lead">From one region to 400 feeders: forecasts that add up, one boosted model across all series, a pretrained forecaster, and a scorecard. Lab 3.3 runs best in Colab.</p>
+  <aside class="notes"><p>Have a Google account ready. Lab 3.3 downloads a small open-weight forecaster into the Colab runtime; locally the notebook runs with a labelled stand-in. Ask participants to open Colab once tonight to see that their account works. Every Day 3 lab starts from the data files and supplied reference results.</p></aside>
 </section>
