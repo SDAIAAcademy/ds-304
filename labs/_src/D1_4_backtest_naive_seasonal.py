@@ -209,6 +209,14 @@ print(f"floor on {int(b.eid.sum())} Eid days: {eid_split[True]}; on the other da
 # %% [markdown]
 # **Look at.** A scaled error above 1 is not a bug: the denominator is a one-week-ahead error, and you are
 # forecasting up to four weeks ahead. What matters from now on is the distance to the floor.
+#
+# The same three backtests in mean absolute percentage error (MAPE), the measure most reports quote. A MAPE
+# is only meaningful next to the floor's MAPE: a model at 9% is worse than repeating last year here.
+
+# %%
+mape = {name: round(float(np.mean(np.abs(b.y - b.yhat) / b.y) * 100), 1) for name, b in bts.items()}
+print("MAPE (%):", mape)
+U.check(min(mape, key=mape.get) == floor, "the floor has the lowest MAPE too")
 
 # %% [markdown]
 # ## Checkpoint

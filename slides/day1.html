@@ -1,18 +1,18 @@
 <!-- ======================= OPENING ======================= -->
 <section class="slide title" id="title" data-auto="title">
-  <aside class="notes"><p>Welcome the room. Quick poll: who has shipped a forecast that somebody used to decide something? Who has backtested one? This is a 300-level course: participants already validate tabular models (DS-204) and reason about intervals by simulation (DS-201), and they did the air-passengers starter as pre-work. Day 1 has no model beyond a naive one, on purpose.</p></aside>
+  <aside class="notes"><p>Welcome the room. Quick poll: who has shipped a forecast that somebody used to decide something? Who has backtested one? This is a 300-level course: participants already validate tabular models (AE-201) and reason about intervals by simulation (DS-201), and they did the air-passengers starter as pre-work. Day 1 has no model beyond a naive one, on purpose.</p></aside>
 </section>
 
 <section class="slide" data-label="The week" id="four-days-one-backtest">
   <div class="kicker">The course at a glance</div>
   <h2>Four days, one backtest that every method must pass, and a capstone</h2>
   <div class="cols cols-4 gap-s">
-    <div class="card c-teal"><h4>Day 1 · Look and set the floor</h4><p class="small mb0">Frame the request, look at the series, decompose it, backtest the naive forecasts.</p></div>
-    <div class="card c-cyan"><h4>Day 2 · Statistical forecasters</h4><p class="small mb0">Exponential smoothing, ARIMA, weather and Hijri regressors, intervals that hold.</p></div>
-    <div class="card c-coral"><h4>Day 3 · Many series</h4><p class="small mb0">Hierarchies, one boosted model for 400 feeders, a pretrained forecaster, a scorecard.</p></div>
-    <div class="card c-purple"><h4>Day 4 · Review and communicate</h4><p class="small mb0">Leaks across time, short series, combinations, the fan chart and the planner's note.</p></div>
+    <div class="card c-teal"><h4>Day 1 · Look and set the floor</h4><p class="small mb0">Frame, look, decompose, backtest the naive forecasts.</p></div>
+    <div class="card c-cyan"><h4>Day 2 · Statistical forecasters</h4><p class="small mb0">Smoothing, ARIMA, weather and Hijri regressors, intervals.</p></div>
+    <div class="card c-coral"><h4>Day 3 · Many series</h4><p class="small mb0">Hierarchies, one boosted model, a pretrained forecaster, a scorecard.</p></div>
+    <div class="card c-purple"><h4>Day 4 · Review and communicate</h4><p class="small mb0">Leaks across time, short series, combinations, the planner's note.</p></div>
   </div>
-  <div class="callout tip mt"><b>Day 5 · Capstone.</b> Three method families against the floor on a new dataset, in a public repository, with a two-page planner's note, defended live for eight minutes.</div>
+  <div class="callout tip mt"><b>Day 5 · Capstone.</b> Three method families against the floor on a new dataset, with a planner's note, defended live.</div>
   <aside class="notes"><p>One sentence per day; do not teach yet. The capstone rubric has five criteria (framing and floor, methods, backtest design, uncertainty and communication, reproducibility): each day builds one or two of them. In the defence the assessor moves the forecast origin or the horizon and the participant predicts, then shows, what changes. Say that now, so the week is read with that question in mind.</p></aside>
 </section>
 
@@ -21,21 +21,21 @@
   <h2>No forecast is believed before its backtest</h2>
   <div class="cols cols-3 gap-s">
     <div class="card c-navy"><h4>A floor first</h4><p class="small mb0">The best naive forecast is the price of entry. A method that does not beat it is not worth its upkeep.</p></div>
-    <div class="card c-teal"><h4>One instrument</h4><p class="small mb0">Every method is scored by the same rolling origins, the same horizon and the same scaled error.</p></div>
-    <div class="card c-coral"><h4>Uncertainty is part of the forecast</h4><p class="small mb0">A number without an interval, or an interval nobody checked, is not delivered.</p></div>
+    <div class="card c-teal"><h4>One instrument</h4><p class="small mb0">Every method gets the same rolling origins, horizon and scaled error.</p></div>
+    <div class="card c-coral"><h4>Uncertainty is part of the forecast</h4><p class="small mb0">A number without a checked interval is not delivered.</p></div>
   </div>
-  <div class="callout warn small mt"><b>AI policy.</b> AI off for the entry and exit checks and for writing the first backtest (Lab 1.4). In the other labs an assistant may explain output, not write the backtest. In the capstone anything goes, defended live.</div>
-  <aside class="notes"><p>Say the AI policy out loud and why: the backtest of Lab 1.4 is the instrument every later number is read on, and the defence asks participants to predict what happens when the origin moves. That is hard to do with a backtest you did not write. The policy is the course's, not the trainer's choice.</p></aside>
+  <div class="callout warn small mt"><b>AI policy.</b> AI off for the entry and exit checks and for Lab 1.4. Elsewhere an assistant may explain output, not write the backtest.</div>
+  <aside class="notes"><p>Say the AI policy out loud and why. In the capstone anything goes, defended live. The backtest of Lab 1.4 is the instrument every later number is read on, and the defence asks participants to predict what happens when the origin moves. That is hard to do with a backtest you did not write. The policy is the course's, not the trainer's choice.</p></aside>
 </section>
 
 <section class="slide" data-label="Case study" id="shams-power">
   <div class="kicker">One case study all week</div>
   <h2>Shams Power and its forecast desk, Marqab</h2>
-  <p class="lead">A fictional electricity distributor: 12 regions, 400 feeders, nine years of daily demand. You are the forecast desk, <b>Marqab</b> (<span class="ar">مرقاب</span>).</p>
+  <p class="lead">A fictional electricity distributor: 12 regions, 400 feeders. You are its forecast desk, <b>Marqab</b> (<span class="ar">مرقاب</span>).</p>
   <div class="cols cols-3 gap-s mt-s">
-    <div class="card c-teal flat"><h4>Regions</h4><p class="small mb0">Daily demand in MWh, the day's temperature and its normal, 2017 to 2025. A region is the exact sum of its feeders.</p></div>
-    <div class="card c-cyan flat"><h4>Feeders</h4><p class="small mb0">400 series, each residential, commercial or industrial. Twelve were commissioned in September 2025.</p></div>
-    <div class="card c-coral flat"><h4>Calendar</h4><p class="small mb0">Gregorian and Hijri: the weekend, Ramadan, both Eids, National Day and Founding Day, to March 2026.</p></div>
+    <div class="card c-teal flat"><h4>Regions</h4><p class="small mb0">Daily demand in MWh and temperature, 2017 to 2025. A region is the sum of its feeders.</p></div>
+    <div class="card c-cyan flat"><h4>Feeders</h4><p class="small mb0">400 series: residential, commercial or industrial. Twelve are new since September 2025.</p></div>
+    <div class="card c-coral flat"><h4>Calendar</h4><p class="small mb0">Gregorian and Hijri: weekend, Ramadan, both Eids and national days.</p></div>
   </div>
   <aside class="notes"><p>Name the people by their roles. The load planning manager is the planner the forecast note is written for. The energy purchasing lead buys the energy 28 days ahead. The network operations engineer knows why a day looks strange. The data protection officer says what may be used and shared. The forecast analyst is the role participants play. All data is synthetic, generated with a fixed seed by labs/prepare_data.py. Problems are planted in it; do not reveal them yet.</p></aside>
 </section>
@@ -45,9 +45,9 @@
   <h2>Open the notebooks in Colab, or run them locally with uv</h2>
   <div class="cols cols-2">
     <ol class="bullets">
-      <li><b>Colab:</b> open a notebook from the course page. Its first cell clones the repository and installs one package.</li>
+      <li><b>Colab:</b> open a notebook from the course page. Its first cell sets everything up.</li>
       <li><b>Locally:</b> the commands on the right. Run <code>00_setup_check.ipynb</code> once.</li>
-      <li>Each lab starts from a <b>supplied reference state</b>: data files and the results earlier labs would have produced. No lab depends on your earlier run.</li>
+      <li>Each lab starts from a <b>supplied reference state</b>. No lab depends on your earlier run.</li>
     </ol>
     <pre class="code s" data-file="terminal (local option)"><code class="language-bash">git clone https://github.com/SDAIAAcademy/ds-304
 cd forecasting/labs
@@ -66,12 +66,12 @@ uv run jupyter lab</code></pre>
   <div class="kicker">Before any model</div>
   <h2>A forecast, a plan and a target are three different numbers</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-teal"><h4>Forecast</h4><p class="small mb0">What you expect to happen, with its uncertainty. It can be wrong; it must not be biased on purpose.</p></div>
+    <div class="card c-teal"><h4>Forecast</h4><p class="small mb0">What you expect to happen, with its uncertainty. Never biased on purpose.</p></div>
     <div class="card c-cyan"><h4>Plan</h4><p class="small mb0">What you decide to do about it: how much energy to buy, which day to maintain a feeder.</p></div>
     <div class="card c-coral"><h4>Target</h4><p class="small mb0">What someone wants to happen. A target that leaks into a forecast makes both useless.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> "Give me one number" hides which of the three is asked for. Ask what will be done with it.</div>
-  <aside class="notes"><p>Ask the room for a case where a forecast was adjusted until it matched the budget. Most rooms have one. The point for the week: the desk delivers the forecast and its uncertainty; the planner turns it into a plan. Lab 1.1 practises asking "what will you do with it?" on three real-sounding requests.</p></aside>
+  <div class="callout warn mt"><b>Ask first.</b> What will be done with the number?</div>
+  <aside class="notes"><p>"Give me one number" hides which of the three is asked for. Ask the room for a case where a forecast was adjusted until it matched the budget. Most rooms have one. The point for the week: the desk delivers the forecast and its uncertainty; the planner turns it into a plan. Lab 1.1 practises asking "what will you do with it?" on three real-sounding requests.</p></aside>
 </section>
 
 <section class="slide" data-label="The decision" id="decision-behind-request" data-lo="LO5">
@@ -83,8 +83,8 @@ uv run jupyter lab</code></pre>
     <tr><td>Network operations engineer</td><td>The day next week a feeder can be taken out</td><td>Neighbouring feeders overload</td><td>A safe day is refused</td></tr>
     <tr><td>Load planning manager</td><td>Transformer capacity over three years</td><td>The peak day exceeds capacity</td><td>Capital is spent early</td></tr>
   </table>
-  <div class="callout tip small mt-s"><b>A forecast is worth what the decision it changes is worth.</b> Write the decision down before the first plot.</div>
-  <aside class="notes"><p>These are the three requests of Lab 1.1 (data/requests.json). Read the purchasing lead's request aloud: it is the frame of the whole course. Point out that the two costs are never equal in any row. That asymmetry is the next slide but one.</p></aside>
+  <div class="callout tip small mt-s"><b>Write the decision down</b> before the first plot.</div>
+  <aside class="notes"><p>A forecast is worth what the decision it changes is worth. These are the three requests of Lab 1.1 (data/requests.json). Read the purchasing lead's request aloud: it is the frame of the whole course. Point out that the two costs are never equal in any row. That asymmetry is the next slide but one.</p></aside>
 </section>
 
 <section class="slide" data-label="The frame" id="horizon-granularity-level" data-lo="LO5">
@@ -96,11 +96,8 @@ uv run jupyter lab</code></pre>
     <tr><td>Maintenance</td><td>7 days</td><td>day</td><td>one feeder</td><td>how high it could go</td></tr>
     <tr><td>Capacity</td><td>3 years</td><td>year</td><td>region</td><td>the highest day of each summer</td></tr>
   </table>
-  <div class="cols cols-2 mt-s">
-    <div class="callout tip small"><b>This course.</b> The highlighted row: 28 days ahead, daily, by region.</div>
-    <div class="callout warn small"><b>What goes wrong.</b> The capacity request is not a 28-day model run 39 times. An annual peak is another target.</div>
-  </div>
-  <aside class="notes"><p>Horizon is how far the furthest forecast is; the time step is the granularity; the level is where in the hierarchy. The fourth column is the one people skip: a total, an upper bound and a peak are different statistical objects. A peak over 90 days is an extreme, driven by growth and by how hot the summer is.</p></aside>
+  <div class="callout warn small mt-s"><b>What goes wrong.</b> The capacity request is not a 28-day model run 39 times. An annual peak is another target.</div>
+  <aside class="notes"><p>This course works on the highlighted row: 28 days ahead, daily, by region. Horizon is how far the furthest forecast is; the time step is the granularity; the level is where in the hierarchy. The fourth column is the one people skip: a total, an upper bound and a peak are different statistical objects. A peak over 90 days is an extreme, driven by growth and by how hot the summer is.</p></aside>
 </section>
 
 <section class="slide" data-label="Cost to quantile" id="cost-to-quantile" data-lo="LO5">
@@ -112,7 +109,7 @@ uv run jupyter lab</code></pre>
     return cost_under / (cost_under + cost_over)
 
 target_quantile(2.0, 0.5)   # purchasing lead: 0.8</code></pre>
-      <p class="small mb0">A missing MWh costs the purchasing lead two contract prices more; a surplus MWh loses half a price.</p>
+      <p class="small mb0">A missing MWh costs two extra prices; a surplus MWh loses half a price.</p>
     </div>
     <div class="stack">
       <div class="stat"><div class="big">80th</div><div class="lbl">percentile for purchasing: demand stays under it four days in five</div></div>
@@ -137,10 +134,10 @@ target_quantile(2.0, 0.5)   # purchasing lead: 0.8</code></pre>
     <ul class="bullets small">
       <li>Regional meter data reaches the desk <b>two days late</b>.</li>
       <li>The origin is the last day the model has seen, not the day the forecast is sent.</li>
-      <li>A delay costs most at short horizons: tomorrow becomes step 3, and the change after 2 steps is already 6.2%, against 4.3% after 1.</li>
+      <li>A delay costs most at short horizons: tomorrow becomes step 3.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The table is from Lab 1.1 step 4: the mean absolute change of Al-Rimal's demand after h days, as a share of mean demand. It is a rough measure of how fast today's value stops describing the future. For the labs we keep the origin as the last day of data and a horizon of 28; in the capstone, participants must state the delay of their own data.</p></aside>
+  <aside class="notes"><p>Read the table: the change after 2 steps is already 6.2%, against 4.3% after 1. The table is from Lab 1.1 step 4: the mean absolute change of Al-Rimal's demand after h days, as a share of mean demand. It is a rough measure of how fast today's value stops describing the future. For the labs we keep the origin as the last day of data and a horizon of 28; in the capstone, participants must state the delay of their own data.</p></aside>
 </section>
 
 <section class="slide" data-label="Personal data" id="feeder-level-personal-data" data-lo="LO5">
@@ -149,26 +146,26 @@ target_quantile(2.0, 0.5)   # purchasing lead: 0.8</code></pre>
   <div class="cols cols-2">
     <ul class="bullets small">
       <li>A regional total describes a city. A meter describes when a family is home.</li>
-      <li>A feeder that serves a handful of customers sits between the two.</li>
-      <li>Before a fine-grained series leaves the desk, ask the data protection officer whether it can be linked to a person, and so falls under the Personal Data Protection Law.</li>
+      <li>A feeder with a handful of customers sits between the two.</li>
+      <li>Before a fine-grained series leaves the desk, ask the data protection officer whether the Personal Data Protection Law applies.</li>
     </ul>
-    <div class="card c-teal flat"><h4>In this course</h4><p class="small mb0">Every series is synthetic and aggregated: regions and feeders, never meters. The capstone uses supplied data, or public data under its stated open-data terms.</p></div>
+    <div class="card c-teal flat"><h4>In this course</h4><p class="small mb0">Every series is synthetic: regions and feeders, never meters.</p></div>
   </div>
-  <aside class="notes"><p>Keep this short and concrete: the question to ask is "can this series, alone or joined with another table, point to a person or a household?". The course does not teach the law; it teaches the habit of asking the data protection officer before using or sharing fine-grained consumption. The Personal Data Protection Law, its implementing regulation and the Open Data Policy are listed with their official addresses on the course page.</p><p>Sources: Personal Data Protection Law; NDMO Open Data Policy (cited by name and address; read the text with the data protection officer).</p></aside>
+  <aside class="notes"><p>The capstone uses supplied data, or public data under its stated open-data terms. Keep this short and concrete: the question to ask is "can this series, alone or joined with another table, point to a person or a household?". The course does not teach the law; it teaches the habit of asking the data protection officer before using or sharing fine-grained consumption. The Personal Data Protection Law, its implementing regulation and the Open Data Policy are listed with their official addresses on the course page.</p><p>Sources: Personal Data Protection Law; NDMO Open Data Policy (cited by name and address; read the text with the data protection officer).</p></aside>
 </section>
 
 <section class="slide" id="check-frame-first" data-lo="LO5">
   <div class="kicker">Checkpoint</div>
   <h2>What do you send back first?</h2>
   <div class="quiz" data-type="single" data-lo="LO5">
-    <p class="lead">A planner writes: "Send me next month's demand for Al-Sahil by Thursday." Being short costs her four times what being long costs. What does the desk reply with first?</p>
+    <p class="lead">A planner writes: "Send me next month's demand for Al-Sahil by Thursday." Being short costs four times what being long costs. What does the desk send back first?</p>
     <div class="opts">
       <div class="opt" data-why="Starts modelling before the frame exists: the best model of the wrong target is still wrong">The most accurate model's mean forecast for each day</div>
       <div class="opt" data-why="Treats a monthly total as the request without asking: the decision may be daily">One number for the month, the average of the last three years</div>
       <div class="opt" data-ok>The frame: daily or monthly, which decision, and the 80th percentile</div>
       <div class="opt" data-why="Confuses a target with a forecast: the budget is what someone wants, not what is expected">The figure in the annual budget, so the two stay consistent</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The decision fixes the time step and the level, and a cost ratio of 4 to 1 asks for the quantile 4 / 5, not the mean.</div>
+    <div class="callout tip why"><b>Why.</b> The decision fixes time step and level; a cost ratio of 4 to 1 asks for the quantile 4 / 5.</div>
   </div>
   <aside class="notes"><p>Answer: C. If the room picks A, ask what "accurate" would be measured on before the horizon and the time step are known. The quantile is 4 / (4 + 1) = 0.8.</p></aside>
 </section>
@@ -198,7 +195,7 @@ target_quantile(2.0, 0.5)   # purchasing lead: 0.8</code></pre>
     <div class="stat"><div class="big">0.97</div><div class="lbl">correlation of daily demand with cooling degrees above 22 °C</div></div>
     <div class="stat"><div class="big">2.7%</div><div class="lbl">growth per year, 2017 to 2025</div></div>
   </div>
-  <div class="callout tip small mt"><b>Cooling degrees.</b> How far the day's temperature is above the point where cooling starts: <code>max(0, temp - 22)</code>. Below that point temperature barely matters.</div>
+  <div class="callout tip small mt"><b>Cooling degrees.</b> How far the day is above the point where cooling starts: <code>max(0, temp - 22)</code>.</div>
   <aside class="notes"><p>All three numbers are from Lab 1.2 on Al-Rimal. The consequence is practical: a hot May looks like June, so "the same date last year" is right about the season and wrong about the week. The cooling-degree transform returns on Day 2 as a regressor. Al-Jabal, the cool mountain region of the stretch task, has a much weaker annual shape.</p></aside>
 </section>
 
@@ -232,7 +229,7 @@ target_quantile(2.0, 0.5)   # purchasing lead: 0.8</code></pre>
     </table>
     <ul class="bullets small">
       <li>The Hijri year is about 11 days shorter than the Gregorian year.</li>
-      <li>So Ramadan and both Eids drift through the seasons, a full circle in about 33 years.</li>
+      <li>Ramadan and both Eids drift through the seasons.</li>
       <li>A 365-day season looks for last year's Eid on the wrong days.</li>
     </ul>
   </div>
@@ -248,8 +245,8 @@ target_quantile(2.0, 0.5)   # purchasing lead: 0.8</code></pre>
       <div class="caption">Al-Rimal, February to July 2025. Light: Ramadan. Dark: Eid al-Fitr and Eid al-Adha.</div>
     </div>
     <div class="stack">
-      <div class="card c-teal flat"><h4>How the dip is measured</h4><p class="small mb0">The first day of Eid against the same weekday one week before and one week after.</p></div>
-      <div class="card c-coral flat"><h4>Why both sides</h4><p class="small mb0">In spring demand climbs every week. A "before" alone makes the dip look smaller.</p></div>
+      <div class="card c-teal flat"><h4>How the dip is measured</h4><p class="small mb0">The first day of Eid against the same weekday a week before and a week after.</p></div>
+      <div class="card c-coral flat"><h4>Why both sides</h4><p class="small mb0">Spring demand climbs every week: "before" alone hides part of the dip.</p></div>
     </div>
   </div>
   <aside class="notes"><p>From Lab 1.2 step 4: nine Eid al-Fitr dips between -7.9% (2022) and -27.9% (2025). The 2022 dip is small because that Eid fell in a hot spell: weather and holiday overlap, which is why Day 2 puts both in one model. A first version of this lab compared with the four weeks before only and found a "rise" of 23% in 2022. Tell that story: the measure matters as much as the plot.</p></aside>
@@ -260,8 +257,8 @@ target_quantile(2.0, 0.5)   # purchasing lead: 0.8</code></pre>
   <h2>Look for the drop the weather does not explain, then ask someone</h2>
   <div class="cols cols-2">
     <ul class="bullets small">
-      <li>In Al-Rimal a cool week can cut demand by a quarter. A drop alone proves nothing.</li>
-      <li>Keep the days with no calendar event that were <b>not cooler</b> than their neighbours.</li>
+      <li>A cool week can cut demand by a quarter. A drop alone proves nothing.</li>
+      <li>Keep the days with no event that were <b>not cooler</b> than their neighbours.</li>
       <li>One day stands out twice as far as any other.</li>
     </ul>
     <div class="stack">
@@ -276,14 +273,14 @@ target_quantile(2.0, 0.5)   # purchasing lead: 0.8</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>Why does last year's pattern miss Eid?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">A model with a 365-day season forecasts Al-Rimal for spring 2026. It is far too high on a few days in March and too low on a few in early April. What is the likely cause?</p>
+    <p class="lead">A model with a 365-day season forecasts spring 2026. It is far too high on a few days in March and too low on a few in early April. What is the likely cause?</p>
     <div class="opts">
       <div class="opt" data-ok>Eid al-Fitr moved about 11 days earlier than in 2025</div>
       <div class="opt" data-why="Blames noise for an error with a pattern: too high on some days and too low on others, a fixed distance apart, is a shift">Spring weather is more variable than summer weather</div>
       <div class="opt" data-why="Mixes up the weekly and the annual pattern: a weekday error would repeat every week, not on a few days">The weekend is Friday and Saturday, not Saturday and Sunday</div>
       <div class="opt" data-why="Reads a holiday as growth: a trend error would grow with the horizon, not sit on a few days">Demand grew faster in 2026 than the model assumed</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> The model repeats the 2025 dip on the 2025 dates. In 2026 the dip comes earlier: the model is too high where Eid now is, and too low where it was.</div>
+    <div class="callout tip why"><b>Why.</b> The model repeats the 2025 dip on the 2025 dates: too high where Eid now is, too low where it was.</div>
   </div>
   <aside class="notes"><p>Answer: A. The pair "too high, then too low, about eleven days apart" is the signature of a moving holiday. In 2026 the first day of Eid al-Fitr in the lab calendar is 20 March, against 30 March in 2025.</p></aside>
 </section>
@@ -325,8 +322,8 @@ res.seasonal["seasonal_7"]
 res.seasonal["seasonal_365"]
 res.resid</code></pre>
     <ul class="bullets small">
-      <li>Each season is smoothed over its own cycles and may change slowly over the years.</li>
-      <li><b>Robust</b> fitting gives an odd day little weight, so an outage stays in the remainder and does not bend the season.</li>
+      <li>Each season is smoothed over its own cycles and may change slowly.</li>
+      <li><b>Robust</b> fitting gives an odd day little weight: an outage stays in the remainder.</li>
       <li>The four parts add up to the log of demand exactly. Check it.</li>
     </ul>
   </div>
@@ -362,19 +359,19 @@ res.resid</code></pre>
     <tr><td>Al-Jabal (R03)</td><td class="num">0.40</td><td class="num">0.71</td><td class="num">0.34</td><td>cool mountain: a weaker summer</td></tr>
     <tr class="hl"><td>Al-Mina (R11)</td><td class="num">0.89</td><td class="num">0.83</td><td class="num">0.56</td><td>industrial port: a trend that is too strong</td></tr>
   </table>
-  <p class="small mt-s">Trend strength depends on the window: Al-Rimal's is 0.50 over nine years and 0.19 over five. Compare regions within one table.</p>
-  <aside class="notes"><p>Lab 1.3 step 3, four of the twelve rows. The table uses five years so that twelve decompositions run in under a minute. Ask what is odd about Al-Mina before the next slide but one: a trend strength of 0.89 in five years is not growth, it is a step.</p></aside>
+  <p class="small mt-s">Trend strength depends on the window: compare regions within one table.</p>
+  <aside class="notes"><p>Al-Rimal's trend strength is 0.50 over nine years and 0.19 over five. Lab 1.3 step 3, four of the twelve rows. The table uses five years so that twelve decompositions run in under a minute. Ask what is odd about Al-Mina before the next slide but one: a trend strength of 0.89 in five years is not growth, it is a step.</p></aside>
 </section>
 
 <section class="slide" data-label="The remainder" id="what-the-remainder-holds" data-lo="LO1">
   <div class="kicker">Read what is left</div>
   <h2>The remainder is the to-do list of the next model</h2>
   <div class="cols cols-3">
-    <div class="stat"><div class="big">-13%</div><div class="lbl">mean remainder on the 54 main Eid days of nine years</div></div>
-    <div class="stat"><div class="big">2 of 12</div><div class="lbl">largest remainders are Eid days; most are weather swings</div></div>
+    <div class="stat"><div class="big">-13%</div><div class="lbl">mean remainder on the 54 main Eid days</div></div>
+    <div class="stat"><div class="big">2 of 12</div><div class="lbl">largest remainders are Eid days; most are weather</div></div>
     <div class="stat"><div class="big">-0.35</div><div class="lbl">log remainder on 14 March 2023, the outage</div></div>
   </div>
-  <div class="callout warn small mt"><b>What goes wrong.</b> Expecting holidays to top the list. In a hot region a week that is warmer or cooler than normal moves demand more than Eid does.</div>
+  <div class="callout warn small mt"><b>What goes wrong.</b> Expecting holidays to top the list. An unusually hot or cool week moves demand more than Eid.</div>
   <aside class="notes"><p>Lab 1.3 step 4. The finding is unflattering to the tidy story and worth keeping: the largest single remainders are days when the temperature was far from its normal for the date, because a fixed annual season knows the normal and not the day. Eid shows as a consistent average, not as the extremes. So the next model needs two things the decomposition cannot hold: the temperature and the moving calendar. That is Lab 2.3.</p></aside>
 </section>
 
@@ -385,10 +382,10 @@ res.resid</code></pre>
     <ul class="bullets small">
       <li>On 1 July 2022 six industrial feeders joined the region.</li>
       <li>A decomposition smooths the step into a steep trend.</li>
-      <li>A model trained across the step reads it as fast growth, or averages two levels.</li>
+      <li>A model trained across it reads fast growth, or averages two levels.</li>
     </ul>
     <div class="stack">
-      <div class="card c-teal flat"><h4>Options</h4><p class="small mb0">Train after the break. Or tell the model: a step regressor, or forecast the new feeders apart.</p></div>
+      <div class="card c-teal flat"><h4>Options</h4><p class="small mb0">Train after the break, add a step regressor, or forecast the new feeders apart.</p></div>
       <div class="card c-coral flat"><h4>How you find out</h4><p class="small mb0">The yearly means, then a question to network operations.</p></div>
     </div>
   </div>
@@ -399,14 +396,14 @@ res.resid</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>What does this remainder tell you?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">You decompose a region's log demand with weekly and annual periods. The remainder is near zero on average, but about -0.12 on the same ten days every year: the days around the two Eids. What do you conclude?</p>
+    <p class="lead">You decompose a region's log demand with weekly and annual periods. The remainder is near zero, except about -0.12 on the ten days around the two Eids, every year. What do you conclude?</p>
     <div class="opts">
       <div class="opt" data-why="Asks the season to hold what moves: a longer smoothing window still assumes the same dates each year">The annual season needs a longer smoothing window</div>
       <div class="opt" data-why="Treats a regular effect as an outlier: robust fitting keeps it out of the season, it does not explain it">The fit should be made robust so these days are ignored</div>
       <div class="opt" data-why="Reads a level effect as a variance problem: the log already handles swings that grow with the level">The series should be decomposed without the logarithm</div>
       <div class="opt" data-ok>The effect is real and regular, and needs a regressor of its own</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A fixed 365-day season cannot hold an event that moves 11 days a year, so the effect stays in the remainder. A calendar regressor can carry it.</div>
+    <div class="callout tip why"><b>Why.</b> A fixed 365-day season cannot hold an event that moves 11 days a year. A calendar regressor can.</div>
   </div>
   <aside class="notes"><p>Answer: D. Option B is the tempting one: robust fitting is the right setting, and it is the reason the effect shows so cleanly in the remainder. It still leaves the effect unexplained.</p></aside>
 </section>
@@ -422,12 +419,11 @@ res.resid</code></pre>
   <div class="kicker">The benchmark floor</div>
   <h2>Before any model, find out how good "no model" is</h2>
   <div class="cols cols-3 gap-s">
-    <div class="card c-navy"><h4>It costs nothing</h4><p class="small mb0">No fitting, no tuning, no upkeep. It cannot break in production.</p></div>
-    <div class="card c-teal"><h4>It is often good</h4><p class="small mb0">On strongly seasonal series, repeating the right past period is hard to beat.</p></div>
-    <div class="card c-coral"><h4>It sets the price</h4><p class="small mb0">Every later method reports its distance to the floor, not its own error alone.</p></div>
+    <div class="card c-navy"><h4>It costs nothing</h4><p class="small mb0">No fitting, no tuning, no upkeep.</p></div>
+    <div class="card c-teal"><h4>It is often good</h4><p class="small mb0">On seasonal series, repeating the right past period is hard to beat.</p></div>
+    <div class="card c-coral"><h4>It sets the price</h4><p class="small mb0">Every later method reports its distance to the floor.</p></div>
   </div>
-  <div class="callout warn mt"><b>What goes wrong.</b> "Our model has a 4% error" says nothing until you know that repeating last year gives 5%, or 3%.</div>
-  <aside class="notes"><p>This is the habit the course is named for. Participants met a baseline in DS-204; the forecasting version has a twist: there are several naive forecasts, and which one is the floor depends on the series and the horizon. That is what Lab 1.4 finds out.</p></aside>
+  <aside class="notes"><p>This is the habit the course is named for. Participants met the baseline ladder in AE-201; the forecasting version has a twist: there are several naive forecasts, and which one is the floor depends on the series and the horizon. That is what Lab 1.4 finds out.</p></aside>
 </section>
 
 <section class="slide" data-label="Naive forecasts" id="naive-and-seasonal-naive" data-lo="LO1">
@@ -461,12 +457,12 @@ def seasonal_naive(train, h, m):
     </div>
     <ul class="bullets small">
       <li>The <b>origin</b> is the last day the forecaster has seen.</li>
-      <li>13 origins, 28 days apart: every day of 2025 is tested exactly once.</li>
+      <li>13 origins, 28 days apart: every day of 2025 is tested once.</li>
       <li>Each fold trains on the 1,096 days before its origin.</li>
-      <li>Nothing after the origin may reach the forecast.</li>
+      <li>Nothing after the origin reaches the forecast.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The fold shown starts on 18 June 2025: demand climbs into summer, last week's values stay flat and fall behind, last year's values climb with it. One fold is an anecdote; thirteen are a measurement. This is time series cross-validation: unlike the shuffled folds of DS-204, the order of time is kept and training always ends before testing starts. The last bullet is the rule Day 4 audits.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, time series cross-validation.</p></aside>
+  <aside class="notes"><p>The fold shown starts on 18 June 2025: demand climbs into summer, last week's values stay flat and fall behind, last year's values climb with it. One fold is an anecdote; thirteen are a measurement. This is time series cross-validation: unlike the shuffled folds participants met in AE-201, the order of time is kept and training always ends before testing starts. The last bullet is the rule Day 4 audits.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, time series cross-validation.</p></aside>
 </section>
 
 <section class="slide" data-label="Scaled error" id="scaled-error" data-lo="LO1">
@@ -479,13 +475,13 @@ def seasonal_naive(train, h, m):
     err = np.mean(np.abs(actual - forecast))
     return err / scale</code></pre>
     <ul class="bullets small">
-      <li>The numerator: mean absolute error on the test days.</li>
-      <li>The denominator: the error of "last week" <b>inside the training data</b>, one week ahead.</li>
+      <li>Numerator: mean absolute error on the test days.</li>
+      <li>Denominator: the error of "last week" <b>inside the training data</b>.</li>
       <li>No unit. Below 1 beats that in-sample error.</li>
-      <li>Above 1 at 28 days is normal: the yardstick is one week ahead.</li>
+      <li>Above 1 at 28 days is normal.</li>
     </ul>
   </div>
-  <aside class="notes"><p>This is the mean absolute scaled error (MASE). Why not a percentage error: it explodes near zero, which feeders reach, and it punishes over-forecasts and under-forecasts unequally. Why the denominator comes from training data: it must not depend on the test window, or the scale itself would leak. From now on the number to watch is the distance to the floor, not the distance to 1.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, evaluating point forecast accuracy.</p></aside>
+  <aside class="notes"><p>This is the mean absolute scaled error (MASE). Above 1 at 28 days is normal because the yardstick is a one-week-ahead error. The next slide says why the course does not lead with a percentage error. Why the denominator comes from training data: it must not depend on the test window, or the scale itself would leak. From now on the number to watch is the distance to the floor, not the distance to 1.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, evaluating point forecast accuracy.</p></aside>
 </section>
 
 <section class="slide" data-label="The floor" id="the-floor-table" data-lo="LO1">
@@ -497,8 +493,28 @@ def seasonal_naive(train, h, m):
     <tr><td>Last week (m = 7)</td><td class="num">1.62</td><td class="num">1.18</td><td class="num">1.77</td><td class="num">1.46</td><td class="num">2.05</td></tr>
     <tr class="hl"><td>Same weekday last year (m = 364)</td><td class="num">1.06</td><td class="num">0.92</td><td class="num">0.96</td><td class="num">1.08</td><td class="num">1.28</td></tr>
   </table>
-  <div class="callout tip small mt-s"><b>Report by horizon.</b> One average hides that "last week" is close in week 1 and twice as bad in week 4.</div>
+  <div class="callout tip small mt-s"><b>Report by horizon.</b> "Last week" is close in week 1 and far worse in week 4.</div>
   <aside class="notes"><p>This table is LO1's evidence: scaled errors by horizon. Read it by column, then by row. "Last week" loses because the temperature four weeks ahead is closer to the same weeks last year than to last week. Note that the floor's error also differs by week, from 0.92 to 1.28, although "the same weekday last year" does not age with the horizon: each week of the horizon covers other calendar days, and the four weeks differ in how far this year has moved from last year. Methods that see the temperature and the level at the origin are where Day 2 starts.</p></aside>
+</section>
+
+<section class="slide" data-label="MAPE" id="mape-against-the-floor" data-lo="LO1">
+  <div class="kicker">Lab 1.4 · step 5 · percentage errors</div>
+  <h2>A MAPE means something only next to the floor's MAPE</h2>
+  <div class="cols cols-2">
+    <table class="t small">
+      <tr><th>Al-Rimal, 13 origins</th><th class="num">MAPE</th></tr>
+      <tr><td>Naive (last day)</td><td class="num">12.4%</td></tr>
+      <tr><td>Last week (m = 7)</td><td class="num">11.9%</td></tr>
+      <tr class="hl"><td>Same weekday last year (m = 364)</td><td class="num">7.9%</td></tr>
+    </table>
+    <ul class="bullets small">
+      <li>A vendor's "MAPE 9%" here is worse than repeating last year.</li>
+      <li>A model at 6.3% removes 1 - 6.3 / 7.9 = 20% of the floor's error.</li>
+      <li>MAPE (mean absolute percentage error) divides by each day's actual value.</li>
+    </ul>
+  </div>
+  <div class="callout warn small mt-s"><b>Near zero it explodes.</b> Actual 2 MWh, forecast 5 MWh: one day's error is 150%. A scaled error does not divide by the day.</div>
+  <aside class="notes"><p>The MAPE column is printed by the "Look at" cell of Lab 1.4 step 5, on the same three backtests as the scaled errors. The ranking is the same as by scaled error; what changes is that a percentage invites comparison with numbers from elsewhere. "Our model has a 4% error" says nothing until you know whether repeating last year gives 5% or 3%. The 6.3% model is a worked example, not a lab result. MAPE also treats over- and under-forecasts unequally: a forecast can be at most 100% too low, but without limit too high. New feeders, outages and small industrial feeders on holidays reach values near zero, which is why the course leads with the scaled error.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, evaluating point forecast accuracy.</p></aside>
 </section>
 
 <section class="slide" data-label="Where it fails" id="where-the-floor-fails" data-lo="LO1">
@@ -511,7 +527,7 @@ def seasonal_naive(train, h, m):
     </div>
     <ul class="bullets small">
       <li>Last year's Eid was about 11 days later: the floor puts the dip on the wrong days.</li>
-      <li>Eleven days are 3% of the year, so the overall score barely moves.</li>
+      <li>Eleven days barely move the year's score.</li>
       <li>They are the days the purchasing lead remembers.</li>
     </ul>
   </div>
@@ -522,14 +538,14 @@ def seasonal_naive(train, h, m):
   <div class="kicker">Checkpoint</div>
   <h2>Which backtest is a fair floor?</h2>
   <div class="quiz" data-type="single" data-lo="LO1">
-    <p class="lead">A colleague reports a floor for a 28-day daily forecast: seasonal naive with m = 7, tested on the 28 days after one origin in January, error 0.28 after scaling. What is the main weakness?</p>
+    <p class="lead">A colleague reports a floor for a 28-day daily forecast: seasonal naive with m = 7, tested on 28 days after one January origin, scaled error 0.28. What is the main weakness?</p>
     <div class="opts">
       <div class="opt" data-why="Thinks the scale must be recomputed on test data: the denominator belongs to the training window by design">The scale should come from the test days, not the training days</div>
       <div class="opt" data-ok>One origin in a calm month says little about the other eleven</div>
       <div class="opt" data-why="Assumes a floor must be a fitted model: a floor is the best method that needs no fitting">A seasonal naive forecast is too simple to count as a floor</div>
       <div class="opt" data-why="Confuses the horizon with the season: the horizon is fixed by the decision and stays at 28">The horizon should be shortened to 7 days to match m = 7</div>
     </div>
-    <div class="callout tip why"><b>Why.</b> A single fold is an anecdote. In the lab the same method scores 0.28 in the first fold and 1.62 over 13 folds that cover the year.</div>
+    <div class="callout tip why"><b>Why.</b> One fold is an anecdote: the same method scores 0.28 in the first fold and 1.62 over 13.</div>
   </div>
   <aside class="notes"><p>Answer: B. The numbers are real: Lab 1.4's first fold (January 2025) gives 0.282 for "last week", and the full backtest 1.616. A second weakness worth naming: m = 364 was never tried, so the colleague does not know which naive forecast is the floor.</p></aside>
 </section>
@@ -543,9 +559,9 @@ def seasonal_naive(train, h, m):
   <div class="kicker">Day 1 · wrap-up</div>
   <h2>Three things to keep</h2>
   <div class="cols cols-3">
-    <div class="card c-teal"><h4>The frame comes first</h4><p class="small mb0">The decision fixes the horizon, the level and the quantile. For Shams Power: 28 days, daily, by region, the 80th percentile.</p></div>
-    <div class="card c-coral"><h4>Look, then decompose</h4><p class="small mb0">Summer is temperature, the weekend is Friday and Saturday, Eid moves. What the decomposition cannot hold sits in the remainder.</p></div>
-    <div class="card c-purple"><h4>The floor is 1.06</h4><p class="small mb0">"The same weekday last year", over 13 rolling origins. It fails on Eid days. Tomorrow's methods must beat it.</p></div>
+    <div class="card c-teal"><h4>The frame comes first</h4><p class="small mb0">The decision fixes horizon, level and quantile: 28 days, daily, by region, the 80th percentile.</p></div>
+    <div class="card c-coral"><h4>Look, then decompose</h4><p class="small mb0">Summer is temperature, the weekend is Friday and Saturday, Eid moves. The rest sits in the remainder.</p></div>
+    <div class="card c-purple"><h4>The floor is 1.06</h4><p class="small mb0">"The same weekday last year", over 13 origins; MAPE 7.9%. It fails on Eid days.</p></div>
   </div>
   <aside class="notes"><p>Ask each table for the one number from today they would put in a forecast note. Good answers: the floor's 1.06, the 80th percentile, the 2.17 on Eid days.</p></aside>
 </section>
@@ -553,6 +569,6 @@ def seasonal_naive(train, h, m):
 <section class="slide dark" id="next" data-label="Next">
   <div class="kicker">Next</div>
   <h2>Day 2: Statistical forecasters</h2>
-  <p class="lead">Exponential smoothing and ARIMA against the floor, then temperature and Hijri regressors for the Eid days, then the question of whether an 80% interval holds 80% of the time. Unfinished labs can be finished at home: none is needed tomorrow.</p>
-  <aside class="notes"><p>Nothing to install for Day 2. Every Day 2 lab starts from the data files and the supplied floor table.</p></aside>
+  <p class="lead">Exponential smoothing and ARIMA against the floor, temperature and Hijri regressors, and whether an 80% interval holds 80% of the time.</p>
+  <aside class="notes"><p>Unfinished labs can be finished at home: none is needed tomorrow. Nothing to install for Day 2. Every Day 2 lab starts from the data files and the supplied floor table.</p></aside>
 </section>
