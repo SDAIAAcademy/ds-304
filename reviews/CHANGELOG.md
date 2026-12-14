@@ -1,5 +1,14 @@
 # Changes
 
+## 2027.3.0 (2026-12-14)
+
+- Changed: the prerequisite "DS-204 Machine Learning for Tabular Data: Baselines and Validation" is now "AE-201 Machine Learning Foundations and Model Evaluation"; the speaker notes that recalled DS-204 on day 1 now recall AE-201.
+- Removed: the model-ageing and retraining-schedule material, now taught in DS-305: slides `model-age`, `retraining-schedules` and `when-models-go-stale` (day 3, session 4), the session outcome on retraining schedules, the retraining stretch of Lab 3.2 with its reference file `d3_2_retrain.json`, `labs/_tools/retrain_schedules.py` with `retrain_schedules.json`, and practice question `q-retraining-schedule-01`.
+- Added: `mape-against-the-floor` (day 1, session 4): a percentage error read against the floor's, and why it explodes near zero; Lab 1.4 now prints the mean absolute percentage error of the three naive methods (12.4%, 11.9% and 7.9%) and checks that the floor is lowest; the day 1 session 4 outcome mentions it.
+- Added: one recall line of AE-201 on `local-and-global-models` (day 3, session 2) and on `three-doors-for-leakage` (day 4, session 1), so neither session re-teaches boosting or the leakage audit.
+- Tightened: slide text on all four days, with detail moved into the speaker notes; no lab number changed.
+- Added: 20 practice questions in exam style, one or more for each of the 16 sessions, including two with two answers.
+
 ## 2027.2.0 (2026-11-24)
 
 - Added: comparing retraining schedules by how forecast error grows with the age of the model, on `model-age`, `retraining-schedules` and `when-models-go-stale` (day 3, session 4), with a new session outcome.

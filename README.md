@@ -98,7 +98,7 @@ Two synthetic datasets are supplied in `labs/capstone/data/`: 36 electric-vehicl
 ## Prerequisites
 
 - DS-201 Statistical Inference by Simulation
-- DS-204 Machine Learning for Tabular Data: Baselines and Validation
+- AE-201 Machine Learning Foundations and Model Evaluation
 - Resamples and reshapes time-indexed data in a dataframe
 
 <!-- academy:tools -->

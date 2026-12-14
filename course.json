@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-304",
   "code": "DS-304",
-  "version": "2027.2.0",
+  "version": "2027.3.0",
   "lang": "en",
   "title": {
     "en": "Forecasting and Time Series",
@@ -20,7 +20,7 @@
   "audience": "Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
   "prerequisites": [
     "DS-201 Statistical Inference by Simulation",
-    "DS-204 Machine Learning for Tabular Data: Baselines and Validation",
+    "AE-201 Machine Learning Foundations and Model Evaluation",
     "Resamples and reshapes time-indexed data in a dataframe"
   ],
   "site": {
@@ -211,7 +211,7 @@
           "outcomes": [
             "Write naive and seasonal-naive forecasts",
             "Run a rolling-origin backtest over 28-day horizons",
-            "Report scaled errors by horizon and name the floor"
+            "Report scaled errors by horizon, name the floor and read any MAPE against the floor's"
           ],
           "lo": [
             "LO1"
@@ -567,8 +567,7 @@
           "outcomes": [
             "Compute skill against the floor for every method",
             "Weigh accuracy against run time, upkeep and licence",
-            "Defend the simplest method within noise of the best",
-            "Compare how forecast error grows under different retraining schedules and choose one"
+            "Defend the simplest method within noise of the best"
           ],
           "lo": [
             "LO3"
