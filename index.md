@@ -35,22 +35,22 @@ Slides: https://sdaiaacademy.github.io/ds-304/slides/day1.md
   - Separate a forecast from a plan and a target
   - Fix horizon, granularity and level from the decision
   - Turn the cost of over- and under-forecasting into a target quantile
-  - [Lab 1.1: Frame three requests (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D1_1_write_horizon_error.ipynb)
+  - [Lab 1.1: Frame three requests (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_1_write_horizon_error.ipynb)
 - **Session 2: Seeing structure**
   - Plot a series at three time scales and name what each shows
   - Measure the weekday profile and the Eid dip
   - Explain why a Hijri holiday is not a seasonal pattern
-  - [Lab 1.2: Three time scales (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D1_2_plot_one_region.ipynb)
+  - [Lab 1.2: Three time scales (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_2_plot_one_region.ipynb)
 - **Session 3: Decomposition**
   - Decompose a series with weekly and annual seasons
   - Compute the strength of trend and of seasonality
   - Read the remainder for holidays, outages and breaks
-  - [Lab 1.3: Decompose and measure strength (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D1_3_decompose_regional_demand.ipynb)
+  - [Lab 1.3: Decompose and measure strength (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_3_decompose_regional_demand.ipynb)
 - **Session 4: The benchmark floor**
   - Write naive and seasonal-naive forecasts
   - Run a rolling-origin backtest over 28-day horizons
   - Report scaled errors by horizon and name the floor
-  - [Lab 1.4: The benchmark floor (AI-off) (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D1_4_backtest_naive_seasonal.ipynb)
+  - [Lab 1.4: The benchmark floor (AI-off) (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_4_backtest_naive_seasonal.ipynb)
 
 ### Day 2: Statistical forecasters
 
@@ -60,22 +60,22 @@ Slides: https://sdaiaacademy.github.io/ds-304/slides/day2.md
   - Compute simple exponential smoothing by hand
   - Fit ETS models with a weekly season
   - Combine a decomposition with ETS and score it against the floor
-  - [Lab 2.1: Exponential smoothing against the floor (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D2_1_fit_exponential_smoothing.ipynb)
+  - [Lab 2.1: Exponential smoothing against the floor (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_1_fit_exponential_smoothing.ipynb)
 - **Session 2: ARIMA-family models**
   - Difference a series and read its autocorrelation
   - Fit a seasonal ARIMA model
   - Check residuals with a portmanteau test before trusting intervals
-  - [Lab 2.2: A seasonal ARIMA with checked residuals (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D2_2_fit_seasonal_arima.ipynb)
+  - [Lab 2.2: A seasonal ARIMA with checked residuals (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_2_fit_seasonal_arima.ipynb)
 - **Session 3: Weather and moving holidays**
   - Build cooling-degree and Hijri holiday regressors
   - Fit a regression with ARIMA errors
   - Separate what is known at the origin from what is measured later
-  - [Lab 2.3: Weather and Hijri regressors (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D2_3_add_temperature_hijri.ipynb)
+  - [Lab 2.3: Weather and Hijri regressors (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_3_add_temperature_hijri.ipynb)
 - **Session 4: Intervals that hold**
   - Measure the coverage of 80% and 95% intervals in a backtest
   - Score quantiles with pinball loss
   - Rebuild intervals from backtest errors when the model's are too narrow
-  - [Lab 2.4: Interval coverage in the backtest (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D2_4_measure_80_95.ipynb)
+  - [Lab 2.4: Interval coverage in the backtest (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_4_measure_80_95.ipynb)
 
 ### Day 3: Many series and pretrained models
 
@@ -85,23 +85,23 @@ Slides: https://sdaiaacademy.github.io/ds-304/slides/day3.md
   - Forecast every series of a two-level hierarchy
   - Reconcile bottom-up, top-down and by least squares
   - Compare errors at the feeder and the regional level
-  - [Lab 3.1: Feeders that add up to their region (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D3_1_fit_per_feeder.ipynb)
+  - [Lab 3.1: Feeders that add up to their region (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_1_fit_per_feeder.ipynb)
 - **Session 2: Global boosted forecasters**
   - Build lag and calendar features that use nothing after the origin
   - Train one boosted model on scaled targets across series
   - Backtest it with point and quantile scores on held-out weeks
-  - [Lab 3.2: One boosted model across feeders (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D3_2_backtest_one_boosted.ipynb)
+  - [Lab 3.2: One boosted model across feeders (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_2_backtest_one_boosted.ipynb)
 - **Session 3: Pretrained zero-shot forecasters**
   - Run a pretrained forecaster zero-shot on held-out weeks
   - Record accuracy, quantile scores and run time
   - Read a model card for licence and permitted use
-  - [Lab 3.3: A pretrained forecaster, zero-shot (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D3_3_run_pretrained_forecaster.ipynb)
+  - [Lab 3.3: A pretrained forecaster, zero-shot (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_3_run_pretrained_forecaster.ipynb)
 - **Session 4: Choosing among families**
   - Compute skill against the floor for every method
   - Weigh accuracy against run time, upkeep and licence
   - Defend the simplest method within noise of the best
   - Compare how forecast error grows under different retraining schedules and choose one
-  - [Lab 3.4: The scorecard (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D3_4_fill_scorecard_accuracy.ipynb)
+  - [Lab 3.4: The scorecard (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_4_fill_scorecard_accuracy.ipynb)
 
 ### Day 4: Review and communicate
 
@@ -111,22 +111,22 @@ Slides: https://sdaiaacademy.github.io/ds-304/slides/day4.md
   - Find features and regressors that use data after the origin
   - Recognise selection on the test window
   - Correct a backtest and report the score before and after
-  - [Lab 4.1: Three leaks in a backtest (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D4_1_find_three_seeded.ipynb)
+  - [Lab 4.1: Three leaks in a backtest (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_1_find_three_seeded.ipynb)
 - **Session 2: New and short series**
   - Forecast a short series from its own history
   - Pool information from similar series
   - Compare pooled, global and pretrained forecasts on a new series
-  - [Lab 4.2: Feeders with eight weeks of history (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D4_2_forecast_feeder_eight.ipynb)
+  - [Lab 4.2: Feeders with eight weeks of history (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_2_forecast_feeder_eight.ipynb)
 - **Session 3: Combining forecasts**
   - Average forecasts from different method families
   - Choose the best single method without looking at the test folds
   - Combine quantiles and check coverage
-  - [Lab 4.3: Does the average beat the best? (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D4_3_test_whether_average.ipynb)
+  - [Lab 4.3: Does the average beat the best? (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_3_test_whether_average.ipynb)
 - **Session 4: Fan charts and forecast notes**
   - Draw a fan chart from quantile forecasts
   - State interval coverage in plain words
   - Write a forecast note that says when not to use the forecast
-  - [Lab 4.4: Fan chart and planner's note (25 min)](https://sdaiaacademy.github.io/ds-304/labs/D4_4_draw_fan_chart.ipynb)
+  - [Lab 4.4: Fan chart and planner's note (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_4_draw_fan_chart.ipynb)
 
 ### Capstone: Capstone project presentations
 
@@ -217,4 +217,4 @@ A forecasting analysis on a supplied or public dataset with three method familie
 
 SDAIA Academy · Data Science Track · Forecasting and Time Series
 
-Course version 2027.2.0 · engine 1.0.0 · built 2026-12-09 · commit e7dd21e
+Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 3ed12d8

@@ -200,7 +200,7 @@ Lab 1.1 · 25 min
 
 Turn three requests from Shams Power planners into a forecast frame each: the decision, horizon, level, error measure and target quantile.
 
-[D1_1_write_horizon_error.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D1_1_write_horizon_error.ipynb)
+[D1_1_write_horizon_error.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_1_write_horizon_error.ipynb)
 
 - [ ] Read the three requests and name the decision behind each (5 min)
 - [ ] Set horizon, granularity and level for each (6 min)
@@ -298,7 +298,7 @@ Lab 1.2 · 25 min
 
 Plot Al-Rimal's demand over nine years, one year and four weeks, shade Ramadan and Eid, and measure the weekday profile and the Eid dip of every year.
 
-[D1_2_plot_one_region.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D1_2_plot_one_region.ipynb)
+[D1_2_plot_one_region.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_2_plot_one_region.ipynb)
 
 - [ ] Plot nine years and name the trend and the annual shape (5 min)
 - [ ] Plot one year against temperature (5 min)
@@ -420,7 +420,7 @@ Lab 1.3 · 25 min
 
 Decompose regional demand into trend, weekly season, annual season and remainder, compute the strength of each for the 12 regions and read what the remainder holds.
 
-[D1_3_decompose_regional_demand.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D1_3_decompose_regional_demand.ipynb)
+[D1_3_decompose_regional_demand.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_3_decompose_regional_demand.ipynb)
 
 - [ ] Decompose log demand with weekly and annual periods (6 min)
 - [ ] Compute the strength of trend and of each season (6 min)
@@ -540,7 +540,7 @@ Lab 1.4 · 25 min
 
 Write the rolling origins, the naive forecasts and the scaled error yourself, without AI, and backtest three naive methods over 13 origins of 28 days to set the floor.
 
-[D1_4_backtest_naive_seasonal.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D1_4_backtest_naive_seasonal.ipynb)
+[D1_4_backtest_naive_seasonal.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_4_backtest_naive_seasonal.ipynb)
 
 - [ ] Write the rolling origins (5 min)
 - [ ] Write the naive and seasonal-naive forecasts (5 min)
@@ -707,7 +707,7 @@ Lab 2.1 · 25 min
 
 Write simple exponential smoothing, fit ETS with a weekly season, add the annual season through a decomposition and score all of them against the floor.
 
-[D2_1_fit_exponential_smoothing.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D2_1_fit_exponential_smoothing.ipynb)
+[D2_1_fit_exponential_smoothing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_1_fit_exponential_smoothing.ipynb)
 
 - [ ] Write simple exponential smoothing by hand (6 min)
 - [ ] Fit ETS with a weekly season and score it (6 min)
@@ -836,7 +836,7 @@ Lab 2.2 · 25 min
 
 Difference the series, fit a seasonal ARIMA model, test its residuals, add annual Fourier terms and score each step against the floor.
 
-[D2_2_fit_seasonal_arima.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D2_2_fit_seasonal_arima.ipynb)
+[D2_2_fit_seasonal_arima.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_2_fit_seasonal_arima.ipynb)
 
 - [ ] Difference the series and read the autocorrelation (5 min)
 - [ ] Fit a seasonal ARIMA and score it (6 min)
@@ -945,7 +945,7 @@ Lab 2.3 · 25 min
 
 Add temperature and Ramadan, Eid and national-day regressors to the ARIMA model, measure the gain on Eid days, and compare an honest temperature with the one measured later.
 
-[D2_3_add_temperature_hijri.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D2_3_add_temperature_hijri.ipynb)
+[D2_3_add_temperature_hijri.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_3_add_temperature_hijri.ipynb)
 
 - [ ] Build cooling degrees and holiday regressors (5 min)
 - [ ] Fit the regression with weather only (5 min)
@@ -1075,7 +1075,7 @@ Lab 2.4 · 25 min
 
 Measure the 80% and 95% coverage of three supplied backtests by horizon week, score their quantiles with pinball loss and rebuild the intervals from the errors of earlier folds.
 
-[D2_4_measure_80_95.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D2_4_measure_80_95.ipynb)
+[D2_4_measure_80_95.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_4_measure_80_95.ipynb)
 
 - [ ] Compute 80% and 95% coverage for three models (5 min)
 - [ ] Break coverage down by horizon week (4 min)
@@ -1252,7 +1252,7 @@ Lab 3.1 · 25 min
 
 Forecast every feeder of one region and the region itself, show that the forecasts disagree, reconcile them three ways and compare errors at both levels.
 
-[D3_1_fit_per_feeder.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D3_1_fit_per_feeder.ipynb)
+[D3_1_fit_per_feeder.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_1_fit_per_feeder.ipynb)
 
 - [ ] Forecast every feeder of one region, and the region (6 min)
 - [ ] Show that the forecasts do not add up (3 min)
@@ -1385,7 +1385,7 @@ Lab 3.2 · 25 min
 
 Train one LightGBM model on lag and calendar features across the feeders, backtest it on the eight held-out weeks against per-feeder floors and add quantile models.
 
-[D3_2_backtest_one_boosted.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D3_2_backtest_one_boosted.ipynb)
+[D3_2_backtest_one_boosted.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_2_backtest_one_boosted.ipynb)
 
 - [ ] Read the frame: one row per feeder, origin and horizon day (4 min)
 - [ ] Train one boosted model on scaled targets (6 min)
@@ -1488,7 +1488,7 @@ Lab 3.3 · 25 min
 
 Run a small pretrained forecaster zero-shot on the feeders, time it, score it on the eight held-out weeks, and record the licence of four models from three families, from their model cards.
 
-[D3_3_run_pretrained_forecaster.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D3_3_run_pretrained_forecaster.ipynb)
+[D3_3_run_pretrained_forecaster.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_3_run_pretrained_forecaster.ipynb)
 
 - [ ] Load the forecaster and forecast one feeder (5 min)
 - [ ] Forecast the feeders zero-shot and time the run (6 min)
@@ -1638,7 +1638,7 @@ Lab 3.4 · 25 min
 
 Fill a scorecard of accuracy, cost and licence for five method families from the measured results, rank them under two planners' weightings and write the choice.
 
-[D3_4_fill_scorecard_accuracy.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D3_4_fill_scorecard_accuracy.ipynb)
+[D3_4_fill_scorecard_accuracy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_4_fill_scorecard_accuracy.ipynb)
 
 - [ ] Load the measured results of five methods (3 min)
 - [ ] Compute skill against the floor (5 min)
@@ -1816,7 +1816,7 @@ Lab 4.1 · 25 min
 
 Review a backtest with three seeded faults, fix each one, and write a review memo with the score before and after every fix.
 
-[D4_1_find_three_seeded.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D4_1_find_three_seeded.ipynb)
+[D4_1_find_three_seeded.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_1_find_three_seeded.ipynb)
 
 - [ ] Run the faulty backtest and record its score (3 min)
 - [ ] Find and fix the feature that sees the future (6 min)
@@ -1917,7 +1917,7 @@ Lab 4.2 · 25 min
 
 Forecast the twelve new feeders from their first eight weeks with their own history, a pooled profile, the global model and the pretrained forecaster, and compare.
 
-[D4_2_forecast_feeder_eight.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D4_2_forecast_feeder_eight.ipynb)
+[D4_2_forecast_feeder_eight.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_2_forecast_feeder_eight.ipynb)
 
 - [ ] Meet the twelve feeders with eight weeks of history (3 min)
 - [ ] Forecast each from its own history (5 min)
@@ -2015,7 +2015,7 @@ Lab 4.3 · 25 min
 
 Average three supplied backtests, choose the best single method on the early folds only, and test on the late folds whether the average beats it.
 
-[D4_3_test_whether_average.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D4_3_test_whether_average.ipynb)
+[D4_3_test_whether_average.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_3_test_whether_average.ipynb)
 
 - [ ] Load three backtests and score each (4 min)
 - [ ] Average them and score the average (5 min)
@@ -2126,7 +2126,7 @@ Lab 4.4 · 25 min
 
 Draw the fan chart of the next 28 days for Al-Rimal, write the planner's note with its coverage statement and limits, and choose the capstone dataset.
 
-[D4_4_draw_fan_chart.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D4_4_draw_fan_chart.ipynb)
+[D4_4_draw_fan_chart.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_4_draw_fan_chart.ipynb)
 
 - [ ] Draw the fan chart for the next 28 days (7 min)
 - [ ] State the backtest coverage in plain words (4 min)

@@ -155,7 +155,7 @@ Lab 2.1 · 25 min
 
 Write simple exponential smoothing, fit ETS with a weekly season, add the annual season through a decomposition and score all of them against the floor.
 
-[D2_1_fit_exponential_smoothing.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D2_1_fit_exponential_smoothing.ipynb)
+[D2_1_fit_exponential_smoothing.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_1_fit_exponential_smoothing.ipynb)
 
 - [ ] Write simple exponential smoothing by hand (6 min)
 - [ ] Fit ETS with a weekly season and score it (6 min)
@@ -284,7 +284,7 @@ Lab 2.2 · 25 min
 
 Difference the series, fit a seasonal ARIMA model, test its residuals, add annual Fourier terms and score each step against the floor.
 
-[D2_2_fit_seasonal_arima.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D2_2_fit_seasonal_arima.ipynb)
+[D2_2_fit_seasonal_arima.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_2_fit_seasonal_arima.ipynb)
 
 - [ ] Difference the series and read the autocorrelation (5 min)
 - [ ] Fit a seasonal ARIMA and score it (6 min)
@@ -393,7 +393,7 @@ Lab 2.3 · 25 min
 
 Add temperature and Ramadan, Eid and national-day regressors to the ARIMA model, measure the gain on Eid days, and compare an honest temperature with the one measured later.
 
-[D2_3_add_temperature_hijri.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D2_3_add_temperature_hijri.ipynb)
+[D2_3_add_temperature_hijri.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_3_add_temperature_hijri.ipynb)
 
 - [ ] Build cooling degrees and holiday regressors (5 min)
 - [ ] Fit the regression with weather only (5 min)
@@ -523,7 +523,7 @@ Lab 2.4 · 25 min
 
 Measure the 80% and 95% coverage of three supplied backtests by horizon week, score their quantiles with pinball loss and rebuild the intervals from the errors of earlier folds.
 
-[D2_4_measure_80_95.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D2_4_measure_80_95.ipynb)
+[D2_4_measure_80_95.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D2_4_measure_80_95.ipynb)
 
 - [ ] Compute 80% and 95% coverage for three models (5 min)
 - [ ] Break coverage down by horizon week (4 min)

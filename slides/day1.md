@@ -185,7 +185,7 @@ Lab 1.1 · 25 min
 
 Turn three requests from Shams Power planners into a forecast frame each: the decision, horizon, level, error measure and target quantile.
 
-[D1_1_write_horizon_error.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D1_1_write_horizon_error.ipynb)
+[D1_1_write_horizon_error.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_1_write_horizon_error.ipynb)
 
 - [ ] Read the three requests and name the decision behind each (5 min)
 - [ ] Set horizon, granularity and level for each (6 min)
@@ -283,7 +283,7 @@ Lab 1.2 · 25 min
 
 Plot Al-Rimal's demand over nine years, one year and four weeks, shade Ramadan and Eid, and measure the weekday profile and the Eid dip of every year.
 
-[D1_2_plot_one_region.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D1_2_plot_one_region.ipynb)
+[D1_2_plot_one_region.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_2_plot_one_region.ipynb)
 
 - [ ] Plot nine years and name the trend and the annual shape (5 min)
 - [ ] Plot one year against temperature (5 min)
@@ -405,7 +405,7 @@ Lab 1.3 · 25 min
 
 Decompose regional demand into trend, weekly season, annual season and remainder, compute the strength of each for the 12 regions and read what the remainder holds.
 
-[D1_3_decompose_regional_demand.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D1_3_decompose_regional_demand.ipynb)
+[D1_3_decompose_regional_demand.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_3_decompose_regional_demand.ipynb)
 
 - [ ] Decompose log demand with weekly and annual periods (6 min)
 - [ ] Compute the strength of trend and of each season (6 min)
@@ -525,7 +525,7 @@ Lab 1.4 · 25 min
 
 Write the rolling origins, the naive forecasts and the scaled error yourself, without AI, and backtest three naive methods over 13 origins of 28 days to set the floor.
 
-[D1_4_backtest_naive_seasonal.ipynb](https://sdaiaacademy.github.io/ds-304/labs/D1_4_backtest_naive_seasonal.ipynb)
+[D1_4_backtest_naive_seasonal.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_4_backtest_naive_seasonal.ipynb)
 
 - [ ] Write the rolling origins (5 min)
 - [ ] Write the naive and seasonal-naive forecasts (5 min)
