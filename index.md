@@ -217,4 +217,4 @@ A forecasting analysis on a supplied or public dataset with three method familie
 
 SDAIA Academy · Data Science Track · Forecasting and Time Series
 
-Course version 2027.2.0 · engine 1.0.2 · built 2026-12-14 · commit 3ed12d8
+Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit 3ed12d8
