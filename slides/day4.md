@@ -168,7 +168,7 @@ Lab 4.1 · 25 min
 
 Review a backtest with three seeded faults, fix each one, and write a review memo with the score before and after every fix.
 
-[D4_1_find_three_seeded.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_1_find_three_seeded.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_1_find_three_seeded.ipynb)
 
 - [ ] Run the faulty backtest and record its score (3 min)
 - [ ] Find and fix the feature that sees the future (6 min)
@@ -269,7 +269,7 @@ Lab 4.2 · 25 min
 
 Forecast the twelve new feeders from their first eight weeks with their own history, a pooled profile, the global model and the pretrained forecaster, and compare.
 
-[D4_2_forecast_feeder_eight.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_2_forecast_feeder_eight.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_2_forecast_feeder_eight.ipynb)
 
 - [ ] Meet the twelve feeders with eight weeks of history (3 min)
 - [ ] Forecast each from its own history (5 min)
@@ -367,7 +367,7 @@ Lab 4.3 · 25 min
 
 Average three supplied backtests, choose the best single method on the early folds only, and test on the late folds whether the average beats it.
 
-[D4_3_test_whether_average.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_3_test_whether_average.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_3_test_whether_average.ipynb)
 
 - [ ] Load three backtests and score each (4 min)
 - [ ] Average them and score the average (5 min)
@@ -478,7 +478,7 @@ Lab 4.4 · 25 min
 
 Draw the fan chart of the next 28 days for Region R01, write the planner's note with its coverage statement and limits, and choose the capstone dataset.
 
-[D4_4_draw_fan_chart.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_4_draw_fan_chart.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_4_draw_fan_chart.ipynb)
 
 - [ ] Draw the fan chart for the next 28 days (7 min)
 - [ ] State the backtest coverage in plain words (4 min)

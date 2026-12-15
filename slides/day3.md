@@ -165,7 +165,7 @@ Lab 3.1 · 25 min
 
 Forecast every feeder of one region and the region itself, show that the forecasts disagree, reconcile them three ways and compare errors at both levels.
 
-[D3_1_fit_per_feeder.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_1_fit_per_feeder.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_1_fit_per_feeder.ipynb)
 
 - [ ] Forecast every feeder of one region, and the region (6 min)
 - [ ] Show that the forecasts do not add up (3 min)
@@ -298,7 +298,7 @@ Lab 3.2 · 25 min
 
 Train one LightGBM model on lag and calendar features across the feeders, backtest it on the eight held-out weeks against per-feeder floors and add quantile models.
 
-[D3_2_backtest_one_boosted.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_2_backtest_one_boosted.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_2_backtest_one_boosted.ipynb)
 
 - [ ] Read the frame: one row per feeder, origin and horizon day (4 min)
 - [ ] Train one boosted model on scaled targets (6 min)
@@ -401,7 +401,7 @@ Lab 3.3 · 25 min
 
 Run a small pretrained forecaster zero-shot on the feeders, time it, score it on the eight held-out weeks, and record the licence of four models from three families, from their model cards.
 
-[D3_3_run_pretrained_forecaster.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_3_run_pretrained_forecaster.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_3_run_pretrained_forecaster.ipynb)
 
 - [ ] Load the forecaster and forecast one feeder (5 min)
 - [ ] Forecast the feeders zero-shot and time the run (6 min)
@@ -514,7 +514,7 @@ Lab 3.4 · 25 min
 
 Fill a scorecard of accuracy, cost and licence for five method families from the measured results, rank them under two planners' weightings and write the choice.
 
-[D3_4_fill_scorecard_accuracy.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_4_fill_scorecard_accuracy.ipynb)
+[Open in Colab](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_4_fill_scorecard_accuracy.ipynb)
 
 - [ ] Load the measured results of five methods (3 min)
 - [ ] Compute skill against the floor (5 min)
