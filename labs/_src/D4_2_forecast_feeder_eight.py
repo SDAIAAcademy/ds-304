@@ -103,7 +103,7 @@ print({k: round(U.mase(v), 3) for k, v in results.items()})
 # %% [markdown]
 # ## 3 · Pool: borrow the shape of similar feeders (7')
 #
-# A new residential feeder in Al-Rimal will follow the path of the other residential feeders in Al-Rimal:
+# A new residential feeder in Region R01 will follow the path of the other residential feeders in Region R01:
 # the same weather, the same holidays. Those feeders have a last year. So:
 #
 # 1. For every established feeder of the **same region and kind** (of the same region, when fewer than three

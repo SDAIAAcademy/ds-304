@@ -60,7 +60,7 @@ def decompose(y: pd.Series) -> pd.DataFrame:
 # Summer swings are larger in MWh when demand is higher, so the parts multiply. Taking the logarithm turns
 # multiplication into addition: `log y = trend + weekly + annual + remainder`.
 #
-# ✏️ **Exercise** · Decompose Al-Rimal and return the table. Then verify that the four parts add up.
+# ✏️ **Exercise** · Decompose Region R01 and return the table. Then verify that the four parts add up.
 
 # %%
 y = U.region("R01")["demand"].loc[YEARS]
@@ -114,8 +114,8 @@ try:
     home = strengths(parts, strength)
 except NotImplementedError:
     home = strengths(parts, ref_strength)
-print("Al-Rimal:", home)
-U.check(home["annual"] > 0.9 and home["annual"] > home["weekly"], "the annual season is the strongest pattern in Al-Rimal")
+print("Region R01:", home)
+U.check(home["annual"] > 0.9 and home["annual"] > home["weekly"], "the annual season is the strongest pattern in Region R01")
 
 # %% [markdown]
 # ## 3 · Twelve regions (5')
@@ -146,7 +146,7 @@ if not U.QUICK:
     U.keep("d1_3_strengths", table.T.to_dict())
 table.insert(0, "name", [names[r] for r in table.index])
 print(table.sort_values("annual", ascending=False).to_string())
-U.check(table.loc["R03", "annual"] < table.loc["R01", "annual"], "the cool mountain region Al-Jabal has a weaker annual season than Al-Rimal")
+U.check(table.loc["R03", "annual"] < table.loc["R01", "annual"], "the cool mountain region R03 has a weaker annual season than Region R01")
 
 # %% [markdown]
 # **Look at.** Where the annual strength is lower, a forecaster gains less from temperature and the weekly
@@ -155,7 +155,7 @@ U.check(table.loc["R03", "annual"] < table.loc["R01", "annual"], "the cool mount
 # %% [markdown]
 # ## 4 · What is in the remainder (5')
 #
-# ✏️ **Exercise** · Return the 12 days of Al-Rimal with the largest absolute remainder, with the calendar's
+# ✏️ **Exercise** · Return the 12 days of Region R01 with the largest absolute remainder, with the calendar's
 # `event` column beside them.
 
 # %%
@@ -210,7 +210,7 @@ print(g.sort_values(ascending=False).head(4).to_string())
 U.check(broken == "R11", f"{names[broken]} ({broken}) grew {g[broken]:.0f}% in two years: a step, not a trend")
 s = U.region("R11")["demand"].loc["2021":"2023"]
 fig, ax = plt.subplots(); ax.plot(s.rolling(28).mean(), color="#16324f")
-ax.axvline(pd.Timestamp("2022-07-01"), color="#e4572e"); ax.set_title("Al-Mina, 28-day mean: six industrial feeders join on 1 July 2022", loc="left"); plt.show()
+ax.axvline(pd.Timestamp("2022-07-01"), color="#e4572e"); ax.set_title("Region R11, 28-day mean: six industrial feeders join on 1 July 2022", loc="left"); plt.show()
 
 # %% [markdown]
 # ## Checkpoint
@@ -222,7 +222,7 @@ ax.axvline(pd.Timestamp("2022-07-01"), color="#e4572e"); ax.set_title("Al-Mina, 
 # <details><summary>2 · The Eid days sit in the remainder, about a tenth below zero. What does that tell you about a seasonal model?</summary>
 # A fixed 365-day season cannot hold an event that moves 11 days a year. It needs its own regressor (Lab 2.3).</details>
 #
-# <details><summary>3 · A model is trained on Al-Mina from 2019. What goes wrong?</summary>
+# <details><summary>3 · A model is trained on Region R11 from 2019. What goes wrong?</summary>
 # It reads the step of July 2022 as fast growth, or averages two different levels. Train after the break, or
 # tell the model about it.</details>
 #

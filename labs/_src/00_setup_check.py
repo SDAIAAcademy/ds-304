@@ -73,7 +73,7 @@ from statsforecast.models import AutoETS
 y = U.region()["demand"]
 t0 = time.perf_counter()
 fc = U.sf(AutoETS(season_length=7, model="ANA"), y.iloc[-365:], 28)
-print(f"ETS with a weekly season on one year of Al-Rimal: {time.perf_counter() - t0:.1f} s; first forecast day {fc.yhat.iloc[0]:,.0f} MWh")
+print(f"ETS with a weekly season on one year of Region R01: {time.perf_counter() - t0:.1f} s; first forecast day {fc.yhat.iloc[0]:,.0f} MWh")
 U.check(len(fc) == 28 and fc.yhat.notna().all(), "statsforecast fits and forecasts 28 days")
 
 # %% [markdown]
@@ -96,6 +96,6 @@ U.check(error < 0.6, "LightGBM trains on the processor")
 # %%
 fig, ax = plt.subplots(figsize=(9, 3))
 y.iloc[-365:].plot(ax=ax)
-ax.set_title("Al-Rimal, daily demand in 2025, MWh")
+ax.set_title("Region R01, daily demand in 2025, MWh")
 plt.show()
 print("Setup complete. Open Lab 1.1.")

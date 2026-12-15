@@ -136,7 +136,7 @@
             "id": "1.2",
             "title": "Three time scales",
             "minutes": 25,
-            "summary": "Plot Al-Rimal's demand over nine years, one year and four weeks, shade Ramadan and Eid, and measure the weekday profile and the Eid dip of every year.",
+            "summary": "Plot Region R01's demand over nine years, one year and four weeks, shade Ramadan and Eid, and measure the weekday profile and the Eid dip of every year.",
             "href": "D1_2_plot_one_region.ipynb",
             "steps": [
               {
@@ -160,7 +160,7 @@
                 "minutes": 3
               }
             ],
-            "stretch": "Repeat for Al-Jabal, a cool mountain region, and compare"
+            "stretch": "Repeat for Region R03, a cool mountain region, and compare"
           },
           "summary": "Look before you model: weekly, annual and Hijri patterns show at different time scales"
         },
@@ -755,7 +755,7 @@
             "id": "4.4",
             "title": "Fan chart and planner's note",
             "minutes": 25,
-            "summary": "Draw the fan chart of the next 28 days for Al-Rimal, write the planner's note with its coverage statement and limits, and choose the capstone dataset.",
+            "summary": "Draw the fan chart of the next 28 days for Region R01, write the planner's note with its coverage statement and limits, and choose the capstone dataset.",
             "href": "D4_4_draw_fan_chart.ipynb",
             "steps": [
               {

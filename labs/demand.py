@@ -33,7 +33,7 @@ M = 7                                    # the weekly season
 QS = (0.025, 0.1, 0.5, 0.9, 0.975)       # the quantiles every probabilistic forecast reports
 QCOLS = [f"q{q}" for q in QS]
 LAST = pd.Timestamp("2025-12-31")        # the last day of data
-HOME = "R01"                             # Al-Rimal, the region most labs work on
+HOME = "R01"                             # Region R01, the region most labs work on
 
 
 def pick(full, quick):

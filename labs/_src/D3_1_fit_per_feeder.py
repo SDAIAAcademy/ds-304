@@ -43,7 +43,7 @@ import demand as U
 plt = U.style()
 from statsforecast.models import AutoETS
 
-RID = "R05"                                        # Al-Dana: residential, commercial and industrial feeders
+RID = "R05"                                        # Region R05: residential, commercial and industrial feeders
 established = set(U.established())                 # feeders with three years of history or more
 ORIGINS = U.FEEDER_ORIGINS                         # two folds of 28 days: the eight held-out weeks
 names = U.region_names()

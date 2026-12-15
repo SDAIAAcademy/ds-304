@@ -106,7 +106,7 @@ U.check(list(b) == [15, 16, 17, 18, 19, 20, 21, 15, 16], "seasonal naive repeats
 # %% [markdown]
 # ## 3 · The scaled error (5')
 #
-# An error of 150 MWh is small in Al-Rimal and large in Al-Qimma. The **mean absolute scaled error** divides
+# An error of 150 MWh is small in Region R01 and large in Region R10. The **mean absolute scaled error** divides
 # the mean absolute error of the forecast by the mean absolute error the weekly seasonal naive made **inside
 # the training data** (each day against the day 7 days before it):
 #
@@ -196,7 +196,7 @@ fig, ax = plt.subplots()
 for name in table.index:
     ax.plot([1, 2, 3, 4], table.loc[name, ["week 1", "week 2", "week 3", "week 4"]], marker="o", label=name)
 ax.set_xticks([1, 2, 3, 4]); ax.set_xlabel("week of the 28-day horizon"); ax.set_ylabel("scaled error"); ax.legend(frameon=False)
-ax.set_title("Al-Rimal: three naive methods, 13 origins", loc="left"); plt.show()
+ax.set_title("Region R01: three naive methods, 13 origins", loc="left"); plt.show()
 
 # The stretch, done: Eid days against the other days, for the floor
 cal = U.calendar()
@@ -221,7 +221,7 @@ U.check(min(mape, key=mape.get) == floor, "the floor has the lowest MAPE too")
 # %% [markdown]
 # ## Checkpoint
 #
-# <details><summary>1 · Why does "last week" lose to "last year" at 28 days in Al-Rimal?</summary>
+# <details><summary>1 · Why does "last week" lose to "last year" at 28 days in Region R01?</summary>
 # Demand follows the temperature, and the temperature four weeks from now is closer to the same weeks last
 # year than to last week.</details>
 #

@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 4 (Fan charts and forecast notes) · 25 min.
 #
-# You make the forecast the week has been leading to: Al-Rimal, the 28 days after the last day of data, with
+# You make the forecast the week has been leading to: Region R01, the 28 days after the last day of data, with
 # bands rebuilt from two years of backtest errors. You draw it as a fan chart, state in plain words how often
 # such bands held, write the note the load planning manager reads, and choose your capstone dataset.
 #
@@ -96,7 +96,7 @@ except NotImplementedError:
 U.check((fc["q0.025"] < fc["q0.1"]).all() and (fc["q0.1"] < fc["q0.9"]).all() and (fc["q0.9"] < fc["q0.975"]).all(), "the quantiles are in order on every day")
 U.check((fc["q0.9"] - fc["q0.1"]).iloc[-7:].mean() > (fc["q0.9"] - fc["q0.1"]).iloc[:7].mean(), "the 80% band is wider in week 4 than in week 1")
 fig, ax = plt.subplots(figsize=(10, 4))
-U.fan(ax, y.iloc[-56:], fc, "Al-Rimal: eight weeks measured, 28 days forecast")
+U.fan(ax, y.iloc[-56:], fc, "Region R01: eight weeks measured, 28 days forecast")
 U.shade_events(ax, y.index[-56], DAYS[-1])
 OUT_DIR = U.OUT; OUT_DIR.mkdir(exist_ok=True)
 fig.savefig(OUT_DIR / "d4_4_fan.png", dpi=150, bbox_inches="tight"); plt.show()
@@ -170,7 +170,7 @@ print(facts)
 def planners_note(facts: dict, sentence: str) -> dict:
     # BEGIN SOLUTION
     return {
-        "decision": (f"Daily energy demand of Al-Rimal for {facts['first_day']} to {facts['last_day']}, for the weekly purchase "
+        "decision": (f"Daily energy demand of Region R01 for {facts['first_day']} to {facts['last_day']}, for the weekly purchase "
                      "nomination of energy purchasing and the reserve decision of load planning."),
         "forecast": (f"The middle forecast runs between {facts['median_low']:,} and {facts['median_high']:,} MWh a day. "
                      f"The upper edge of the dark band, under which demand is expected on 9 days in 10, reaches {facts['q90_peak']:,} MWh on the highest day, {facts['q90_peak_day']}."),
@@ -232,7 +232,7 @@ except NotImplementedError:
 print("problems:", found or "none")
 U.check(found == [], "the note has its six parts, the measured coverage and its limits")
 U.check(problems({**note, "limits": "Use with care."}, rebuilt) != [], "a note whose limits say nothing is caught")
-text = "# Forecast note: Al-Rimal, next 28 days\n\n" + "\n\n".join(f"**{k.capitalize()}.** {v}" for k, v in note.items()) + "\n\n![fan chart](d4_4_fan.png)\n"
+text = "# Forecast note: Region R01, next 28 days\n\n" + "\n\n".join(f"**{k.capitalize()}.** {v}" for k, v in note.items()) + "\n\n![fan chart](d4_4_fan.png)\n"
 U.save("d4_4_note.md", text)
 U.keep("d4_4_note", note)
 U.keep("d4_4", dict(facts=facts, sentence=sentence, error_quantiles=error_quantiles.round(3).T.to_dict()))

@@ -18,7 +18,7 @@
  {
   "id": "C",
   "who": "Load planning manager",
-  "text": "The board decides in March on new transformer capacity for Al-Rimal. How high will the peak summer day be in each of the next three years?",
+  "text": "The board decides in March on new transformer capacity for Region R01. How high will the peak summer day be in each of the next three years?",
   "cost_under": 4.0,
   "cost_over": 1.0,
   "data_delay_days": 30

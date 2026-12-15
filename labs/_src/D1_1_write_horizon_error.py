@@ -63,7 +63,7 @@ def decisions() -> dict:
         "B": dict(decision="On which day of next week feeder F017 can be taken out for maintenance",
                   too_low="Neighbouring feeders overload on the chosen day: customers lose supply",
                   too_high="A safe day is refused and the maintenance waits"),
-        "C": dict(decision="How much transformer capacity to add in Al-Rimal over three years",
+        "C": dict(decision="How much transformer capacity to add in Region R01 over three years",
                   too_low="The peak summer day exceeds capacity: load shedding",
                   too_high="Capital spent a year or two early"),
     }
@@ -162,7 +162,7 @@ except NotImplementedError:
 U.keep("d1_1_steps", steps)
 U.check(steps["A"] == 30 and steps["B"] == 8, f"steps ahead {steps}")
 
-# How fast does today's value stop describing the future? Mean absolute change after h days, Al-Rimal.
+# How fast does today's value stop describing the future? Mean absolute change after h days, Region R01.
 y = U.region()["demand"]
 stale = {h: round(float((y.shift(-h) - y).abs().mean() / y.mean() * 100), 1) for h in (1, 2, 7, 28, 30)}
 U.keep("d1_1_stale", stale)

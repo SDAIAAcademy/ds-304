@@ -3,7 +3,7 @@
 #
 # Day 4 · Session 1 (Leakage across time) · 25 min.
 #
-# A colleague hands you a backtest of Al-Rimal with a score far better than anything you measured this week.
+# A colleague hands you a backtest of Region R01 with a score far better than anything you measured this week.
 # Three faults are seeded in it. Each lets something from after the origin reach the forecast. You find and
 # fix them one at a time, record the score after every fix, and write the review memo.
 #
@@ -225,7 +225,7 @@ scores["after fix 3 (selection)"] = round(honest, 3)
 def review_memo(scores: dict, chosen: int) -> str:
     # BEGIN SOLUTION
     return "\n".join([
-        "Review of the Al-Rimal backtest (28 days ahead, 13 origins over 2025)",
+        "Review of the Region R01 backtest (28 days ahead, 13 origins over 2025)",
         "",
         f"Score as received: {scores['as received']}. Three faults let information from after the origin reach the forecast.",
         "",

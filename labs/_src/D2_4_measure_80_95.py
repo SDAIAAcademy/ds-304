@@ -9,7 +9,7 @@
 #
 # **AI policy: AI-tutor.**
 #
-# **Reference state.** Three supplied backtests of Al-Rimal over the 13 origins of 2025, each with quantile
+# **Reference state.** Three supplied backtests of Region R01 over the 13 origins of 2025, each with quantile
 # columns: `data/reference/bt_stl_ets.csv`, `bt_arima_fourier.csv` and `bt_dynreg.csv`; and the regression's
 # backtest over the 13 origins of 2024, `bt_dynreg_2024.csv`. Nothing from your own earlier labs.
 #

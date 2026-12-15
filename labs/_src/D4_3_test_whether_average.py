@@ -8,7 +8,7 @@
 #
 # **AI policy: AI-tutor.**
 #
-# **Reference state.** Three supplied backtests of Al-Rimal over the 13 origins of 2025:
+# **Reference state.** Three supplied backtests of Region R01 over the 13 origins of 2025:
 # `data/reference/bt_stl_ets.csv`, `bt_arima_fourier.csv` and `bt_dynreg.csv`. Nothing from your own earlier
 # labs.
 #

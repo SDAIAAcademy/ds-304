@@ -10,7 +10,7 @@
   "too_high": "A safe day is refused and the maintenance waits"
  },
  "C": {
-  "decision": "How much transformer capacity to add in Al-Rimal over three years",
+  "decision": "How much transformer capacity to add in Region R01 over three years",
   "too_low": "The peak summer day exceeds capacity: load shedding",
   "too_high": "Capital spent a year or two early"
  }

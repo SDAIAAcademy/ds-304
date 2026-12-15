@@ -1,7 +1,7 @@
 {
  "table": {
   "R01": {
-   "name": "Al-Rimal",
+   "name": "Region R01",
    "feeders: bottom-up": 1.216,
    "feeders: top-down": 0.692,
    "feeders: least squares": 0.784,
@@ -9,7 +9,7 @@
    "region: regional model": 0.665
   },
   "R02": {
-   "name": "Al-Sahil",
+   "name": "Region R02",
    "feeders: bottom-up": 0.982,
    "feeders: top-down": 0.818,
    "feeders: least squares": 0.861,
@@ -17,7 +17,7 @@
    "region: regional model": 0.643
   },
   "R03": {
-   "name": "Al-Jabal",
+   "name": "Region R03",
    "feeders: bottom-up": 0.566,
    "feeders: top-down": 0.57,
    "feeders: least squares": 0.57,
@@ -25,7 +25,7 @@
    "region: regional model": 0.31
   },
   "R04": {
-   "name": "Al-Wadi",
+   "name": "Region R04",
    "feeders: bottom-up": 0.744,
    "feeders: top-down": 0.879,
    "feeders: least squares": 0.953,
@@ -33,7 +33,7 @@
    "region: regional model": 0.889
   },
   "R05": {
-   "name": "Al-Dana",
+   "name": "Region R05",
    "feeders: bottom-up": 0.722,
    "feeders: top-down": 0.65,
    "feeders: least squares": 0.651,
@@ -41,7 +41,7 @@
    "region: regional model": 0.463
   },
   "R06": {
-   "name": "Al-Ghadeer",
+   "name": "Region R06",
    "feeders: bottom-up": 0.527,
    "feeders: top-down": 0.559,
    "feeders: least squares": 0.579,
@@ -49,7 +49,7 @@
    "region: regional model": 0.446
   },
   "R07": {
-   "name": "Al-Safa",
+   "name": "Region R07",
    "feeders: bottom-up": 1.553,
    "feeders: top-down": 0.847,
    "feeders: least squares": 1.059,
@@ -57,7 +57,7 @@
    "region: regional model": 0.716
   },
   "R08": {
-   "name": "Al-Badia",
+   "name": "Region R08",
    "feeders: bottom-up": 1.319,
    "feeders: top-down": 0.592,
    "feeders: least squares": 0.941,
@@ -65,7 +65,7 @@
    "region: regional model": 0.371
   },
   "R09": {
-   "name": "Al-Marjan",
+   "name": "Region R09",
    "feeders: bottom-up": 0.654,
    "feeders: top-down": 0.881,
    "feeders: least squares": 0.979,
@@ -73,7 +73,7 @@
    "region: regional model": 0.89
   },
   "R10": {
-   "name": "Al-Qimma",
+   "name": "Region R10",
    "feeders: bottom-up": 0.525,
    "feeders: top-down": 0.497,
    "feeders: least squares": 0.491,
@@ -81,7 +81,7 @@
    "region: regional model": 0.191
   },
   "R11": {
-   "name": "Al-Mina",
+   "name": "Region R11",
    "feeders: bottom-up": 0.859,
    "feeders: top-down": 0.797,
    "feeders: least squares": 0.817,
@@ -89,7 +89,7 @@
    "region: regional model": 0.375
   },
   "R12": {
-   "name": "Al-Hazm",
+   "name": "Region R12",
    "feeders: bottom-up": 0.803,
    "feeders: top-down": 0.613,
    "feeders: least squares": 0.643,

@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 2 (Seeing structure) · 25 min.
 #
-# You look at Al-Rimal's daily demand at three time scales (nine years, one year, four weeks) before any
+# You look at Region R01's daily demand at three time scales (nine years, one year, four weeks) before any
 # model. Each scale shows a different pattern. You shade Ramadan and the two Eids, measure the weekday
 # profile and the Eid dip of every year, and find one dip that no calendar explains.
 #
@@ -17,7 +17,7 @@
 # - [ ] 3 · Plot four weeks and compute the weekday profile (6')
 # - [ ] 4 · Shade Ramadan and Eid and measure the Eid dip per year (6')
 # - [ ] 5 · Find the dip that is not a holiday (3')
-# - [ ] ✱ Stretch · Repeat for Al-Jabal, a cool mountain region, and compare
+# - [ ] ✱ Stretch · Repeat for Region R03, a cool mountain region, and compare
 
 # %%
 import os, sys, subprocess
@@ -41,7 +41,7 @@ import demand as U
 
 plt = U.style()
 
-df = U.region("R01")          # Al-Rimal: demand (MWh per day), temp_c, temp_normal
+df = U.region("R01")          # Region R01: demand (MWh per day), temp_c, temp_normal
 y = df["demand"]
 cal = U.calendar()
 print(df.tail(3))
@@ -55,7 +55,7 @@ print(df.tail(3))
 fig, ax = plt.subplots()
 ax.plot(y.index, y, lw=0.6, color="#16324f")
 ax.plot(y.rolling(365, center=True).mean(), color="#e4572e", lw=2, label="365-day mean")
-ax.set_title("Al-Rimal, daily demand, 2017 to 2025", loc="left"); ax.set_ylabel("MWh per day"); ax.legend(frameon=False)
+ax.set_title("Region R01, daily demand, 2017 to 2025", loc="left"); ax.set_ylabel("MWh per day"); ax.legend(frameon=False)
 plt.show()
 
 # %% [markdown]
@@ -88,7 +88,7 @@ one = df.loc["2024"]
 fig, ax = plt.subplots()
 ax.plot(one.index, one.demand, color="#16324f", lw=1)
 ax2 = ax.twinx(); ax2.plot(one.index, one.temp_c, color="#e4572e", lw=0.8, alpha=0.7); ax2.grid(False)
-ax.set_ylabel("MWh per day"); ax2.set_ylabel("°C"); ax.set_title("Al-Rimal, 2024: demand (dark) and temperature", loc="left")
+ax.set_ylabel("MWh per day"); ax2.set_ylabel("°C"); ax.set_title("Region R01, 2024: demand (dark) and temperature", loc="left")
 plt.show()
 
 # %% [markdown]
@@ -183,7 +183,7 @@ print("days earlier each year:", (-shift).astype(int).tolist())
 # %% [markdown]
 # ## 5 · The dip that is not a holiday (3')
 #
-# In Al-Rimal a cool week can cut demand by a quarter, so a drop alone proves nothing. Look for a drop the
+# In Region R01 a cool week can cut demand by a quarter, so a drop alone proves nothing. Look for a drop the
 # weather does not explain.
 #
 # ✏️ **Exercise** · Compute each day's change against the mean of the same weekday one week before and one
