@@ -11,6 +11,7 @@
 - Case names: the case organisation and its forecast desk are described instead of named (a fictional electricity distributor, "the distributor"; "the forecast desk"). The course helper is now `labs/demand.py` (environment variables `DEMAND_QUICK`, `DEMAND_WRITE_REF` and `DEMAND_PRETRAINED`); the day 1 case slide's id is `case-distributor`.
 - Review (2026-12-15): the twelve region names, several of them real district names, are now coded labels (Region R01
   to Region R12) in the generator, the data, the reference files, the labs and the slides; every number is unchanged.
+  The notes of `rolling-origins` recall AE-201's time-ordered folds correctly.
 
 ## 2027.2.0 (2026-11-24)
 

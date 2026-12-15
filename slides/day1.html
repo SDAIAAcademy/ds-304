@@ -462,7 +462,7 @@ def seasonal_naive(train, h, m):
       <li>Nothing after the origin reaches the forecast.</li>
     </ul>
   </div>
-  <aside class="notes"><p>The fold shown starts on 18 June 2025: demand climbs into summer, last week's values stay flat and fall behind, last year's values climb with it. One fold is an anecdote; thirteen are a measurement. This is time series cross-validation: unlike the shuffled folds participants met in AE-201, the order of time is kept and training always ends before testing starts. The last bullet is the rule Day 4 audits.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, time series cross-validation.</p></aside>
+  <aside class="notes"><p>The fold shown starts on 18 June 2025: demand climbs into summer, last week's values stay flat and fall behind, last year's values climb with it. One fold is an anecdote; thirteen are a measurement. This is time series cross-validation. Participants met time-ordered folds in AE-201 (train on the earlier part, validate on the later); the rolling origin adds a fixed horizon counted from each origin and many origins, so the error can be read by horizon day. Training always ends before testing starts. The last bullet is the rule Day 4 audits.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, time series cross-validation.</p></aside>
 </section>
 
 <section class="slide" data-label="Scaled error" id="scaled-error" data-lo="LO1">
