@@ -1,9 +1,9 @@
 """Helpers shared by every lab of Forecasting and Time Series (DS-304).
 
-The case: Shams Power, a fictional electricity distributor with 12 regions and 400 feeders. All data is
+The case: a fictional electricity distributor with 12 regions and 400 feeders. All data is
 synthetic (prepare_data.py, seed 304).
 
-    import shams as U
+    import demand as U
     y = U.region("R01")["demand"]              # one regional series, indexed by day
     bt = U.backtest(y, U.seasonal_naive)       # rolling-origin backtest, 13 origins of 28 days
     U.mase(bt), U.by_week(bt)                  # scaled error, overall and by week of the horizon
@@ -25,8 +25,8 @@ LABS = Path(__file__).resolve().parent
 DATA = LABS / "data"
 REF = DATA / "reference"
 OUT = LABS / "out"
-QUICK = os.getenv("SHAMS_QUICK", "0") == "1"
-WRITE_REF = os.getenv("SHAMS_WRITE_REF", "0") == "1"
+QUICK = os.getenv("DEMAND_QUICK", "0") == "1"
+WRITE_REF = os.getenv("DEMAND_WRITE_REF", "0") == "1"
 
 H = 28                                   # the horizon every lab uses, in days
 M = 7                                    # the weekly season
@@ -37,7 +37,7 @@ HOME = "R01"                             # Al-Rimal, the region most labs work o
 
 
 def pick(full, quick):
-    """The small value in quick mode (SHAMS_QUICK=1), the full one otherwise."""
+    """The small value in quick mode (DEMAND_QUICK=1), the full one otherwise."""
     return quick if QUICK else full
 
 
@@ -123,7 +123,7 @@ def reference(name: str):
 
 
 def keep(name: str, value):
-    """In the solution run that writes the references (SHAMS_WRITE_REF=1), save one; always return the value."""
+    """In the solution run that writes the references (DEMAND_WRITE_REF=1), save one; always return the value."""
     if WRITE_REF:
         REF.mkdir(parents=True, exist_ok=True)
         (REF / f"{name}.json").write_text(json.dumps(_plain(value), indent=1) + "\n", encoding="utf-8", newline="\n")
@@ -463,7 +463,7 @@ def pretrained(contexts: list, h: int = H, qs=PQS) -> tuple:
     """Zero-shot quantile forecasts for a list of series (each a 1-D array of history).
 
     Uses the pretrained forecaster named in PRETRAINED when the package `chronos-forecasting` is installed
-    and SHAMS_QUICK is not set (Colab: the setup cell of Lab 3.3 installs it and the weights download into
+    and DEMAND_QUICK is not set (Colab: the setup cell of Lab 3.3 installs it and the weights download into
     the Colab runtime). Otherwise a STAND-IN answers, so the notebook runs anywhere: it repeats each series'
     weekday profile and widens with the horizon. The stand-in is not a pretrained model, and the info it
     returns says so. Returns (array of shape [series, quantiles, h], info).
@@ -472,7 +472,7 @@ def pretrained(contexts: list, h: int = H, qs=PQS) -> tuple:
     and its package returns the 0.1 and 0.9 values for anything further out.
     """
     t0 = time.perf_counter()
-    if not QUICK and os.getenv("SHAMS_PRETRAINED", "on") != "off":
+    if not QUICK and os.getenv("DEMAND_PRETRAINED", "on") != "off":
         try:
             import torch
             from chronos import BaseChronosPipeline

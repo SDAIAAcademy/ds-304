@@ -38,13 +38,13 @@ if IN_COLAB:
     os.chdir("/content/forecasting/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("shams.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("demand.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import shams as U
+import demand as U
 
 plt = U.style()
 
@@ -177,9 +177,9 @@ U.check(np.isfinite(sc["mase"]) and 0 <= sc["cover80"] <= 1, "scaled error, pinb
 # Weights you can download are not weights you may use for anything. The model card states the licence.
 # `data/model_cards.json` records four models of three families as read from their cards on the date in the file.
 #
-# ✏️ **Exercise** · Shams Power is a company and would use the forecasts in its operations. Return True when
-# a licence allows that. Among these four cards the licences are `apache-2.0` (permissive: commercial use
-# allowed) and `cc-by-nc-4.0` (NC means non-commercial).
+# ✏️ **Exercise** · The case organisation, a fictional electricity distributor, is a company and would use the
+# forecasts in its operations. Return True when a licence allows that. Among these four cards the licences are
+# `apache-2.0` (permissive: commercial use allowed) and `cc-by-nc-4.0` (NC means non-commercial).
 
 # %%
 def commercial_use(licence: str) -> bool:
@@ -229,7 +229,7 @@ if not U.QUICK:
 # ## Checkpoint
 #
 # <details><summary>1 · What does "zero-shot" mean here?</summary>
-# The model's weights were never updated on Shams Power data. It forecasts from the context alone.</details>
+# The model's weights were never updated on the distributor's data. It forecasts from the context alone.</details>
 #
 # <details><summary>2 · Why score it with the same folds, scale and quantiles as the other methods?</summary>
 # So that the scorecard compares methods and not measuring instruments. A leaderboard rank on other people's

@@ -7,7 +7,7 @@ Data Science Track · SDAIA Academy · DS-304 · Level 300
 
 Forecast daily demand with a backtest behind every number, and hand the planner a fan chart they can act on
 
-Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from Shams Power, a fictional distributor with 12 regions and 400 feeders, they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.
+Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from a fictional electricity distributor with 12 regions and 400 feeders (the case organisation), they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
 
@@ -38,7 +38,7 @@ Participants forecast with the discipline of a backtest. On synthetic daily elec
 
 ## Case study
 
-**Shams Power** is a fictional electricity distributor with 12 regions and 400 feeders. Participants are its forecast desk, Marqab, which owes the load planners a daily forecast for each of the next 28 days, by region, with intervals that hold. All data is synthetic and generated with a fixed seed by `labs/prepare_data.py`: nine years of daily demand (2017 to 2025), the day's temperature and its normal, and a Gregorian and Hijri calendar with the weekend, Ramadan, both Eids, National Day and Founding Day.
+The case organisation is **a fictional electricity distributor** with 12 regions and 400 feeders. Participants are its forecast desk, which owes the load planners a daily forecast for each of the next 28 days, by region, with intervals that hold. All data is synthetic and generated with a fixed seed by `labs/prepare_data.py`: nine years of daily demand (2017 to 2025), the day's temperature and its normal, and a Gregorian and Hijri calendar with the weekend, Ramadan, both Eids, National Day and Founding Day.
 
 Problems are planted in the data and each is found by a named lab: Eid dips that move through the year, a level shift when six industrial feeders join one region, a two-day outage, model intervals that are too narrow, twelve feeders with eight weeks of history, and a backtest with three seeded leaks. The trainer's key is `labs/solutions/answer_key.md`.
 

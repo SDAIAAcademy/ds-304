@@ -33,13 +33,13 @@ if IN_COLAB:
     os.chdir("/content/forecasting/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("shams.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("demand.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import shams as U
+import demand as U
 
 plt = U.style()
 
@@ -182,7 +182,7 @@ def planners_note(facts: dict, sentence: str) -> dict:
                    "seasonal normal: in a declared heat wave or dust storm, ask for a rerun. It knows the announced calendar: if a holiday "
                    "date moves, ask for a rerun. Outages are not forecast."),
         "source": (f"Regional meter data to 31 December 2025. Method: regression on temperature and the Hijri and Gregorian calendar with "
-                   "ARIMA errors; bands from two years of backtest errors. Forecast desk Marqab, forecast analyst."),
+                   "ARIMA errors; bands from two years of backtest errors. The forecast desk, forecast analyst."),
     }
     # END SOLUTION
 

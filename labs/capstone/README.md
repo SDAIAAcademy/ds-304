@@ -8,7 +8,7 @@ questions, in which the assessor moves the forecast origin or the horizon and as
 
 ## The two supplied datasets
 
-Both are synthetic and belong to the course's case, Shams Power. They are written by `labs/prepare_data.py`
+Both are synthetic and belong to the course's case, the fictional electricity distributor. They are written by `labs/prepare_data.py`
 with the course's fixed seed.
 
 | File | Series | Columns | History |

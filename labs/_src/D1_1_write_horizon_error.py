@@ -3,7 +3,7 @@
 #
 # Day 1 · Session 1 (What is forecast, and why) · 25 min.
 #
-# Three people at Shams Power ask the forecast desk "what will demand be?". Each means something different.
+# Three people at a fictional electricity distributor (the case organisation) ask its forecast desk "what will demand be?". Each means something different.
 # You turn each request into a forecast frame: the decision it serves, the horizon, the level, how the error
 # is measured and which quantile the decision needs. No model yet.
 #
@@ -31,13 +31,13 @@ if IN_COLAB:
     os.chdir("/content/forecasting/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("shams.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("demand.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import shams as U
+import demand as U
 
 plt = U.style()
 

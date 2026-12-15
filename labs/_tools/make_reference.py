@@ -13,7 +13,7 @@
    (two folds), with their scores and run times: the floor, ETS with a weekly season, and decompose-then-ETS.
    Lab 3.4 fills its scorecard from it. The run times are those of the machine that ran this script.
 
-The other reference files are written by the lab solutions themselves (SHAMS_WRITE_REF=1).
+The other reference files are written by the lab solutions themselves (DEMAND_WRITE_REF=1).
 """
 import json
 import sys
@@ -23,7 +23,7 @@ from pathlib import Path
 import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import shams as U  # noqa: E402
+import demand as U  # noqa: E402
 from statsforecast.models import MSTL, AutoETS  # noqa: E402
 
 part = sys.argv[1] if len(sys.argv) > 1 else "all"

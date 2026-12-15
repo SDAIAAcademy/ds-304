@@ -10,7 +10,7 @@
     "ar": "التنبؤ والسلاسل الزمنية"
   },
   "tagline": "Forecast daily demand with a backtest behind every number, and hand the planner a fan chart they can act on",
-  "description": "Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from Shams Power, a fictional distributor with 12 regions and 400 feeders, they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.",
+  "description": "Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from a fictional electricity distributor with 12 regions and 400 feeders (the case organisation), they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.",
   "track": "data-science",
   "level": 300,
   "badge": {
@@ -60,8 +60,8 @@
     }
   ],
   "case_study": {
-    "name": "Shams Power",
-    "summary": "Shams Power is a fictional electricity distributor with 12 regions and 400 feeders. Its forecast desk, Marqab, owes the load planners a 28-day daily forecast per region for energy purchasing, with honest intervals. Participants work on nine years of synthetic daily demand with temperature and a Hijri and Gregorian calendar: Eid dips that move through the year, a level shift, an outage, twelve new feeders and a notebook with three seeded leaks. All data is synthetic and generated with a fixed seed."
+    "name": "A fictional electricity distributor",
+    "summary": "The distributor has 12 regions and 400 feeders. Its forecast desk owes the load planners a 28-day daily forecast per region for energy purchasing, with honest intervals. Participants work on nine years of synthetic daily demand with temperature and a Hijri and Gregorian calendar: Eid dips that move through the year, a level shift, an outage, twelve new feeders and a notebook with three seeded leaks. All data is synthetic and generated with a fixed seed."
   },
   "format": "intensive",
   "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
@@ -94,7 +94,7 @@
             "id": "1.1",
             "title": "Frame three requests",
             "minutes": 25,
-            "summary": "Turn three requests from Shams Power planners into a forecast frame each: the decision, horizon, level, error measure and target quantile.",
+            "summary": "Turn three requests from the distributor's planners into a forecast frame each: the decision, horizon, level, error measure and target quantile.",
             "href": "D1_1_write_horizon_error.ipynb",
             "steps": [
               {

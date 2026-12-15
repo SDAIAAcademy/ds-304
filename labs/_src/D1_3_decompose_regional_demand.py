@@ -31,13 +31,13 @@ if IN_COLAB:
     os.chdir("/content/forecasting/labs")
     subprocess.run([sys.executable, "-m", "pip", "install", "-q", "-r", "requirements-colab.txt"], check=True)
 else:
-    while not Path("shams.py").exists() and Path.cwd() != Path.cwd().parent:
+    while not Path("demand.py").exists() and Path.cwd() != Path.cwd().parent:
         os.chdir("..")  # solutions/ notebooks run from labs/
 sys.path.insert(0, os.getcwd())
 
 import numpy as np
 import pandas as pd
-import shams as U
+import demand as U
 
 plt = U.style()
 from statsmodels.tsa.seasonal import MSTL

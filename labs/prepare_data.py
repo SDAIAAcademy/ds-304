@@ -2,11 +2,11 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0"]
 # ///
-"""Generate the Shams Power case study: synthetic daily electricity demand.
+"""Generate the case study of a fictional electricity distributor: synthetic daily electricity demand.
 
     uv run prepare_data.py
 
-Shams Power is a fictional distributor with 12 regions and 400 feeders. Everything here is synthetic and
+The distributor (the case organisation) has 12 regions and 400 feeders. Everything here is synthetic and
 deterministic (seed 304): the same bytes on every run. Files written into data/:
 
     calendar.csv       one row per day, 2017-01-01 to 2026-03-31: weekend, Ramadan, the two Eids, national days
