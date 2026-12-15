@@ -415,7 +415,7 @@ def score_wide(actual: pd.DataFrame, fc: pd.DataFrame, sc: pd.Series) -> float:
 
 FEEDER_ORIGINS = origins(2)              # the eight held-out weeks of the feeders: two folds of 28 days
 LGB = dict(learning_rate=0.05, num_leaves=31, min_data_in_leaf=50, bagging_fraction=0.8, bagging_freq=1,
-           feature_fraction=0.8, verbose=-1, seed=304, num_threads=4)   # settings of the boosted model
+           feature_fraction=0.8, verbose=-1, seed=304, num_threads=1)   # settings of the boosted model; one thread: with several, LightGBM can stall inside a notebook kernel
 
 
 def established() -> list:

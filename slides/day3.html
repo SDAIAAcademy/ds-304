@@ -213,7 +213,7 @@ frame[frame.date &lt;= first_test_origin]</code></pre>
 
 <section class="slide" data-label="Train" id="one-boosted-model" data-lo="LO3">
   <div class="kicker">Lab 3.2 · steps 2 and 3</div>
-  <h2>One model, 300 trees, four seconds</h2>
+  <h2>One model, 300 trees, all 388 feeders</h2>
   <pre class="code s" data-file="Lab 3.2 · step 2"><code class="language-python">params = {**U.LGB, "objective": "l1"}                 # absolute error: the measure we score
 model = lgb.train(params, lgb.Dataset(rows[U.FEATURES], rows.y), num_boost_round=300)
 forecast_mwh = model.predict(test[U.FEATURES]) * test.level</code></pre>
@@ -240,7 +240,7 @@ forecast_mwh = model.predict(test[U.FEATURES]) * test.level</code></pre>
     </table>
   </div>
   <div class="callout warn small mt-s"><b>72 is not 80.</b> Too narrow, as on Day 2. The repair is the same: backtest errors.</div>
-  <aside class="notes"><p>Three models, nine seconds. Nothing forces separately trained quantile models to keep their order; here they did, and the lab measures it because on other data they do not. Day 3 scores three quantiles, 0.1, 0.5 and 0.9, and the 80% interval only: the pretrained model of the next session delivers nothing further out, and a scorecard needs the same columns for every row.</p></aside>
+  <aside class="notes"><p>Three models, one per quantile. Nothing forces separately trained quantile models to keep their order; here they did, and the lab measures it because on other data they do not. Day 3 scores three quantiles, 0.1, 0.5 and 0.9, and the 80% interval only: the pretrained model of the next session delivers nothing further out, and a scorecard needs the same columns for every row.</p></aside>
 </section>
 
 <section class="slide" data-label="Importance" id="what-the-model-uses" data-lo="LO3">
@@ -274,7 +274,7 @@ forecast_mwh = model.predict(test[U.FEATURES]) * test.level</code></pre>
 </section>
 
 <section class="slide lab" id="lab-3-2" data-auto="lab" data-lab="3.2">
-  <aside class="notes"><p>Walk the room. Building the frame takes about half a minute; training takes seconds. Usual problems: splitting by origin (the check names the 5,432 rows); forgetting to multiply the prediction by the level; passing alpha with the l1 objective. Colab and a laptop give the same numbers to the third decimal because the seed and the thread count are fixed. The lab starts from the data files only.</p></aside>
+  <aside class="notes"><p>Walk the room. Building the frame takes about half a minute; training the four models takes a minute or two on one thread. Usual problems: splitting by origin (the check names the 5,432 rows); forgetting to multiply the prediction by the level; passing alpha with the l1 objective. Colab and a laptop give the same numbers to the third decimal because the seed and the thread count are fixed. The lab starts from the data files only.</p></aside>
 </section>
 
 <!-- ======================= SESSION 3 ======================= -->
