@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -84,8 +84,8 @@ def ses_level(values, alpha):
 | 0.9 | 157.3 |
 | 1.0 | 156.3 |
 
-- **Why.** Demand moves in weather spells that last days. Yesterday is a better guide to today than any average of the past.
-- **What it means.** Smoothing has nothing to smooth here. The model is close to "tomorrow equals today".
+- **Why.** Demand moves in weather spells: yesterday beats any average of the past.
+- **What it means.** The model is close to "tomorrow equals today".
 
 #### [day2#error-trend-season] Level plus an optional trend plus an optional season
 
@@ -109,7 +109,7 @@ U.sf(AutoETS(season_length=7, model="ANA"), train, h)   # additive error, no tre
 - **1.06** the floor: the same weekday last year
 - **-0.50** skill: it adds half again to the floor's error
 
-> **Why.** It forecasts a flat level with a weekday pattern. Over four weeks the temperature moves the level, and this model has no summer.
+> **Why.** A flat level with a weekday pattern has no summer.
 
 #### [day2#decompose-then-smooth] Decompose, smooth what is left, put the seasons back
 
@@ -128,7 +128,7 @@ np.exp(U.sf(model, np.log(train), h))
 
 #### [day2#ets-against-the-floor] With the annual season, exponential smoothing beats the floor
 
-*Lab 2.1 · Al-Rimal, 13 origins*
+*Lab 2.1 · Region R01, 13 origins*
 
 | Method | Scaled error | Week 1 | Week 2 | Week 3 | Week 4 | Skill |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -142,7 +142,7 @@ np.exp(U.sf(model, np.log(train), h))
 
 *Checkpoint*
 
-**Question:** An ETS model with a weekly season forecasts a hot region's daily demand 28 days ahead. Its fitted alpha is 0.99 and it scores 1.6 against a floor of 1.1. Which change is most likely to bring it under the floor?
+**Question:** An ETS model with a weekly season forecasts a hot region 28 days ahead. Alpha is 0.99; it scores 1.6 against a floor of 1.1. Which change most likely brings it under the floor?
 
 - A. Set alpha to 0.3 by hand for a smoother level
 - B. Add a damped trend to the weekly model
@@ -182,7 +182,7 @@ Write simple exponential smoothing, fit ETS with a weekly season, add the annual
 - **AR · autoregression.** Today depends on the last few days, each with a coefficient.
 - **MA · moving average.** Today depends on the last few forecast errors.
 
-> **Written as.** ARIMA(p, d, q)(P, D, Q) with a period m: the first bracket for day-to-day memory, the second for week-to-week.
+> **Written as.** ARIMA(p, d, q)(P, D, Q) with period m: day-to-day memory, then week-to-week.
 
 #### [day2#autocorrelation-before-after] The autocorrelation says whether differencing has done its work
 
@@ -224,7 +224,7 @@ U.sf(weekly_arima(), train, h)
 - **Residuals** are the one-step errors inside the training data.
 - A finished model leaves noise: no autocorrelation.
 - The **Ljung-Box test** asks whether the first 14 autocorrelations together are larger than noise gives.
-- A small p-value: a pattern is left, and the model's intervals, which assume noise, cannot be trusted.
+- A small p-value: a pattern is left, and the model's intervals cannot be trusted.
 
 **0.0001** p-value of the weekly ARIMA: not noise
 
@@ -265,13 +265,13 @@ U.sf(weekly_arima(), train, h,
 | ARIMA, weekly | 1.62 | 1.06 | 2.10 | 0.0001 |
 | ARIMA, weekly + annual Fourier | 0.83 | 0.71 | 0.87 | 0.62 |
 
-> **Automatic order search.** On two folds it scored 0.82 against 0.85 for the fixed orders, and took 53 seconds. A small gain for a large cost: know what the search buys before you run it 400 times.
+> **Automatic order search.** 0.82 against 0.85 on two folds, for 53 seconds. Know what it buys before running it 400 times.
 
 #### [day2#check-residual-test] What does this diagnostic tell you?
 
 *Checkpoint*
 
-**Question:** A seasonal ARIMA is fitted to three years of daily demand. The Ljung-Box p-value of its residuals is 0.0003 and its backtest score is close to the floor. What do you do next?
+**Question:** A seasonal ARIMA fits three years of daily demand. Its residuals' Ljung-Box p-value is 0.0003; its backtest score is close to the floor. What do you do next?
 
 - A. Look for the pattern left in the residuals and give the model a term for it
 - B. Report the model: a p-value this small shows the fit is significant
@@ -311,7 +311,7 @@ Difference the series, fit a seasonal ARIMA model, test its residuals, add annua
 2. **Coefficients × regressors** temperature, Ramadan, Eid, national days
 3. **An ARIMA series** the week, the memory, the noise
 
-> **The condition.** Every regressor must be available for the future days, at the origin. That one sentence is this session.
+> **The condition.** Every regressor must be available for the future days, at the origin.
 
 #### [day2#cooling-degrees-and-calendar] Five columns carry the weather and the calendar
 
@@ -332,9 +332,9 @@ Cooling degrees: `max(0, temp - 22)`. Heating degrees: `max(0, 16 - temp)`. The 
 *The rule*
 
 - **Known at the origin.** Dates, weekdays, Ramadan, both Eids, national days. Use the true future values.
-- **Not known at the origin.** Any measured quantity: temperature, prices, the demand of another region. Only a forecast of it may be used.
+- **Not known at the origin.** Any measured quantity: temperature, prices, another region's demand. Only its forecast may be used.
 
-> **In the labs.** The future temperature is the normal for the date plus the anomaly of the origin day, fading by a fifth each day. That is what a desk without a weather service can know.
+> **In the labs.** Future temperature = the normal for the date plus the origin day's anomaly, fading each day.
 
 #### [day2#gain-on-eid-days] The calendar moves the Eid days from 1.34 to 0.80
 
@@ -346,13 +346,13 @@ Cooling degrees: `max(0, temp - 22)`. Heating degrees: `max(0, 16 - temp)`. The 
 | Regression, weather only | 0.90 | 1.34 | 0.89 |
 | Regression, weather + calendar | 0.77 | 0.80 | 0.77 |
 
-> **Score the days that matter apart.** The overall gain from the calendar includes Ramadan and national days; on Eid days alone the error falls by 40%.
+> **Score the days that matter apart.** On Eid days alone the error falls by 40%.
 
 #### [day2#the-eid-fold] Only the model that was given the calendar follows the dip
 
 *The fold that holds Eid al-Fitr 2025*
 
-Figure: Al-Rimal, origin 26 March 2025. Navy: demand. Grey dashes: the floor. Coral dots: weather only. Teal: weather and calendar. Shaded: Eid al-Fitr.
+Figure: Region R01, origin 26 March 2025. Navy: demand. Grey dashes: the floor. Coral dots: weather only. Teal: weather and calendar. Shaded: Eid al-Fitr.
 
 #### [day2#honest-against-oracle] With the temperature measured later, the score flatters by 0.22
 
@@ -374,13 +374,13 @@ Figure: Al-Rimal, origin 26 March 2025. Navy: demand. Grey dashes: the floor. Co
 - **-599** MWh on the first day of Eid: 17% of a mean day
 - **-296** MWh on a national day
 
-> **One Eid regressor or two?** With separate regressors for the two Eids the overall score is 0.75, and the Eid days get worse: 1.00 against 0.80. Half the examples per coefficient.
+> **One Eid regressor or two?** Two separate ones make the Eid days worse: 1.00 against 0.80.
 
 #### [day2#check-future-regressor] Which regressor may use its true future values?
 
 *Checkpoint*
 
-**Question:** You forecast a region's demand 28 days ahead with a regression with ARIMA errors. In the backtest, which of these regressors may be filled with its true values for the 28 test days?
+**Question:** A regression with ARIMA errors forecasts a region 28 days ahead. In the backtest, which regressor may be filled with its true values for the 28 test days?
 
 - A. The measured daily temperature
 - B. The demand of the neighbouring region
@@ -418,9 +418,9 @@ Add temperature and Ramadan, Eid and national-day regressors to the ARIMA model,
 
 - **Quantile.** The 0.9 quantile is a value demand stays under on 9 days in 10.
 - **Interval.** The 80% interval runs from the 0.1 to the 0.9 quantile.
-- **Coverage.** The share of actual values that fell inside. For an 80% interval it should be near 80%.
+- **Coverage.** The share of actual values inside. For an 80% interval, near 80%.
 
-> **What goes wrong.** Intervals are printed by every library and checked by almost nobody. Too narrow, and the planner is surprised twice as often as promised.
+> **What goes wrong.** Every library prints intervals; almost nobody checks them.
 
 #### [day2#coverage-of-three-models] The most accurate model keeps its promise least
 
@@ -459,9 +459,9 @@ pinball([10], [12], 0.9)   # 0.2
 ```
 
 - A 0.9 quantile pays nine times as much for being too low as for being too high.
-- That is the cost structure of Day 1's planner: the quantile **is** the cost ratio.
+- That is Day 1's planner: the quantile **is** the cost ratio.
 - At 0.5 it is half the absolute error. Lower is better.
-- Averaged over several quantiles it scores the whole forecast distribution.
+- Averaged over quantiles it scores the whole distribution.
 
 #### [day2#pinball-changes-the-ranking] By pinball loss the ranking of the three models changes
 
@@ -473,7 +473,7 @@ pinball([10], [12], 0.9)   # 0.2
 | ARIMA + annual Fourier | 0.065 | 0.209 | 0.413 | 0.193 | 0.069 | 0.190 |
 | Regression: weather + calendar | 0.134 | 0.246 | 0.383 | 0.197 | 0.083 | 0.209 |
 
-> **Read by column.** The regression wins at the median and loses at both ends: its extreme quantiles sit too close to the middle.
+> **Read by column.** The regression wins at the median and loses at both ends.
 
 #### [day2#intervals-from-backtest-errors] Rebuild the interval from the errors the backtest already made
 
@@ -503,7 +503,7 @@ pinball([10], [12], 0.9)   # 0.2
 | Horizon week 4 | 89.0% |
 
 - Overall 78.3%: close to the promise. By week it still moves from 69% to 89%.
-- 364 days can show that an interval is broken, and repair most of it. They cannot tune it to a decimal.
+- 364 days can show and repair a broken interval, not tune it to a decimal.
 - The purchasing quantile, 0.8: demand stayed under it on 81.0% of days.
 
 #### [day2#check-coverage-reading] Which forecast would you hand to the planner?
@@ -536,12 +536,12 @@ Measure the 80% and 95% coverage of three supplied backtests by horizon week, sc
 
 *Day 2 · wrap-up*
 
-- **What a model can see.** Weekly ETS and weekly ARIMA both score about 1.6. Given the annual season they score 0.98 and 0.83. The input mattered more than the family.
-- **Known at the origin.** The Hijri calendar is; the temperature is not. The calendar took Eid days from 1.34 to 0.80. The measured temperature would have flattered the score by 0.22.
-- **Intervals are measured.** The best point forecast covered 63.5% with its 80% interval. Rebuilt from a year of backtest errors: 78.3%.
+- **What a model can see.** Weekly ETS and ARIMA score about 1.6; with the annual season, 0.98 and 0.83. Input beat family.
+- **Known at the origin.** The Hijri calendar is; the temperature is not. The calendar took Eid days from 1.34 to 0.80.
+- **Intervals are measured.** The best model's 80% interval covered 63.5%. Rebuilt from backtest errors: 78.3%.
 
 #### [day2#next] Day 3: Many series and pretrained models
 
 *Next*
 
-From one region to 400 feeders: forecasts that add up, one boosted model trained across all series, a pretrained forecaster that has never seen your data, and a scorecard to choose among them. Lab 3.3 runs best in Colab: have a Google account ready.
+From one region to 400 feeders: forecasts that add up, one boosted model across all series, a pretrained forecaster, and a scorecard. Lab 3.3 runs best in Colab.

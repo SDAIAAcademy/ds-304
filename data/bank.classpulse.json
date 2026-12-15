@@ -30,7 +30,7 @@
     {
       "id": "check-frame-first-q1",
       "type": "single",
-      "prompt": "A planner writes: \"Send me next month's demand for Al-Sahil by Thursday.\" Being short costs her four times what being long costs. What does the desk reply with first?",
+      "prompt": "A planner writes: \"Send me next month's demand for Region R02 by Thursday.\" Being short costs four times what being long costs. What does the desk send back first?",
       "options": [
         "The most accurate model's mean forecast for each day",
         "One number for the month, the average of the last three years",
@@ -49,7 +49,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The decision fixes the time step and the level, and a cost ratio of 4 to 1 asks for the quantile 4 / 5, not the mean.",
+      "explanation": "The decision fixes time step and level; a cost ratio of 4 to 1 asks for the quantile 4 / 5.",
       "misconceptions": [
         "Starts modelling before the frame exists: the best model of the wrong target is still wrong",
         "Treats a monthly total as the request without asking: the decision may be daily",
@@ -59,14 +59,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 14
     },
     {
       "id": "check-wrong-eid-days-q1",
       "type": "single",
-      "prompt": "A model with a 365-day season forecasts Al-Rimal for spring 2026. It is far too high on a few days in March and too low on a few in early April. What is the likely cause?",
+      "prompt": "A model with a 365-day season forecasts spring 2026. It is far too high on a few days in March and too low on a few in early April. What is the likely cause?",
       "options": [
         "Eid al-Fitr moved about 11 days earlier than in 2025",
         "Spring weather is more variable than summer weather",
@@ -85,7 +85,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The model repeats the 2025 dip on the 2025 dates. In 2026 the dip comes earlier: the model is too high where Eid now is, and too low where it was.",
+      "explanation": "The model repeats the 2025 dip on the 2025 dates: too high where Eid now is, too low where it was.",
       "misconceptions": [
         "",
         "Blames noise for an error with a pattern: too high on some days and too low on others, a fixed distance apart, is a shift",
@@ -95,14 +95,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 23
     },
     {
       "id": "check-remainder-reading-q1",
       "type": "single",
-      "prompt": "You decompose a region's log demand with weekly and annual periods. The remainder is near zero on average, but about -0.12 on the same ten days every year: the days around the two Eids. What do you conclude?",
+      "prompt": "You decompose a region's log demand with weekly and annual periods. The remainder is near zero, except about -0.12 on the ten days around the two Eids, every year. What do you conclude?",
       "options": [
         "The annual season needs a longer smoothing window",
         "The fit should be made robust so these days are ignored",
@@ -121,7 +121,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A fixed 365-day season cannot hold an event that moves 11 days a year, so the effect stays in the remainder. A calendar regressor can carry it.",
+      "explanation": "A fixed 365-day season cannot hold an event that moves 11 days a year. A calendar regressor can.",
       "misconceptions": [
         "Asks the season to hold what moves: a longer smoothing window still assumes the same dates each year",
         "Treats a regular effect as an outlier: robust fitting keeps it out of the season, it does not explain it",
@@ -131,14 +131,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 32
     },
     {
       "id": "check-which-floor-q1",
       "type": "single",
-      "prompt": "A colleague reports a floor for a 28-day daily forecast: seasonal naive with m = 7, tested on the 28 days after one origin in January, error 0.28 after scaling. What is the main weakness?",
+      "prompt": "A colleague reports a floor for a 28-day daily forecast: seasonal naive with m = 7, tested on 28 days after one January origin, scaled error 0.28. What is the main weakness?",
       "options": [
         "The scale should come from the test days, not the training days",
         "One origin in a calm month says little about the other eleven",
@@ -157,7 +157,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A single fold is an anecdote. In the lab the same method scores 0.28 in the first fold and 1.62 over 13 folds that cover the year.",
+      "explanation": "One fold is an anecdote: the same method scores 0.28 in the first fold and 1.62 over 13.",
       "misconceptions": [
         "Thinks the scale must be recomputed on test data: the denominator belongs to the training window by design",
         "",
@@ -167,9 +167,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
-      "slide": 41
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 42
     },
     {
       "id": "review-day-1-q1",
@@ -193,7 +193,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The yardstick is the in-sample error of \"last week\", one week ahead. At 28 days even the floor is above 1. A method is judged by its distance to the floor.",
+      "explanation": "The yardstick is a one-week-ahead error; at 28 days even the floor is above 1. Judge the distance to the floor.",
       "misconceptions": [
         "Reads 1 as the floor: 1 is the one-week-ahead in-sample error, and the floor itself is above it at 28 days",
         "",
@@ -203,14 +203,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 3
     },
     {
       "id": "check-ets-season-q1",
       "type": "single",
-      "prompt": "An ETS model with a weekly season forecasts a hot region's daily demand 28 days ahead. Its fitted alpha is 0.99 and it scores 1.6 against a floor of 1.1. Which change is most likely to bring it under the floor?",
+      "prompt": "An ETS model with a weekly season forecasts a hot region 28 days ahead. Alpha is 0.99; it scores 1.6 against a floor of 1.1. Which change most likely brings it under the floor?",
       "options": [
         "Set alpha to 0.3 by hand for a smoother level",
         "Add a damped trend to the weekly model",
@@ -229,7 +229,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The model's error at 28 days is the summer it cannot see. A decomposition with a 365-day period hands it a series without that pattern and adds the pattern back.",
+      "explanation": "The error at 28 days is the summer it cannot see. A 365-day decomposition removes that pattern and adds it back.",
       "misconceptions": [
         "Tunes the weight the fit already chose: a lower alpha was tried by the optimiser and lost",
         "Adds a slope where the miss is a season: a trend extrapolates the last weeks in a straight line",
@@ -239,14 +239,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 11
     },
     {
       "id": "check-residual-test-q1",
       "type": "single",
-      "prompt": "A seasonal ARIMA is fitted to three years of daily demand. The Ljung-Box p-value of its residuals is 0.0003 and its backtest score is close to the floor. What do you do next?",
+      "prompt": "A seasonal ARIMA fits three years of daily demand. Its residuals' Ljung-Box p-value is 0.0003; its backtest score is close to the floor. What do you do next?",
       "options": [
         "Look for the pattern left in the residuals and give the model a term for it",
         "Report the model: a p-value this small shows the fit is significant",
@@ -275,14 +275,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 20
     },
     {
       "id": "check-future-regressor-q1",
       "type": "single",
-      "prompt": "You forecast a region's demand 28 days ahead with a regression with ARIMA errors. In the backtest, which of these regressors may be filled with its true values for the 28 test days?",
+      "prompt": "A regression with ARIMA errors forecasts a region 28 days ahead. In the backtest, which regressor may be filled with its true values for the 28 test days?",
       "options": [
         "The measured daily temperature",
         "The demand of the neighbouring region",
@@ -311,8 +311,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 30
     },
     {
@@ -337,7 +337,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A quantile that is not calibrated costs the planner on every purchase. Use intervals that hold, or repair the better point forecast from its own backtest errors.",
+      "explanation": "An uncalibrated quantile costs the planner on every purchase. Deliver intervals that hold, or repair P's from its backtest errors.",
       "misconceptions": [
         "Ranks by the point score alone: the planner acts on a quantile, and this model's quantiles are too close to the middle",
         "",
@@ -347,8 +347,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 40
     },
     {
@@ -373,7 +373,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A regressor may use its future values only when they are known at the origin. The measured temperature is not: in Lab 2.3 it flattered the score from 0.77 to 0.55.",
+      "explanation": "A future value may be used only when it is known at the origin. In Lab 2.3 the measured temperature flattered the score from 0.77 to 0.55.",
       "misconceptions": [
         "Depends on the date only: the announced Hijri calendar is known at the origin",
         "Depends on the date only: every future weekday is known",
@@ -383,17 +383,17 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 3
     },
     {
       "id": "check-reconciliation-q1",
       "type": "single",
-      "prompt": "In one region the regional model scores 0.89 on the held-out weeks and the sum of the feeder forecasts scores 0.58 against the regional total. Purchasing and operations need one coherent set. Which is the defensible choice?",
+      "prompt": "In one region the regional model scores 0.89 on the held-out weeks; the sum of the feeder forecasts scores 0.58. Both departments need one coherent set. Which choice is defensible?",
       "options": [
         "Bottom-up: here the feeder models carry the better information",
-        "Top-down, because it won in Al-Dana",
+        "Top-down, because it won in Region R05",
         "Keep both base forecasts and let each department use its own",
         "Least squares, because it uses both levels"
       ],
@@ -419,14 +419,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 12
     },
     {
       "id": "check-global-split-q1",
       "type": "single",
-      "prompt": "A global model forecasts 28 days ahead from a table with one row per series, origin and horizon day. The analyst trains on all rows whose origin is before 1 June and tests at the origin of 1 June. The score is far better than any other's. What should be checked first?",
+      "prompt": "A global model forecasts 28 days ahead, one row per series, origin and horizon day. The analyst trains on all rows with an origin before 1 June and tests at 1 June. The score is far better than any other's. What should be checked first?",
       "options": [
         "Whether the training table has enough rows per series",
         "Whether the number of trees was tuned",
@@ -455,8 +455,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 22
     },
     {
@@ -481,7 +481,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Read a score against what the method was given. A model that sees only past values cannot place a holiday that moves 11 days a year.",
+      "explanation": "A model that sees only past values cannot place a holiday that moves 11 days a year.",
       "misconceptions": [
         "Generalises from one family and one size: the result is about this model with this input",
         "",
@@ -491,14 +491,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 31
     },
     {
       "id": "check-scorecard-choice-q1",
       "type": "single",
-      "prompt": "Skill against the floor on 200 series: X 0.21, Y 0.20, Z 0.05. X is a pretrained model under a non-commercial licence. Y is a boosted model under a permissive licence. Z is the fastest. The forecasts will run a utility's weekly purchasing. Which family?",
+      "prompt": "Skill on 200 series: X 0.21, Y 0.20, Z 0.05. X is a pretrained model under a non-commercial licence; Y a boosted model under a permissive one; Z is the fastest. The forecasts drive a utility's weekly purchasing. Which family?",
       "options": [
         "X: it has the highest skill",
         "Z: it is the fastest of the three",
@@ -527,14 +527,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
-      "slide": 43
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 40
     },
     {
       "id": "review-day-3-q1",
       "type": "single",
-      "prompt": "On two held-out folds, method P scores 0.64 (0.75 and 0.53 by fold) and method Q scores 0.62 (0.73 and 0.51). P is a table lookup; Q needs a feature pipeline. What is the sound reading?",
+      "prompt": "On two held-out folds, P scores 0.64 (0.75 and 0.53 by fold) and Q scores 0.62 (0.73 and 0.51). P is a table lookup; Q needs a feature pipeline. What is the sound reading?",
       "options": [
         "Q is the more accurate method and should replace P",
         "The gap is small beside the spread between folds: prefer the simpler P",
@@ -553,7 +553,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "A difference counts when it is large beside the fold-to-fold spread. When it is not, the simplest method within noise of the best is the defensible choice.",
+      "explanation": "A difference counts when it is large beside the fold-to-fold spread. Otherwise, defend the simplest method within noise.",
       "misconceptions": [
         "Reads two hundredths as a result: the folds of one method differ by ten times as much",
         "",
@@ -563,14 +563,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 3
     },
     {
       "id": "check-selection-leak-q1",
       "type": "single",
-      "prompt": "An analyst backtests four models on the 13 folds of 2025. Every feature and regressor passes a known-at-the-origin test. She reports: \"Our forecast scores 0.70: for each fold we use the model that was most accurate on it.\" What should the review memo say?",
+      "prompt": "An analyst backtests four models on the 13 folds of 2025. Every feature and regressor passes a known-at-the-origin test. The report says: \"Our forecast scores 0.70: for each fold we use the model most accurate on it.\" What should the review memo say?",
       "options": [
         "Nothing: the features are clean, so the score stands",
         "Add more models, so that the best one per fold is better still",
@@ -589,7 +589,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "Picking the winner of each fold uses the fold's outcome. An honest score comes from a choice made before the test data were seen.",
+      "explanation": "Picking each fold's winner uses the fold's outcome. An honest score comes from a choice made beforehand.",
       "misconceptions": [
         "Accepts the claim because the columns are clean: the leak is in the choice, not in a column",
         "Asks for more of the same: more models chosen per fold would flatter the score further",
@@ -599,14 +599,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 12
     },
     {
       "id": "check-cold-start-q1",
       "type": "single",
-      "prompt": "A charging hub opened six weeks ago, in spring. Forty older hubs in the same city have two years of history and a clear summer rise. The planner needs the next four weeks. Which approach is the soundest starting point?",
+      "prompt": "A charging hub opened six weeks ago, in spring. Forty older hubs nearby have two years of history and a clear summer rise. The planner needs the next four weeks. Which approach is the soundest start?",
       "options": [
         "The older hubs' seasonal shape at this time of year, times the new hub's level",
         "A seasonal ARIMA with an annual season on the hub's six weeks",
@@ -635,14 +635,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 21
     },
     {
       "id": "check-best-in-hindsight-q1",
       "type": "single",
-      "prompt": "A report says: \"On the 2025 test folds the average of our four models scored 0.80. The best single model scored 0.76. We therefore deliver the best single model.\" What is the weakness of the argument?",
+      "prompt": "A report says: \"On the 2025 test folds the average of our four models scored 0.80 and the best single model 0.76. We deliver the best single model.\" What is the weakness of the argument?",
       "options": [
         "The average should have used weights fitted on the 2025 folds",
         "Four models are too few for an average to work",
@@ -671,14 +671,14 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 29
     },
     {
       "id": "check-forecast-note-q1",
       "type": "single",
-      "prompt": "A forecast's 80% band covered 71% of days in last year's backtest. The planner buys energy at the upper edge of that band. Which sentence should the note carry?",
+      "prompt": "A forecast's 80% band covered 71% of days in last year's backtest. The planner buys at the band's upper edge. Which sentence should the note carry?",
       "options": [
         "\"Demand will be inside the band with a probability of 80%.\"",
         "\"Last year the band held on 71 days in 100; it is narrower than its name.\"",
@@ -697,7 +697,7 @@
       "scored": true,
       "timer": 30,
       "displayMode": "full",
-      "explanation": "The note reports what was measured, in counts. A buyer at the upper edge must know that demand went outside the band more often than the label says.",
+      "explanation": "The note reports what was measured, in counts: demand left the band more often than the label says.",
       "misconceptions": [
         "States the intention as a result: the band was built for 80% and did not deliver it",
         "",
@@ -707,8 +707,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 38
     },
     {
@@ -743,8 +743,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 39
     },
     {
@@ -779,8 +779,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 37
     },
     {
@@ -789,7 +789,7 @@
       "prompt": "On the test days a forecast for one feeder has a mean absolute error of 9 MWh. Inside the training data, the weekly seasonal naive forecast had a mean absolute error of 6 MWh. What is the scaled error, and what does it say?",
       "options": [
         "1.5: the forecast errs 1.5 times as much as last week's value did in training",
-        "0.67: the forecast is a third better than the seasonal naive forecast",
+        "0.67: the forecast is a third better than the seasonal naive forecast was in training",
         "3 MWh: the forecast is 3 MWh worse than the seasonal naive forecast",
         "1.5: the forecast is wrong by 150% of demand on an average day"
       ],
@@ -815,8 +815,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 38
     },
     {
@@ -851,8 +851,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 28
     },
     {
@@ -887,8 +887,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 26
     },
     {
@@ -923,8 +923,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 19
     },
     {
@@ -959,8 +959,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 11
     },
     {
@@ -995,8 +995,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 12
     },
     {
@@ -1031,8 +1031,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 5
     },
     {
@@ -1040,10 +1040,10 @@
       "type": "single",
       "prompt": "A cooling plant's daily load is forecast 28 days ahead in April. An ETS model with a 7-day season is always too low in weeks 3 and 4, by a growing amount. The weekday pattern is forecast well. What is the most likely cause?",
       "options": [
-        "The smoothing weight alpha is too high",
-        "The weekly season should be multiplicative",
+        "The smoothing weight alpha is too high, so the level follows the last few days too closely",
+        "The weekly season should be multiplicative, so that the weekday swing grows with the level",
         "The model has no annual season, so its level stays flat while load climbs",
-        "The backtest has too few origins to judge"
+        "The backtest has too few origins to judge a miss in weeks 3 and 4"
       ],
       "key": {
         "indices": [
@@ -1067,8 +1067,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 9
     },
     {
@@ -1078,7 +1078,7 @@
       "options": [
         "Model 2 is better: its result is statistically significant",
         "Model 1 has residuals that look like noise; model 2 leaves a pattern unused",
-        "The models are equal, because the backtest scores are equal",
+        "The models are equal, because their backtest scores on the same folds are equal",
         "Model 1 is overfitted, because its p-value is too high"
       ],
       "key": {
@@ -1103,8 +1103,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 17
     },
     {
@@ -1112,7 +1112,7 @@
       "type": "single",
       "prompt": "A colleague asks why annual sine and cosine columns may be given to a model for the 28 future days, when the measured temperature may not. What do you answer?",
       "options": [
-        "The sine and cosine columns are smoother than the temperature",
+        "The sine and cosine columns are smoother than the temperature, so they add no noise",
         "The model needs at least four regressors to be stable",
         "The temperature has too many missing values",
         "They depend on the date only, and every future date is known at the origin"
@@ -1139,8 +1139,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 18
     },
     {
@@ -1148,10 +1148,10 @@
       "type": "single",
       "prompt": "A regression with ARIMA errors is backtested twice on the same folds. With the future temperature as known at the origin it scores 0.80. With the temperature measured on each test day it scores 0.58. Which number goes in the report to the planner, and why?",
       "options": [
-        "0.58, because it shows what the model can do",
+        "0.58, because it shows what the model can do when its inputs are right",
         "0.69, the mean of the two, as a fair compromise",
         "0.80, because only that forecast could have been made at the origin",
-        "0.58, with a footnote that weather was assumed known"
+        "0.58, with a footnote saying that the measured weather of the test days was used"
       ],
       "key": {
         "indices": [
@@ -1175,8 +1175,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 28
     },
     {
@@ -1186,7 +1186,7 @@
       "options": [
         "The reviewer is right: 0.02 is within noise",
         "The regressor removes about 40% of the error on the days it was built for",
-        "The regressor should be dropped and the Eid days deleted from the test",
+        "The regressor should be dropped and the 11 Eid days deleted from the test folds",
         "The gain proves the model is now right on every holiday"
       ],
       "key": {
@@ -1211,8 +1211,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 26
     },
     {
@@ -1247,8 +1247,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 34
     },
     {
@@ -1283,8 +1283,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 36
     },
     {
@@ -1292,9 +1292,9 @@
       "type": "single",
       "prompt": "You rebuild a model's intervals from the errors of its backtest. For the fold with origin 1 July you use the errors of all 26 folds, including July to December of the same year. Coverage of the 80% interval comes out at exactly 80%. What is wrong?",
       "options": [
-        "Nothing: 80% is the target",
-        "The errors should not be scaled before taking quantiles",
-        "Too many folds were used: four are enough",
+        "Nothing: 80% is exactly the coverage that an 80% interval is meant to have",
+        "The errors should not be scaled before taking quantiles, because scaling hides their size",
+        "Too many folds were used: four recent folds are enough to set an interval",
         "The interval uses errors made after its origin, so its coverage is flattered"
       ],
       "key": {
@@ -1319,8 +1319,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 38
     },
     {
@@ -1355,8 +1355,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 8
     },
     {
@@ -1391,8 +1391,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 9
     },
     {
@@ -1400,9 +1400,9 @@
       "type": "single",
       "prompt": "In a backtest of one hierarchy, top-down reconciliation raised the error of the lowest level from 0.65 to 0.88. The upper-level model scored 0.89 against the total, and the sum of the lower-level forecasts scored 0.58 against the same total. What explains the result?",
       "options": [
-        "Top-down always loses information about the lower level",
+        "Top-down always loses information about the lower level, whatever the hierarchy",
         "The upper-level model was the weaker one, and top-down spread its error downwards",
-        "The lower-level forecasts were not coherent before reconciliation",
+        "The lower-level forecasts were not coherent with the total before reconciliation began",
         "The scaled error cannot be compared across levels"
       ],
       "key": {
@@ -1427,8 +1427,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 11
     },
     {
@@ -1436,9 +1436,9 @@
       "type": "single",
       "prompt": "One boosted model is trained across 300 series whose daily means range from 20 to 4,000 units. Trained on the raw values, its scaled error is six times worse than when each series is divided by its own recent mean first. Why does the division help so much?",
       "options": [
-        "Boosted trees cannot handle values above 1,000",
-        "Dividing removes the weekly season from each series",
-        "The division shortens the training time",
+        "Boosted trees cannot split well on values above 1,000, so large series break them",
+        "Dividing by the recent mean removes the weekly season from each series before training",
+        "The division shortens the training time, so more trees fit in the same budget",
         "Without it the trees spend their splits on the size of a series, not on its pattern"
       ],
       "key": {
@@ -1463,8 +1463,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 17
     },
     {
@@ -1473,7 +1473,7 @@
       "prompt": "Three boosted models are trained with the quantile objective for 0.1, 0.5 and 0.9. On held-out days, actual demand falls between the 0.1 and 0.9 forecasts on 71% of days. Which statement is right?",
       "options": [
         "The interval is too narrow: it claims 8 days in 10 and holds on about 7",
-        "The interval is well calibrated, because 71% is close to 0.9 minus 0.1",
+        "The interval is well calibrated, because 71% is close to 0.9 minus 0.1, or 80%",
         "The median model is biased",
         "The quantile models crossed"
       ],
@@ -1499,8 +1499,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 20
     },
     {
@@ -1508,9 +1508,9 @@
       "type": "single",
       "prompt": "A team runs a pretrained forecaster \"zero-shot\" on its 500 sales series. What does zero-shot mean here?",
       "options": [
-        "The model was trained on the 500 series for zero epochs after loading",
+        "The model was trained on the 500 series for zero epochs, right after its weights were loaded",
         "The model needs no history of a series to forecast it",
-        "The model forecasts each series from its history without being trained on the team’s data",
+        "The model forecasts each series from its history, with no training on the team’s data",
         "The model gives point forecasts only"
       ],
       "key": {
@@ -1535,8 +1535,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 25
     },
     {
@@ -1544,7 +1544,7 @@
       "type": "single",
       "prompt": "A utility compares two pretrained forecasters for its weekly operations. Model X: skill 0.18, weights under CC BY-NC 4.0. Model Y: skill 0.15, weights under Apache-2.0. The licences were read from the model cards today. What should the scorecard record?",
       "options": [
-        "X is chosen: it is more accurate, and licences only matter when a model is sold",
+        "X is chosen: it is more accurate, and licences only matter when a model itself is sold",
         "Both are usable, because both sets of weights can be downloaded freely",
         "Neither: a pretrained model cannot be used without a paid contract",
         "Y is the candidate: the licence of X does not permit this use, whatever X scores"
@@ -1571,45 +1571,9 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 30
-    },
-    {
-      "id": "q-retraining-schedule-01",
-      "type": "single",
-      "prompt": "A global model forecasts the industrial feeders 28 days ahead every week. A replay of one year, scored on the same 48 origins: retrained weekly (48 trainings) 0.719; every 4 weeks (12) 0.720; every 13 weeks (4) 0.719; once (1) 0.719. The worst single week against a model trained that week: 0.032 every 4 weeks, 0.032 every 13 weeks, 0.114 once. The planner accepts no week more than 0.05 worse than a fresh model. Which schedule is the defensible choice?",
-      "options": [
-        "Every week, because the newest model has seen the most recent data",
-        "Every 13 weeks, because it meets the limit with fewest trainings",
-        "Once, because its yearly error equals that of every other schedule",
-        "Every 4 weeks, because monthly retraining is the usual practice"
-      ],
-      "key": {
-        "indices": [
-          1
-        ]
-      },
-      "lo": [
-        "LO3"
-      ],
-      "weight": 1,
-      "scored": true,
-      "timer": 30,
-      "displayMode": "full",
-      "explanation": "Mean errors that differ by 0.001 are a tie. Of the schedules whose worst week stays within the planner's 0.05, every 13 weeks needs the fewest trainings; the once-a-year model has one week 0.114 worse than a fresh model.",
-      "misconceptions": [
-        "Assumes fresher is always better: 48 trainings bought no lower error in this replay",
-        "",
-        "Reads the yearly mean only: one week of the frozen model breaks the planner's limit",
-        "Follows a habit instead of the replay: the same worst week costs three times the trainings"
-      ],
-      "liveContext": false,
-      "basis": "best",
-      "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
-      "slide": 41
     },
     {
       "id": "q-centred-average-01",
@@ -1643,8 +1607,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 7
     },
     {
@@ -1679,8 +1643,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 7
     },
     {
@@ -1715,8 +1679,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 8
     },
     {
@@ -1725,7 +1689,7 @@
       "prompt": "An analyst tries 30 settings of a model. For each she computes the scaled error on the 13 test folds and reports the lowest: 0.62. All features pass a known-at-the-origin test. Which statement about the 0.62 is right?",
       "options": [
         "It is honest, because no feature uses the future",
-        "It is too high, because the best setting was not tuned further",
+        "It is too high, because the best setting was not tuned further on the 13 folds",
         "It is likely too low: the best of 30 on the test folds is partly luck",
         "It cannot be judged without the pinball loss"
       ],
@@ -1751,8 +1715,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 9
     },
     {
@@ -1787,8 +1751,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 11
     },
     {
@@ -1823,8 +1787,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 10
     },
     {
@@ -1859,8 +1823,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 17
     },
     {
@@ -1895,8 +1859,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 19
     },
     {
@@ -1906,8 +1870,8 @@
       "options": [
         "The median line, because it is the most likely value",
         "The upper edge of a band, chosen by how rarely being short is acceptable",
-        "The lower edge of the dark band, to avoid buying too much",
-        "The middle of the light band"
+        "The lower edge of the dark band, so that the buyer avoids buying too much energy",
+        "The middle of the light band, since it holds 19 days in 20"
       ],
       "key": {
         "indices": [
@@ -1931,8 +1895,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 32
     },
     {
@@ -1967,8 +1931,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 36
     },
     {
@@ -2003,8 +1967,8 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 37
     },
     {
@@ -2012,7 +1976,7 @@
       "type": "single",
       "prompt": "Three methods have 80% intervals that cover 84%, 79% and 64% of days. The method with 64% coverage has the best point forecast. The three are averaged quantile by quantile, and the average covers 82% with the lowest pinball loss of all four. What explains this?",
       "options": [
-        "Averaging always improves coverage",
+        "Averaging always improves coverage, so any average of intervals covers more than its parts",
         "The pinball loss does not depend on the point forecast",
         "The average keeps most of the good centre and takes its width from the wider intervals",
         "The average covers 82% because 82 is close to the mean of 84, 79 and 64"
@@ -2039,9 +2003,731 @@
       "liveContext": false,
       "basis": "best",
       "confidence": true,
-      "createdAt": 1797268683000,
-      "updatedAt": 1797268683000,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
       "slide": 27
+    },
+    {
+      "id": "q-zone-request-frame-01",
+      "type": "single",
+      "prompt": "A water utility supplies its city through 9 pressure zones. Its operations planner asks the forecasting desk for daily consumption in each zone over the next 21 days. The planner books pumping and tanker capacity from it. Meter readings reach the desk 2 days after the day they describe. A shortfall costs 12 Saudi riyals (SAR) per cubic metre in emergency tanker water. Each cubic metre booked and not used costs SAR 3 in wasted pumping energy. The desk can deliver any quantile. Which frame should the desk agree with the planner?",
+      "options": [
+        "The 0.8 quantile for each zone and day, forecast up to 23 days past the last reading",
+        "The 0.8 quantile for each zone and day, forecast up to 21 days past the last reading",
+        "The 0.2 quantile for each zone and day, forecast up to 23 days past the last reading",
+        "The median for each zone and day, forecast up to 23 days past the last reading"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The quantile that minimises the expected cost is the shortfall cost over the sum of both costs: 12 / (12 + 3) = 0.8. The last reading is 2 days old, so the 21st planned day is 21 + 2 = 23 steps past it. The level is the zone and the time step is the day, because that is what the planner books.",
+      "misconceptions": [
+        "",
+        "Forgets the data delay: the model forecasts from the last reading, which is 2 days older than the origin",
+        "Puts the surplus cost on top of the ratio: 3 / 15 = 0.2 favours shortfalls, the expensive miss",
+        "Ignores the unequal costs: the median suits only a shortfall and a surplus that cost the same"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 11
+    },
+    {
+      "id": "q-eid-next-year-01",
+      "type": "single",
+      "prompt": "A hospital forecasts its daily admissions and marks holiday days in a calendar column. For next year, an analyst copies this year's Gregorian dates into the column. This year the first day of Eid al-Adha fell on 6 June. A Hijri year has about 354 days. Around which date should next year's column mark the first day of Eid al-Adha?",
+      "options": [
+        "On 6 June, because a holiday keeps the same Gregorian date every year",
+        "Around 17 June, because the Hijri year is about 11 days longer than the Gregorian year",
+        "Around 26 May, because the Hijri year is about 11 days shorter than the Gregorian year",
+        "Around 6 July, because the Hijri calendar adds a whole month every third year"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "365 − 354 = 11, so a Hijri date comes about 11 days earlier each Gregorian year: 6 June − 11 days = 26 May. The exact day follows the announced calendar and can differ by one day. Copied Gregorian dates would put the Eid dip on ordinary days.",
+      "misconceptions": [
+        "Treats a Hijri holiday as fixed in the Gregorian calendar, the very error the column was copied with",
+        "Turns the 11-day difference the wrong way: a shorter year makes the date come earlier",
+        "",
+        "Confuses the Hijri calendar with a lunisolar one that adds a leap month; the Hijri calendar adds none"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 20
+    },
+    {
+      "id": "q-two-season-strength-01",
+      "type": "single",
+      "prompt": "Decomposition of a ride service's daily trips, after taking logs, over three years with periods 7 and 365.\nVariance of the remainder: 0.004;\nVariance of the weekly season plus the remainder: 0.020;\nVariance of the annual season plus the remainder: 0.005;\nLargest remainders: 9 days, all on the first days of the two Eids;\nTrend: one step up of 18% on the day a new service zone opened.\nWhich reading of this output is right?",
+      "options": [
+        "Weekly strength 0.80 and annual 0.20; the Eid days call for calendar columns, not a third season",
+        "Weekly strength 0.20 and annual 0.80; the Eid days are noise that the remainder should keep",
+        "Weekly strength 0.80 and annual 0.20; the 18% step is a trend to extend into the forecast",
+        "Weekly strength 0.016 and annual 0.001; both seasons are too weak to keep in the model"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Strength is 1 minus the remainder's variance over the variance of the component plus the remainder. Weekly: 1 − 0.004 / 0.020 = 0.80. Annual: 1 − 0.004 / 0.005 = 0.20. Eid moves through the Gregorian year, so it lands in the remainder and needs calendar columns. A one-day step is a shift in level, not growth to extend.",
+      "misconceptions": [
+        "",
+        "Inverts the ratio: a strength near 1 means the component dwarfs the remainder, as the weekly one does",
+        "Reads a one-day step as a trend: the level shifted once and will not keep rising",
+        "Subtracts the variances instead of dividing them: strength is a share between 0 and 1"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 28
+    },
+    {
+      "id": "q-vendor-mape-01",
+      "type": "single",
+      "prompt": "A vendor offers a forecast of a water utility's daily consumption. The utility backtests it over 12 rolling origins with a 28-day horizon.\nVendor model, mean absolute percentage error (MAPE): 8.4%;\nNaive forecast, last day repeated: MAPE 11.2%;\nSeasonal naive, same weekday last week: MAPE 7.0%;\nSmallest daily consumption in the test days: 41,000 cubic metres.\nThe vendor's note says the model cuts the naive error by a quarter. What is the sound reading?",
+      "options": [
+        "It cuts the naive error by 25%, so it should replace the forecast in use today",
+        "It is good, because a percentage error under 10% marks an accurate daily forecast",
+        "It cannot be judged, because percentage errors fail when consumption is this small",
+        "It errs 20% more than the seasonal naive floor, so it adds nothing over the floor"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A MAPE means something only next to the floor's MAPE. Against the naive forecast: 1 − 8.4 / 11.2 = 0.25, true but beside the point. Against the floor, the seasonal naive: 8.4 / 7.0 = 1.20, so 20% more error. With 41,000 cubic metres on the smallest day, no value is near zero, so the MAPE itself is usable.",
+      "misconceptions": [
+        "Compares with the weakest naive method: the benchmark is the best naive method, the floor",
+        "Uses a fixed mark for a good MAPE: the series' own floor sets the bar, here 7.0%",
+        "Applies the near-zero warning where it does not hold: the smallest day is 41,000 cubic metres",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 40
+    },
+    {
+      "id": "q-ward-admissions-mape-01",
+      "type": "single",
+      "prompt": "A hospital ward forecasts its daily admissions, which are often 0, 1 or 2. On three test days the actual admissions were 1, 2 and 10. The forecasts were 2, 3 and 9. A report gives the mean absolute percentage error (MAPE) of these three days. What is the MAPE, and what does it show?",
+      "options": [
+        "About 23%, the total error of 3 admissions divided by the 13 admissions",
+        "About 53%, mostly from the small days, where one admission is a big share",
+        "About 10%, because the busiest day carries the most weight in the mean",
+        "About 53%, which shows the forecast is equally poor on each of the three test days"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO1"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Percentage errors: |1 − 2| / 1 = 100%, |2 − 3| / 2 = 50%, |10 − 9| / 10 = 10%. Mean: 160 / 3 = 53.3%. Each day was missed by one admission, yet the small days give 100% and 50%. A day with zero admissions would make the MAPE undefined. A scaled error does not divide by the day.",
+      "misconceptions": [
+        "Computes a ratio of totals, which is another measure; the MAPE averages each day's percentage",
+        "",
+        "Thinks the MAPE weights days by size: every day counts equally, so the small days dominate",
+        "Reads the percentage as the size of the miss: each day was missed by exactly one admission"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 40
+    },
+    {
+      "id": "q-alpha-near-one-01",
+      "type": "single",
+      "prompt": "Simple exponential smoothing is fitted to daily demand, and its smoothing parameter alpha comes out at 0.99. What does its forecast for the next 28 days look like?",
+      "options": [
+        "A line that repeats last week's pattern, because a high alpha keeps the weekday shape",
+        "A line that continues the recent rise, because a high alpha follows changes quickly",
+        "A flat line at the mean of the history, because alpha weighs all past days alike",
+        "A flat line close to the last observed value, the same for each of the 28 days"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The level is a weighted average with weights alpha × (1 − alpha)^k for the value k days back. At alpha = 0.99 the last value gets 99% of the weight, so the level is almost the last value. Simple exponential smoothing has no trend and no season, so the forecast is that level for every day ahead: close to the naive forecast.",
+      "misconceptions": [
+        "Gives simple exponential smoothing a season it does not have; a weekly pattern needs a seasonal term",
+        "Confuses a fast-moving level with a trend: the forecast stays flat over the horizon",
+        "Misreads alpha: a value near 1 puts almost all the weight on the last day, not equal weight on all",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 6
+    },
+    {
+      "id": "q-ljung-box-two-models-01",
+      "type": "single",
+      "prompt": "Diagnostics of two models of a ride service's daily trips, each fitted on three years.\nModel A, a weekly seasonal autoregressive integrated moving average (ARIMA) model: Ljung-Box p-value on 14 lags 0.0002;\nModel A: residual autocorrelation 0.35 at lag 1 and 0.28 at lag 7;\nModel B, model A plus two pairs of annual sine and cosine terms: Ljung-Box p-value 0.41;\nBacktest scaled error: model A 1.21, model B 0.84, floor 1.02.\nWhat do these lines support?",
+      "options": [
+        "Model A is the better fit, because a smaller p-value means a more significant model",
+        "Model A leaves structure in its residuals; model B passes the test and beats the floor",
+        "Both models pass, because the test fails a model only when its p-value is above 0.05",
+        "Model B's intervals are now calibrated, so its coverage needs no check in the backtest"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The Ljung-Box (portmanteau) test asks whether the first 14 residual autocorrelations together exceed what noise gives. A p-value of 0.0002, with correlations of 0.35 and 0.28, says model A has unused structure. Model B passes (0.41) and scores 0.84 against the floor's 1.02: 1 − 0.84 / 1.02 = 18% less error. Passing the test does not prove the intervals.",
+      "misconceptions": [
+        "Reads the p-value as the model's significance: here a small value means the residuals still hold a pattern",
+        "",
+        "Turns the rule round: a small p-value, under 0.05, is the sign of structure left",
+        "Takes noise-like residuals as proof of calibrated intervals: coverage is still measured on backtest errors"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 17
+    },
+    {
+      "id": "q-residual-pattern-actions-01",
+      "type": "multi",
+      "prompt": "A seasonal autoregressive integrated moving average (ARIMA) model of a hospital's daily admissions is fitted on four years. Its residuals give a Ljung-Box p-value of 0.001 on 14 lags. The residual autocorrelation is 0.30 at lag 7 and 0.25 at lag 14. In a backtest of 364 days, its 80% interval held on 248 days. Which two conclusions do these figures support? (Choose TWO.)",
+      "options": [
+        "The weekly pattern is not fully captured, so change the seasonal terms and test again",
+        "The p-value of 0.001 says the 80% interval held on only 0.1% of the 364 days",
+        "The model's own interval is too narrow at 68%, so rebuild it from backtest errors",
+        "The correlations at lags 7 and 14 point to a missing annual season, so add annual sine and cosine terms"
+      ],
+      "key": {
+        "indices": [
+          0,
+          2
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Correlations at lags 7 and 14 with p = 0.001 show weekly structure left in the residuals: change the seasonal part and test again. Coverage is 248 / 364 = 68% against a promise of 80%. The model's intervals assume noise residuals and are too narrow, so rebuild them from the backtest's errors. A p-value is not a coverage rate, and lags 7 and 14 are one and two weeks, not a year.",
+      "misconceptions": [
+        "",
+        "Reads the p-value as a coverage rate: the interval held on 248 of 364 days, 68%",
+        "",
+        "Reads lags 7 and 14 as a yearly pattern: they are one and two weeks, the weekly season"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 17
+    },
+    {
+      "id": "q-known-future-columns-01",
+      "type": "multi",
+      "prompt": "A regression with autoregressive integrated moving average (ARIMA) errors forecasts a water utility's daily consumption 28 days ahead. In the backtest, the analyst fills four columns with their true values for the 28 test days. They are the Ramadan flag, the measured maximum temperature, the Eid holiday weight and a neighbouring utility's reported consumption. Which two columns may keep their true future values? (Choose TWO.)",
+      "options": [
+        "The measured maximum temperature, because the weather is outside the utility's control",
+        "The Ramadan flag, because the Hijri calendar is announced well before the origin",
+        "The neighbouring utility's consumption, because it is reported every day without delay",
+        "The Eid holiday weight, because its dates come from the calendar before the origin"
+      ],
+      "key": {
+        "indices": [
+          1,
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A column may use its true future values only if they are known at the origin. Ramadan and the Eids follow the announced Hijri calendar, so their days are known 28 days ahead. A measured temperature and another utility's consumption are known only after each day, so the backtest must use what was known or forecast at the origin.",
+      "misconceptions": [
+        "Takes outside the utility's control for known in advance: only a forecast of the temperature exists at the origin",
+        "",
+        "Confuses reported daily with known ahead: each day's value arrives after that day, not 28 days before",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 25
+    },
+    {
+      "id": "q-bed-manager-quantile-01",
+      "type": "single",
+      "prompt": "Backtest of two models of a hospital's daily admissions over 364 test days, with quantiles 0.1, 0.5 and 0.9.\nModel P: scaled error 0.71; 80% interval held on 291 days; mean pinball loss 0.215;\nModel Q: scaled error 0.68; 80% interval held on 229 days; mean pinball loss 0.231;\nThe bed manager plans staff on the 0.9 quantile.\nWhich model should the bed manager receive?",
+      "options": [
+        "Model Q, because its scaled error of 0.68 beats model P's 0.71 on the point forecast",
+        "Model Q, because its narrower interval gives the bed manager a sharper staffing plan",
+        "Neither, because a mean pinball loss above 0.2 marks a quantile forecast as poor",
+        "Model P, because its interval held on 80% of days and its pinball loss is lower"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Coverage of P: 291 / 364 = 80%; of Q: 229 / 364 = 63%. The bed manager acts on the 0.9 quantile, so the quantiles must hold. Pinball loss scores the quantiles directly, and P's is lower: 0.215 against 0.231. Q's better point forecast does not help a plan made on the upper quantile.",
+      "misconceptions": [
+        "Judges a forecast that is used at a quantile by its point error alone",
+        "Prefers a sharp interval that does not keep its promise: 63% is not 80%",
+        "Uses a fixed mark for pinball loss: it is read only against other methods on the same days",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 37
+    },
+    {
+      "id": "q-reconcile-gap-share-01",
+      "type": "single",
+      "prompt": "A region has 9 feeders. On one day the feeder forecasts add up to 3,420 megawatt-hours (MWh), and the regional model forecasts 3,520 MWh. Ordinary least squares reconciliation moves each of the n + 1 forecasts by an equal part of the gap: gap / (n + 1). By how much does each feeder forecast change, and what is the reconciled regional total?",
+      "options": [
+        "Each feeder rises by 10 MWh, and the regional total falls to 3,510 MWh",
+        "Each feeder rises by about 5.6 MWh, and the regional total falls to 3,470 MWh",
+        "Each feeder rises by 10 MWh, and the regional total stays at 3,520 MWh",
+        "Each feeder rises by about 11.1 MWh, and the regional total stays at 3,520 MWh"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The gap is 3,520 − 3,420 = 100 MWh, shared among 9 + 1 = 10 forecasts: 10 MWh each. Each feeder rises by 10, so the feeders add up to 3,420 + 90 = 3,510. The region falls by 10 to 3,510, and the set is coherent.",
+      "misconceptions": [
+        "",
+        "Splits the gap in half between the two levels, then shares one half among the feeders",
+        "Moves the feeders and forgets the region: the feeders then add up to 3,510, not 3,520",
+        "Divides by n, not n + 1: that gives the whole gap to the feeders and keeps the region, which is not least squares"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 9
+    },
+    {
+      "id": "q-zone-rows-leak-01",
+      "type": "single",
+      "prompt": "A ride service forecasts daily trips for 240 pickup zones, 14 days ahead, with one boosted model trained across all zones. Each row of its table is a zone, an origin and a horizon day, and origins are daily. Every feature is known at the origin. The analyst holds out the 8 weeks from 1 March. Training keeps every row whose origin is before 1 March. The model scores 0.41, against 0.78 for the best statistical model and 0.95 for the floor. What should the reviewer fix first?",
+      "options": [
+        "Split by zone, because the same zones in training and test let the model memorise them",
+        "Split by target date: about 3,360 training rows have targets inside the held-out weeks",
+        "Split by target date: about 25,200 training rows have targets inside the held-out weeks",
+        "Replace the boosted model, because a score of 0.41 shows that it overfits its training rows"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A row leaks when its origin is before 1 March and its target day is on or after it. The origin 1 day before has 14 such rows per zone, 2 days before has 13, down to 1 row at 14 days before: 1 + 2 + … + 14 = 105 per zone. 105 × 240 = 25,200 rows carry labels from the test weeks. Split by the date of the target.",
+      "misconceptions": [
+        "Carries a grouped split over to forecasting: the same series may be in both sets when time is respected",
+        "Counts only the last origin before the split: 14 × 240 = 3,360 misses the 13 origins before it",
+        "",
+        "Blames the model family for a split fault: the score is too good, not too poor"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 18
+    },
+    {
+      "id": "q-zero-shot-row-01",
+      "type": "single",
+      "prompt": "Scorecard of a water utility over 150 zone series and two folds of 28 days, with the same zones and days for every row.\nFloor, same weekday last year: scaled error 0.90;\nDecomposition, then exponential smoothing: 0.81;\nPretrained forecaster, zero-shot, 512 days of context: 0.77 on fold 1 and 0.99 on fold 2;\nFold 2 holds the four days of Eid al-Fitr;\nThe publisher's model card reports 0.60 on a public benchmark.\nWhich row should the scorecard carry for the pretrained forecaster?",
+      "options": [
+        "Scaled error 0.60 from the model card, because the publisher tested it on more series",
+        "Scaled error 0.88 over both folds, a skill of 0.02, with a note on the Eid fold",
+        "Scaled error 0.77 from fold 1, because a moving holiday is not a fair test of it",
+        "No row, because a pretrained model cannot be scored on series it was never trained on"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A pretrained forecaster is scored like any method, on the same series and days. Mean of the folds: (0.77 + 0.99) / 2 = 0.88. Skill against the floor: 1 − 0.88 / 0.90 = 0.02, behind the decomposition at 1 − 0.81 / 0.90 = 0.10. It saw no calendar, so the Eid fold is its weakness: note it, do not drop it.",
+      "misconceptions": [
+        "Takes a score from other data: only this utility's series and days compare with the other rows",
+        "",
+        "Drops the fold the model found hard: the Eid fold is part of the test for every row",
+        "Thinks zero-shot rules out scoring: a backtest scores any forecast, trained here or not"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 28
+    },
+    {
+      "id": "q-weighted-scorecard-01",
+      "type": "single",
+      "prompt": "Scorecard for a hospital's daily admissions forecast. Each criterion is scored from 0 to 1, and higher is better.\nMethod K: accuracy 0.90, run time 0.40, upkeep 0.30, licence 1.00;\nMethod L: accuracy 0.70, run time 0.90, upkeep 0.90, licence 1.00;\nWeights of the planning lead: accuracy 0.5, run time 0.1, upkeep 0.3, licence 0.1.\nWhich method ranks first for the planning lead, and by how much?",
+      "options": [
+        "Method L, 3.50 against 2.60, from the plain sum of the four criterion scores",
+        "Method K, 0.90 against 0.70, because accuracy is the column that was measured",
+        "Method L, 0.81 against 0.68, because its upkeep outweighs K's lead in accuracy",
+        "Method K, by 0.20 in accuracy, because accuracy carries the largest single weight"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "K: 0.5 × 0.90 + 0.1 × 0.40 + 0.3 × 0.30 + 0.1 × 1.00 = 0.45 + 0.04 + 0.09 + 0.10 = 0.68. L: 0.35 + 0.09 + 0.27 + 0.10 = 0.81. L ranks first by 0.13: its upkeep score, weighted 0.3, more than repays K's lead in accuracy.",
+      "misconceptions": [
+        "Adds the scores without the weights: the planning lead's weights are the point of the scorecard",
+        "Ranks on accuracy alone, though run time, upkeep and licence were scored too",
+        "",
+        "Takes the largest weight as the deciding criterion without doing the weighted sum"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 37
+    },
+    {
+      "id": "q-same-windows-01",
+      "type": "single",
+      "prompt": "Two analysts at a ride service each test a forecast of daily trips, 28 days ahead. Both score against the same floor, the same weekday last year. The first tested exponential smoothing on the 6 folds from January to June and reports a scaled error of 0.82. The second tested a boosted model on the 6 folds from July to December and reports 0.74. Demand in the second half of the year was steadier. The operations lead must choose one method for next year. What should happen before the choice?",
+      "options": [
+        "Choose the boosted model, because 0.74 is about 10% less error than 0.82",
+        "Average the two scores, then choose either method, since both are below 1.0",
+        "Rerun both methods and the floor on the same 12 folds, then compare the scores",
+        "Choose exponential smoothing, because it was tested on the harder half of the year"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO3"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "Scores on different windows are not comparable: the second half was steadier, so 0.74 may reflect the months, not the method. 1 − 0.74 / 0.82 = 10% looks like a gain but mixes two effects. Run both methods and the floor on the same 12 folds, then compare skill on identical days.",
+      "misconceptions": [
+        "Compares scores from different windows as if the months did not matter",
+        "Treats any score below 1 as good enough: the comparison is between methods, on the same days",
+        "",
+        "Adjusts by guess for the harder months instead of measuring both methods on the same windows"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 35
+    },
+    {
+      "id": "q-revised-counts-01",
+      "type": "single",
+      "prompt": "A model of a hospital's daily admissions uses the region's weekly count of influenza cases as a regressor. The backtest reads the counts from today's database. Each weekly count was revised upward by about 15% during the month after it was first published. The backtest scores 0.58. Rebuilt with the counts as first published, it scores 0.71. The floor scores 0.95. What should the review memo report?",
+      "options": [
+        "No leak, since revised counts are more accurate; report 0.58, a skill of about 0.39",
+        "A regressor leak through revised counts; report 0.58 with a note that counts were revised",
+        "A choice leak, since the counts scored best on the test folds; report 0.71 and drop them",
+        "A regressor leak through revised counts; report 0.71, a skill of about 0.25"
+      ],
+      "key": {
+        "indices": [
+          3
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "At each origin the model could only have seen the counts as first published; the revisions came later. That is a leak through a regressor. The honest score is 0.71, a skill of 1 − 0.71 / 0.95 = 0.25. With revised counts the score flatters: 1 − 0.58 / 0.95 = 0.39.",
+      "misconceptions": [
+        "Takes later, better data for fair data: the backtest must use what was known at the origin",
+        "Finds the leak and still reports the flattered score",
+        "Names the wrong door: nothing was chosen on the test folds; the values themselves came from the future",
+        ""
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 8
+    },
+    {
+      "id": "q-new-zone-pooled-01",
+      "type": "single",
+      "prompt": "A water utility added a residential zone seven weeks ago. Over its last 28 days it used 2,400 cubic metres a day on average. Fourteen older residential zones, at this time last year, used 1.15 times their previous 28-day level over the next four weeks, as summer began. The new zone has no last year, so the usual floor does not exist. The planner needs the next four weeks to book tankers. Which forecast and statement fit the evidence?",
+      "options": [
+        "About 2,400 cubic metres a day, repeating the zone's own level, with a review each month",
+        "About 2,760 cubic metres a day from the neighbours' shape, reviewed as data arrive",
+        "About 2,087 cubic metres a day, the zone's level divided by the neighbours' ratio of 1.15",
+        "About 2,760 cubic metres a day, with a skill of 0.15 against the usual seasonal naive floor"
+      ],
+      "key": {
+        "indices": [
+          1
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "The new zone supplies its level; the season is borrowed from similar zones: 2,400 × 1.15 = 2,760 cubic metres a day. There is no last year, so there is no seasonal naive floor and no skill against it. The evidence is thin, so the note says when the forecast will be reviewed.",
+      "misconceptions": [
+        "Uses the zone's own history alone: it cannot see the summer rise its neighbours show",
+        "",
+        "Divides by the ratio instead of multiplying: the neighbours rose, so the forecast rises",
+        "Claims a skill against a floor that cannot exist for a seven-week-old series"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 17
+    },
+    {
+      "id": "q-average-early-choice-01",
+      "type": "single",
+      "prompt": "Scaled errors of three methods and their simple average, for a hospital's daily admissions.\nEarly folds, January to June: exponential smoothing 0.88, autoregressive integrated moving average (ARIMA) 0.74, regression 0.69;\nLate folds, July to December: exponential smoothing 0.97, ARIMA 0.80, regression 0.86;\nLate folds, simple average of the three forecasts: 0.81;\nA report says: \"The average lost to ARIMA, 0.81 against 0.80, so deliver ARIMA.\"\nWhat is the fair comparison on the late folds?",
+      "options": [
+        "ARIMA at 0.80 against the average at 0.81, so ARIMA should be delivered",
+        "The mean of the three late scores, 0.88, against the average at 0.81",
+        "The regression, chosen on the early folds, at 0.86 against the average at 0.81",
+        "The regression's early 0.69 against the average's late 0.81, its best result"
+      ],
+      "key": {
+        "indices": [
+          2
+        ]
+      },
+      "lo": [
+        "LO4"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "On the early folds the regression was best (0.69), so a choice made in advance picks it. On the late folds it scores 0.86 against 0.81 for the average: the average wins by 0.05. ARIMA's 0.80 is known only after the late folds are seen. The mean of the single scores, (0.97 + 0.80 + 0.86) / 3 = 0.88, is not a method anyone could deliver.",
+      "misconceptions": [
+        "Picks the winner after seeing the test folds: nobody knew in January that ARIMA would win them",
+        "Compares the average with the mean of the scores, which is not a method anyone would run",
+        "",
+        "Compares scores from different windows: early and late folds differ in difficulty"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 26
+    },
+    {
+      "id": "q-band-held-sentence-01",
+      "type": "single",
+      "prompt": "A forecast note for a water utility's planner shows a fan chart with a dark 80% band and a light 95% band. In last year's backtest of 364 days, actual consumption fell inside the 80% band on 262 days. It fell inside the 95% band on 335 days. The planner books tankers at the upper edge of the 80% band. Which sentence should the note carry?",
+      "options": [
+        "\"Last year the dark band held on about 72 days in 100, the light band on 92.\"",
+        "\"The dark band is 80% sure and the light band is 95% sure, as their labels say.\"",
+        "\"Demand will stay under the dark band's upper edge on 80 days in 100.\"",
+        "\"The bands are 72% and 92% accurate, so the forecast is 92% reliable.\""
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO5"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "262 / 364 = 72% and 335 / 364 = 92%. The note reports what was measured, in counts a planner can check, with the period. The bands held less often than their labels, so a planner booking at the dark band's upper edge will be short more often than the label suggests.",
+      "misconceptions": [
+        "",
+        "Reports the label, not the measurement: the dark band held on 72% of days, not 80%",
+        "Turns the label into a promise about the future, larger than the backtest supports",
+        "Reads coverage as the accuracy of the forecast: it says only how often the band held"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 34
+    },
+    {
+      "id": "q-eid-annual-season-01",
+      "type": "single",
+      "prompt": "A model of daily demand has a weekly season and an annual season of 365 days, and no calendar columns. Why can it not place the Eid dip in next year's test fold?",
+      "options": [
+        "Eid falls about 11 days earlier each Gregorian year, so a 365-day season misplaces it",
+        "Eid lasts several days, and a seasonal term can only describe the effect of one day",
+        "An annual season is estimated from too few years to contain any holiday at all",
+        "A seasonal term can only describe rises in demand, and the Eid days lower demand"
+      ],
+      "key": {
+        "indices": [
+          0
+        ]
+      },
+      "lo": [
+        "LO2"
+      ],
+      "weight": 1,
+      "scored": true,
+      "timer": 30,
+      "displayMode": "full",
+      "explanation": "A Hijri year has about 354 days, so Eid moves about 11 days earlier each Gregorian year. A 365-day season repeats last year's pattern on last year's dates and puts the dip on ordinary days. A calendar column, built from the announced Hijri calendar, places it.",
+      "misconceptions": [
+        "",
+        "Thinks a season cannot shape several days: it repeats a whole year's pattern, day by day",
+        "Blames the amount of data: even many years of Eids fall on different dates each year",
+        "Thinks seasonal terms only add: they describe falls as well as rises"
+      ],
+      "liveContext": false,
+      "basis": "best",
+      "confidence": true,
+      "createdAt": 1797334094000,
+      "updatedAt": 1797334094000,
+      "slide": 26
     }
   ]
 }

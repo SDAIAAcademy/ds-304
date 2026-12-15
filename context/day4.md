@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.2.0"
+version: "2027.3.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -36,7 +36,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Review · Day 3*
 
-**Question:** On two held-out folds, method P scores 0.64 (0.75 and 0.53 by fold) and method Q scores 0.62 (0.73 and 0.51). P is a table lookup; Q needs a feature pipeline. What is the sound reading?
+**Question:** On two held-out folds, P scores 0.64 (0.75 and 0.53 by fold) and Q scores 0.62 (0.73 and 0.51). P is a table lookup; Q needs a feature pipeline. What is the sound reading?
 
 - A. Q is the more accurate method and should replace P
 - B. The gap is small beside the spread between folds: prefer the simpler P
@@ -57,19 +57,21 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *A backtest arrives for review*
 
-- **1.06** the floor, Al-Rimal, 13 origins over 2025
+- **1.06** the floor, Region R01, 13 origins over 2025
 - **0.77** the regression of Lab 2.3 with weather and calendar
 - **0.24** the backtest you are asked to review
 
-> **The reviewer's first question.** What does this forecast know on the origin day, and how does it know it?
+> **The reviewer's first question.** What does this forecast know on the origin day, and how?
 
 #### [day4#three-doors-for-leakage] Three doors through which the future reaches a forecast
 
 *Leakage across time*
 
-- **1 · A feature.** A column computed from the series itself that reaches past the origin: a centred average, a lag shorter than the horizon.
-- **2 · A regressor.** An outside variable used with values that were not known on the origin day: measured weather, revised figures.
-- **3 · A choice.** A model, setting or window picked because it scored best on the test folds. No column leaks; the decision does.
+- **1 · A feature.** A column from the series that reaches past the origin: a centred average, a lag shorter than the horizon.
+- **2 · A regressor.** An outside variable with values not known on the origin day: measured weather, revised figures.
+- **3 · A choice.** A setting picked because it scored best on the test folds. The decision leaks.
+
+> **From AE-201.** You audited target leakage in a tabular model. Here the test is one question: was it known on the origin day?
 
 #### [day4#feature-sees-the-future] A centred average contains the days being forecast
 
@@ -87,7 +89,7 @@ X["smooth"] = data.demand.rolling(7).mean().shift(28).reindex(dates)       # end
 
 **0.24 → 0.41** scaled error before and after the fix
 
-> **The rule.** A feature built from the target must end at least one horizon before the day it describes: here 28 days.
+> **The rule.** A feature built from the target ends at least one horizon (28 days) before its day.
 
 #### [day4#regressor-from-the-future] The measured temperature of the test days was never available
 
@@ -102,7 +104,7 @@ X["cdd"] = (temp - 22).clip(lower=0)
 
 **0.41 → 0.71** scaled error before and after the fix
 
-> **The rule.** For every outside variable ask what its value was on the origin day, not what it turned out to be.
+> **The rule.** Ask what each outside value was on the origin day, not what it turned out to be.
 
 #### [day4#selection-on-the-test-window] The best setting in every test fold is known only afterwards
 
@@ -124,7 +126,7 @@ X["cdd"] = (temp - 22).clip(lower=0)
 *Lab 4.1 · stretch*
 
 - Build the features for one origin.
-- Replace every value after the origin by a different one and build them again.
+- Replace every value after the origin and build them again.
 - A column that changed is reading the future.
 
 | Feature function | Columns that changed |
@@ -133,7 +135,7 @@ X["cdd"] = (temp - 22).clip(lower=0)
 | After fix 1 | `cdd` |
 | After fix 2 | none |
 
-> **What it cannot catch.** Selection on the test window is not in any column. That fault is found by asking how each setting was chosen.
+> **What it cannot catch.** Selection on the test window: ask how each setting was chosen.
 
 #### [day4#the-review-memo] The memo reports every fault with the score before and after
 
@@ -147,13 +149,13 @@ X["cdd"] = (temp - 22).clip(lower=0)
 | After fix 3: the score to report | 0.683 | one window, chosen on 2024 |
 | The floor | 1.061 |  |
 
-> **The model survives its review.** At 0.68 it is still the best regional model of the course. The claim of 0.24 does not.
+> **The model survives its review** at 0.68, still the course's best regional model. The claim of 0.24 does not.
 
 #### [day4#check-selection-leak] Where is the leak?
 
 *Checkpoint*
 
-**Question:** An analyst backtests four models on the 13 folds of 2025. Every feature and regressor passes a known-at-the-origin test. She reports: "Our forecast scores 0.70: for each fold we use the model that was most accurate on it." What should the review memo say?
+**Question:** An analyst backtests four models on the 13 folds of 2025. Every feature and regressor passes a known-at-the-origin test. The report says: "Our forecast scores 0.70: for each fold we use the model most accurate on it." What should the review memo say?
 
 - A. Nothing: the features are clean, so the score stands
 - B. Add more models, so that the best one per fold is better still
@@ -191,8 +193,8 @@ Review a backtest with three seeded faults, fix each one, and write a review mem
 
 Figure: One new feeder: 56 days up to the origin of 5 November 2025, then the 28 days to forecast (dashed).
 
-- **What is missing.** No last year: the floor of this course does not exist. No annual season can be estimated.
-- **What exists.** A level, eight weekday patterns, a region, a kind, and 388 older feeders.
+- **What is missing.** No last year: no floor and no annual season.
+- **What exists.** A level, weekday patterns, a region, a kind, and 388 older feeders.
 
 #### [day4#from-its-own-history] From its own eight weeks, a feeder can repeat or smooth
 
@@ -201,28 +203,28 @@ Figure: One new feeder: 56 days up to the origin of 5 November 2025, then the 28
 - **1.10** last week repeated four times
 - **0.95** ETS with a weekly season on 56 days
 
-> **Both are blind to the season.** The four weeks ahead are cooler than the eight behind. Nothing in 56 days of one feeder says so.
+> **Both are blind to the season.** The four weeks ahead are cooler; 56 days of one feeder cannot say so.
 
 #### [day4#borrow-the-shape] Borrow the shape from similar feeders; keep your own level
 
 *Lab 4.2 · step 3*
 
 1. **1 · Similar** established feeders of the same region and kind
-2. **2 · Their shape** each one's next 28 days from last year, divided by its recent level
+2. **2 · Their shape** last year's next 28 days, divided by the recent level
 3. **3 · Median** one shape for the group
 4. **4 · Own level** multiply by the new feeder's last 28 days
 
 **0.92** pooled shape of similar feeders
 
-> **The new feeder supplied one number,** its level. The season came from between 7 and 29 neighbours.
+> **The new feeder supplied one number,** its level. The season came from its neighbours.
 
 #### [day4#global-model-on-new-series] The global model needs nothing more than 28 days of a new feeder
 
 *Lab 4.2 · step 4*
 
 - Trained on the 388 established feeders only.
-- For a new feeder `year_ago` is missing on every row. The trees route missing values by themselves.
-- The rest of the row exists: last week, weekday profile, calendar, expected change in cooling, region, kind.
+- For a new feeder `year_ago` is missing. The trees route missing values by themselves.
+- The rest of the row exists: last week, weekday profile, calendar, cooling, region, kind.
 
 - **0.75** scaled error on the 12 new feeders
 - **60%** coverage of its 80% interval
@@ -239,22 +241,22 @@ Figure: One new feeder: 56 days up to the origin of 5 November 2025, then the 28
 | Global boosted model | own 28 days, 388 feeders' patterns | 0.75 |
 | Pretrained, zero-shot | own 56 days, pretraining | your run |
 
-> **Thin evidence.** 336 feeder-days in one fold. With four weeks of history ETS scored 0.85, better than with eight: that is noise, not a finding.
+> **Thin evidence.** 336 feeder-days in one fold: differences of a tenth can be noise.
 
 #### [day4#what-to-tell-the-planner] What the operations engineer is told about a forecast for a new feeder
 
 *Lab 4.2 · step 5*
 
-- **Say.** Which method. Its error on the one fold there is. That no last-year benchmark exists for these feeders. When it will be reviewed: after each further month of data.
-- **Do not say.** "The model is 80% confident." Its 80% band held on 60% of days. Until the band is rebuilt from errors, give the point forecast and the size of past misses.
+- **Say.** Which method; its error on the one fold there is; that no last-year benchmark exists; when it will be reviewed.
+- **Do not say.** "The model is 80% confident." Its 80% band held on 60% of days. Give the point forecast and past misses.
 
-> **For the capstone.** A new series changes the floor, the amount of evidence and the wording of the note. State all three.
+> **For the capstone.** A new series changes the floor, the evidence and the note.
 
 #### [day4#check-cold-start] Which forecast for a site that opened six weeks ago?
 
 *Checkpoint*
 
-**Question:** A charging hub opened six weeks ago, in spring. Forty older hubs in the same city have two years of history and a clear summer rise. The planner needs the next four weeks. Which approach is the soundest starting point?
+**Question:** A charging hub opened six weeks ago, in spring. Forty older hubs nearby have two years of history and a clear summer rise. The planner needs the next four weeks. Which approach is the soundest start?
 
 - A. The older hubs' seasonal shape at this time of year, times the new hub's level
 - B. A seasonal ARIMA with an annual season on the hub's six weeks
@@ -294,13 +296,13 @@ Forecast the twelve new feeders from their first eight weeks with their own hist
 - The gain is larger the less the methods' errors move together.
 - Three models from one family, fed the same inputs, cancel little.
 
-- **The three in Lab 4.3.** Decompose then ETS: seasons only. ARIMA with annual Fourier terms: seasons and recent errors. Regression: temperature and calendar. Three views of one series.
+- **The three in Lab 4.3.** Decompose then ETS: seasons. ARIMA with Fourier terms: seasons and recent errors. Regression: temperature and calendar.
 
-> **The simple average has no settings.** Nothing to tune means nothing to tune on the test window.
+> **The simple average has no settings**, so nothing can be tuned on the test window.
 
 #### [day4#average-of-three] Over the year the average beats two of the three, not the best one
 
-*Lab 4.3 · steps 1 and 2 · Al-Rimal, 13 folds of 2025*
+*Lab 4.3 · steps 1 and 2 · Region R01, 13 folds of 2025*
 
 | Method | Scaled error |
 | --- | --- |
@@ -310,7 +312,7 @@ Forecast the twelve new feeders from their first eight weeks with their own hist
 | Average of the three | 0.793 |
 | Mean of the three single scores | 0.859 |
 
-> **"The average lost to the regression" is a comparison made in hindsight.** Nobody knew in January which single method would win the year.
+> **"The average lost to the regression" is hindsight.** Nobody knew in January which method would win.
 
 #### [day4#choose-before-you-look] Choose the single method on early folds, then compare on late folds
 
@@ -336,7 +338,7 @@ Forecast the twelve new feeders from their first eight weeks with their own hist
 | Regression: weather and calendar | 0.208 | 63.5% | 76.9% |
 | Average of the three, quantile by quantile | 0.184 | 81.6% | 94.0% |
 
-> **Why.** The regression has the best centre and intervals that are too narrow. The average keeps most of the centre and takes its width from the other two.
+> **Why.** The regression's centre is best and its intervals too narrow; the average keeps the centre and borrows width.
 
 #### [day4#the-verdict-on-averaging] The verdict, with its numbers and its limits
 
@@ -344,15 +346,15 @@ Forecast the twelve new feeders from their first eight weeks with their own hist
 
 - **Point forecast.** A tie on the late folds: 0.914 for the average, 0.913 for the method chosen in advance.
 - **Quantiles.** The average wins: pinball 0.184 against 0.190 for the best single method, with coverage near nominal.
-- **Cost.** Three pipelines to keep running in place of one. That belongs in the scorecard of Lab 3.4.
+- **Cost.** Three pipelines to keep running in place of one: a scorecard row.
 
-> **Stretch.** Weights from early-fold errors (0.26, 0.34, 0.39) score 0.906 on the late folds against 0.914 for equal weights: a gain inside the noise.
+> **Stretch.** Weights from early-fold errors score 0.906 against 0.914 for equal weights: inside the noise.
 
 #### [day4#check-best-in-hindsight] Is this comparison fair to the average?
 
 *Checkpoint*
 
-**Question:** A report says: "On the 2025 test folds the average of our four models scored 0.80. The best single model scored 0.76. We therefore deliver the best single model." What is the weakness of the argument?
+**Question:** A report says: "On the 2025 test folds the average of our four models scored 0.80 and the best single model 0.76. We deliver the best single model." What is the weakness of the argument?
 
 - A. The average should have used weights fitted on the 2025 folds
 - B. Four models are too few for an average to work
@@ -386,7 +388,7 @@ Average three supplied backtests, choose the best single method on the early fol
 
 #### [day4#the-fan-chart] The planner's picture: where demand is expected, and how sure we are
 
-*Lab 4.4 · step 1 · Al-Rimal, 1 to 28 January 2026*
+*Lab 4.4 · step 1 · Region R01, 1 to 28 January 2026*
 
 Figure: Navy: the last eight weeks of 2025. Teal line: the median forecast. Dark band: 8 days in 10. Light band: 19 days in 20.
 
@@ -407,7 +409,7 @@ for q in U.QS:      # 0.025, 0.1, 0.5, 0.9, 0.975
 | Week 1 | 525 |
 | Week 4 | 869 |
 
-> **Nothing new.** The point forecast is the regression of Lab 2.3. The error quantiles are those of Lab 2.4, taken from the folds of 2024 and 2025.
+> **Nothing new.** The regression of Lab 2.3 with the error quantiles of Lab 2.4.
 
 #### [day4#coverage-in-plain-words] State what the bands did, in counts a planner can check
 
@@ -438,7 +440,7 @@ for q in U.QS:      # 0.025, 0.1, 0.5, 0.9, 0.975
 - **When its assumptions break:** a declared heat wave or dust storm; a holiday date that moves.
 - **What it never forecasts:** outages.
 
-- **Why it protects the reader.** The load planning manager asked for the peak day three years ahead. A 28-day forecast stretched to answer her would carry these bands into a question they were never measured on.
+- **Why it protects the reader.** Stretched to the three-year peak request, these bands would answer a question they were never measured on.
 
 > **Each limit names a situation and an action:** do not use, or ask for a rerun.
 
@@ -463,7 +465,7 @@ for q in U.QS:      # 0.025, 0.1, 0.5, 0.9, 0.975
 
 *Checkpoint*
 
-**Question:** A forecast's 80% band covered 71% of days in last year's backtest. The planner buys energy at the upper edge of that band. Which sentence should the note carry?
+**Question:** A forecast's 80% band covered 71% of days in last year's backtest. The planner buys at the band's upper edge. Which sentence should the note carry?
 
 - A. "Demand will be inside the band with a probability of 80%."
 - B. "Last year the band held on 71 days in 100; it is narrower than its name."
@@ -474,7 +476,7 @@ for q in U.QS:      # 0.025, 0.1, 0.5, 0.9, 0.975
 
 Lab 4.4 · 25 min
 
-Draw the fan chart of the next 28 days for Al-Rimal, write the planner's note with its coverage statement and limits, and choose the capstone dataset.
+Draw the fan chart of the next 28 days for Region R01, write the planner's note with its coverage statement and limits, and choose the capstone dataset.
 
 [D4_4_draw_fan_chart.ipynb](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D4_4_draw_fan_chart.ipynb)
 
@@ -489,12 +491,12 @@ Draw the fan chart of the next 28 days for Al-Rimal, write the planner's note wi
 
 *Day 4 · wrap-up*
 
-- **Review before you report.** A score of 0.24 became 0.68 after three fixes. Features, regressors and choices must all be known at the origin.
-- **Borrow when history is short.** On eight weeks of history the methods that learn from other series came first: 0.75 against 0.95 from the feeder alone.
+- **Review before you report.** 0.24 became 0.68 after three fixes. Features, regressors and choices must be known at the origin.
+- **Borrow when history is short.** On eight weeks of history, methods that learn from other series won: 0.75 against 0.95.
 - **Write for the reader.** A fan chart, coverage in counts, and the situations in which the forecast should not be used.
 
 #### [day4#next] The capstone: your analysis, defended to a planner
 
 *Next*
 
-Build the backtest first and the models second. Bring a public repository that runs from a clean copy, a README with point and probabilistic accuracy against the floor, and a two-page note with fan charts. Eight minutes to present, four minutes of questions.
+Build the backtest first and the models second. Bring a repository that runs from a clean copy, a README with accuracy against the floor, and a two-page note with fan charts.

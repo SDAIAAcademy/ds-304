@@ -14,8 +14,8 @@ divides by the in-sample error of "the same weekday last week".
 | Planted | Where | Found in |
 |---|---|---|
 | Eid dips that move about 11 days earlier each year | every region; Eid al-Fitr days fall 8% to 28% below the same weekdays around them | Labs 1.2, 1.3, 1.4, 2.3 |
-| A two-day outage | Al-Rimal, 14 and 15 March 2023, about 30% below its neighbours | Lab 1.2 |
-| A level shift | Al-Mina (R11), when six industrial feeders join: about +52% | Lab 1.3 |
+| A two-day outage | Region R01, 14 and 15 March 2023, about 30% below its neighbours | Lab 1.2 |
+| A level shift | Region R11 (R11), when six industrial feeders join: about +52% | Lab 1.3 |
 | Stale data | requests with a delay of 1 to 30 days | Lab 1.1 |
 | Intervals that are too narrow | the regression's own 80% interval covers 63.5% | Labs 2.4, 4.3 |
 | Twelve new feeders | one per region, commissioned 11 September 2025 | Lab 4.2 |
@@ -28,8 +28,8 @@ divides by the in-sample error of "the same weekday last week".
 |---|---|
 | 1.1 | Quantile to forecast: request A 0.8, B 0.9, C 0.8. Error grows with the age of the data: 4.3%, 6.2%, 8.0%, 15.0%, 16.5%. |
 | 1.2 | Growth about 2.7% a year; July is 2.3 times January; correlation of demand with cooling degrees 0.97; Friday 0.936 and Saturday 0.984 of the weekly mean; outage on 14 March 2023 at -30.5%. |
-| 1.3 | Strengths for Al-Rimal: trend 0.50, annual season 0.96, weekly season 0.16. Mean Eid remainder -0.137 on the log scale. Al-Mina level shift +51.8%. The decomposition of 12 regions takes about a minute. |
-| 1.4 | Naive 1.642; seasonal naive, m = 7: 1.616; same weekday last year (m = 364), the floor: 1.061. By week of the horizon: 0.92, 0.96, 1.08, 1.28. On Eid days the floor scores 2.17 against 1.03 elsewhere. |
+| 1.3 | Strengths for Region R01: trend 0.50, annual season 0.96, weekly season 0.16. Mean Eid remainder -0.137 on the log scale. Region R11 level shift +51.8%. The decomposition of 12 regions takes about a minute. |
+| 1.4 | Naive 1.642; seasonal naive, m = 7: 1.616; same weekday last year (m = 364), the floor: 1.061. By week of the horizon: 0.92, 0.96, 1.08, 1.28. MAPE: 12.4%, 11.9% and 7.9% (the floor lowest). On Eid days the floor scores 2.17 against 1.03 elsewhere. |
 
 ## Day 2
 
@@ -44,10 +44,10 @@ divides by the in-sample error of "the same weekday last week".
 
 | Lab | Expected results |
 |---|---|
-| 3.1 | Al-Dana, 37 feeders. Gap between levels 3.0% and 2.4%. Feeders and region: base 0.722 and 0.463; bottom-up 0.722 and 0.634; top-down 0.650 and 0.463; least squares 0.651 and 0.465. Stretch: top-down lowers the feeder error in 8 regions of 12. |
-| 3.2 | 315,056 rows; 287,896 training rows; 5,432 rows would leak with a split by origin. Floor 0.753 (0.878, 0.628); boosted model 0.622 (0.730, 0.515); skill 0.17; pinball 0.196; 80% coverage 72.1%; no crossing. Top features: cdd_change 0.50, year_ago 0.12, dow_profile 0.11. Without scaling: 3.749. Stretch, retrained at the second origin: 0.521 on the second fold, against 0.515 for the model 28 days old: one fold, inside the noise. |
+| 3.1 | Region R05, 37 feeders. Gap between levels 3.0% and 2.4%. Feeders and region: base 0.722 and 0.463; bottom-up 0.722 and 0.634; top-down 0.650 and 0.463; least squares 0.651 and 0.465. Stretch: top-down lowers the feeder error in 8 regions of 12. |
+| 3.2 | 315,056 rows; 287,896 training rows; 5,432 rows would leak with a split by origin. Floor 0.753 (0.878, 0.628); boosted model 0.622 (0.730, 0.515); skill 0.17; pinball 0.196; 80% coverage 72.1%; no crossing. Top features: cdd_change 0.50, year_ago 0.12, dow_profile 0.11. Without scaling: 3.749. |
 | 3.3 | **No expected numbers are given for the pretrained model.** The course's own build ran this lab with the stand-in only. In Colab the first output must name `amazon/chronos-bolt-tiny`; three participants' rows should agree to the second decimal. The stand-in prints 1.17 and is labelled STAND-IN: it is not a model result. Licences on 15 November 2026: Chronos-Bolt, Chronos-2 and TimesFM 2.5 Apache-2.0; Moirai 2.0 CC BY-NC 4.0. |
-| 3.4 | Skill: weekly ETS -0.19, decompose-then-ETS 0.04, boosted 0.17. Seconds per 1,000 forecasts on the build machine: 181, 1,884 and 63. Ranking for purchasing: boosted model first (0.83). Ranking for operations: the floor first (0.63), boosted second (0.57). Stretch: at an upkeep weight of 0.25 the boosted model takes first place for operations. The written choice is a judgment: accept any entry with numbers and a stated condition for changing it. |
+| 3.4 | Skill: weekly ETS -0.19, decompose-then-ETS 0.04, boosted 0.17. Seconds per 1,000 forecasts on the build machine: 181, 1,884 and 63 (the boosted model's seconds were measured with four threads; the labs now fit it with one, so a participant's own run takes longer). Ranking for purchasing: boosted model first (0.83). Ranking for operations: the floor first (0.63), boosted second (0.57). Stretch: at an upkeep weight of 0.25 the boosted model takes first place for operations. The written choice is a judgment: accept any entry with numbers and a stated condition for changing it. |
 
 ## Day 4
 

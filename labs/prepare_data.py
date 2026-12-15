@@ -2,11 +2,11 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy>=2.0"]
 # ///
-"""Generate the Shams Power case study: synthetic daily electricity demand.
+"""Generate the case study of a fictional electricity distributor: synthetic daily electricity demand.
 
     uv run prepare_data.py
 
-Shams Power is a fictional distributor with 12 regions and 400 feeders. Everything here is synthetic and
+The distributor (the case organisation) has 12 regions and 400 feeders. Everything here is synthetic and
 deterministic (seed 304): the same bytes on every run. Files written into data/:
 
     calendar.csv       one row per day, 2017-01-01 to 2026-03-31: weekend, Ramadan, the two Eids, national days
@@ -51,18 +51,18 @@ HIJRI = {
 
 # id, name, climate mean (deg C), annual amplitude, number of feeders, share of each kind (res, com, ind)
 REGIONS = [
-    ("R01", "Al-Rimal", 27.5, 11.0, 46, (0.60, 0.28, 0.12)),
-    ("R02", "Al-Sahil", 28.5, 6.0, 40, (0.50, 0.35, 0.15)),
-    ("R03", "Al-Jabal", 18.5, 7.0, 24, (0.70, 0.22, 0.08)),
-    ("R04", "Al-Wadi", 26.0, 10.0, 34, (0.62, 0.26, 0.12)),
-    ("R05", "Al-Dana", 27.5, 8.5, 38, (0.45, 0.35, 0.20)),
-    ("R06", "Al-Ghadeer", 25.5, 10.5, 30, (0.66, 0.24, 0.10)),
-    ("R07", "Al-Safa", 29.0, 6.5, 36, (0.55, 0.33, 0.12)),
-    ("R08", "Al-Badia", 26.5, 12.0, 22, (0.72, 0.20, 0.08)),
-    ("R09", "Al-Marjan", 28.0, 7.0, 32, (0.48, 0.40, 0.12)),
-    ("R10", "Al-Qimma", 19.5, 7.5, 20, (0.74, 0.20, 0.06)),
-    ("R11", "Al-Mina", 27.0, 8.0, 44, (0.35, 0.25, 0.40)),
-    ("R12", "Al-Hazm", 26.0, 11.5, 34, (0.64, 0.26, 0.10)),
+    ("R01", "Region R01", 27.5, 11.0, 46, (0.60, 0.28, 0.12)),
+    ("R02", "Region R02", 28.5, 6.0, 40, (0.50, 0.35, 0.15)),
+    ("R03", "Region R03", 18.5, 7.0, 24, (0.70, 0.22, 0.08)),
+    ("R04", "Region R04", 26.0, 10.0, 34, (0.62, 0.26, 0.12)),
+    ("R05", "Region R05", 27.5, 8.5, 38, (0.45, 0.35, 0.20)),
+    ("R06", "Region R06", 25.5, 10.5, 30, (0.66, 0.24, 0.10)),
+    ("R07", "Region R07", 29.0, 6.5, 36, (0.55, 0.33, 0.12)),
+    ("R08", "Region R08", 26.5, 12.0, 22, (0.72, 0.20, 0.08)),
+    ("R09", "Region R09", 28.0, 7.0, 32, (0.48, 0.40, 0.12)),
+    ("R10", "Region R10", 19.5, 7.5, 20, (0.74, 0.20, 0.06)),
+    ("R11", "Region R11", 27.0, 8.0, 44, (0.35, 0.25, 0.40)),
+    ("R12", "Region R12", 26.0, 11.5, 34, (0.64, 0.26, 0.10)),
 ]
 KINDS = ("residential", "commercial", "industrial")
 # per kind: cooling response per 10 degrees above 22, heating response per 10 degrees below 16,
@@ -214,7 +214,7 @@ def main() -> None:
                   "its load. For feeder F017, how high could daily demand go on each of the next 7 days?",
              cost_under=9.0, cost_over=1.0, data_delay_days=1),
         dict(id="C", who="Load planning manager",
-             text="The board decides in March on new transformer capacity for Al-Rimal. How high will the peak "
+             text="The board decides in March on new transformer capacity for Region R01. How high will the peak "
                   "summer day be in each of the next three years?",
              cost_under=4.0, cost_over=1.0, data_delay_days=30),
     ]

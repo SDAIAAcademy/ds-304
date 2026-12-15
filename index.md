@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.2.0"
+version: "2027.3.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-304/index.html"
@@ -15,7 +15,7 @@ Data Science Track · 4 teaching days + capstone day · 26 hours · Level 300
 
 Forecast daily demand with a backtest behind every number, and hand the planner a fan chart they can act on
 
-Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from Shams Power, a fictional distributor with 12 regions and 400 feeders, they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.
+Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from a fictional electricity distributor with 12 regions and 400 feeders (the case organisation), they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.
 
 **Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
@@ -23,7 +23,7 @@ Participants forecast with the discipline of a backtest. On synthetic daily elec
 
 ## The case study
 
-**Shams Power.** Shams Power is a fictional electricity distributor with 12 regions and 400 feeders. Its forecast desk, Marqab, owes the load planners a 28-day daily forecast per region for energy purchasing, with honest intervals. Participants work on nine years of synthetic daily demand with temperature and a Hijri and Gregorian calendar: Eid dips that move through the year, a level shift, an outage, twelve new feeders and a notebook with three seeded leaks. All data is synthetic and generated with a fixed seed.
+**A fictional electricity distributor.** The distributor has 12 regions and 400 feeders. Its forecast desk owes the load planners a 28-day daily forecast per region for energy purchasing, with honest intervals. Participants work on nine years of synthetic daily demand with temperature and a Hijri and Gregorian calendar: Eid dips that move through the year, a level shift, an outage, twelve new feeders and a notebook with three seeded leaks. All data is synthetic and generated with a fixed seed.
 
 ## The course
 
@@ -49,7 +49,7 @@ Slides: https://sdaiaacademy.github.io/ds-304/slides/day1.md
 - **Session 4: The benchmark floor**
   - Write naive and seasonal-naive forecasts
   - Run a rolling-origin backtest over 28-day horizons
-  - Report scaled errors by horizon and name the floor
+  - Report scaled errors by horizon, name the floor and read any MAPE against the floor's
   - [Lab 1.4: The benchmark floor (AI-off) (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D1_4_backtest_naive_seasonal.ipynb)
 
 ### Day 2: Statistical forecasters
@@ -100,7 +100,6 @@ Slides: https://sdaiaacademy.github.io/ds-304/slides/day3.md
   - Compute skill against the floor for every method
   - Weigh accuracy against run time, upkeep and licence
   - Defend the simplest method within noise of the best
-  - Compare how forecast error grows under different retraining schedules and choose one
   - [Lab 3.4: The scorecard (25 min)](https://colab.research.google.com/github/SDAIAAcademy/ds-304/blob/main/labs/D3_4_fill_scorecard_accuracy.ipynb)
 
 ### Day 4: Review and communicate
@@ -164,7 +163,7 @@ A forecasting analysis on a supplied or public dataset with three method familie
 ## Prerequisites
 
 - DS-201 Statistical Inference by Simulation
-- DS-204 Machine Learning for Tabular Data: Baselines and Validation
+- AE-201 Machine Learning Foundations and Model Evaluation
 - Resamples and reshapes time-indexed data in a dataframe
 
 ## Sources
@@ -217,4 +216,4 @@ A forecasting analysis on a supplied or public dataset with three method familie
 
 SDAIA Academy · Data Science Track · Forecasting and Time Series
 
-Course version 2027.2.0 · engine 1.0.4 · built 2026-12-14 · commit 3ed12d8
+Course version 2027.3.0 · engine 1.0.4 · built 2026-12-15 · commit 85cf1bd

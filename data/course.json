@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.0.4",
   "build": {
-    "at": "2026-12-14T17:18:03Z",
-    "version": "2027.2.0",
-    "commit": "3ed12d8"
+    "at": "2026-12-15T11:28:14Z",
+    "version": "2027.3.0",
+    "commit": "85cf1bd"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,10 +15,10 @@
   "course": {
     "id": "ds-304",
     "code": "DS-304",
-    "version": "2027.2.0",
+    "version": "2027.3.0",
     "title": "Forecasting and Time Series",
     "tagline": "Forecast daily demand with a backtest behind every number, and hand the planner a fan chart they can act on",
-    "description": "Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from Shams Power, a fictional distributor with 12 regions and 400 feeders, they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.",
+    "description": "Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from a fictional electricity distributor with 12 regions and 400 feeders (the case organisation), they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.",
     "track": "data-science",
     "track_name": "Data Science Track",
     "level": 300,
@@ -29,7 +29,7 @@
     "audience": "Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.",
     "prerequisites": [
       "DS-201 Statistical Inference by Simulation",
-      "DS-204 Machine Learning for Tabular Data: Baselines and Validation",
+      "AE-201 Machine Learning Foundations and Model Evaluation",
       "Resamples and reshapes time-indexed data in a dataframe"
     ],
     "url": "https://sdaiaacademy.github.io/ds-304/",
@@ -80,8 +80,8 @@
       }
     ],
     "case_study": {
-      "name": "Shams Power",
-      "summary": "Shams Power is a fictional electricity distributor with 12 regions and 400 feeders. Its forecast desk, Marqab, owes the load planners a 28-day daily forecast per region for energy purchasing, with honest intervals. Participants work on nine years of synthetic daily demand with temperature and a Hijri and Gregorian calendar: Eid dips that move through the year, a level shift, an outage, twelve new feeders and a notebook with three seeded leaks. All data is synthetic and generated with a fixed seed."
+      "name": "A fictional electricity distributor",
+      "summary": "The distributor has 12 regions and 400 feeders. Its forecast desk owes the load planners a 28-day daily forecast per region for energy purchasing, with honest intervals. Participants work on nine years of synthetic daily demand with temperature and a Hijri and Gregorian calendar: Eid dips that move through the year, a level shift, an outage, twelve new feeders and a notebook with three seeded leaks. All data is synthetic and generated with a fixed seed."
     },
     "days": [
       {
@@ -114,7 +114,7 @@
             "lab": {
               "id": "1.1",
               "title": "Frame three requests",
-              "summary": "Turn three requests from Shams Power planners into a forecast frame each: the decision, horizon, level, error measure and target quantile.",
+              "summary": "Turn three requests from the distributor's planners into a forecast frame each: the decision, horizon, level, error measure and target quantile.",
               "minutes": 25,
               "href": "../labs/D1_1_write_horizon_error.ipynb",
               "steps": [
@@ -159,7 +159,7 @@
             "lab": {
               "id": "1.2",
               "title": "Three time scales",
-              "summary": "Plot Al-Rimal's demand over nine years, one year and four weeks, shade Ramadan and Eid, and measure the weekday profile and the Eid dip of every year.",
+              "summary": "Plot Region R01's demand over nine years, one year and four weeks, shade Ramadan and Eid, and measure the weekday profile and the Eid dip of every year.",
               "minutes": 25,
               "href": "../labs/D1_2_plot_one_region.ipynb",
               "steps": [
@@ -184,7 +184,7 @@
                   "minutes": 3
                 }
               ],
-              "stretch": "Repeat for Al-Jabal, a cool mountain region, and compare"
+              "stretch": "Repeat for Region R03, a cool mountain region, and compare"
             }
           },
           {
@@ -240,7 +240,7 @@
             "outcomes": [
               "Write naive and seasonal-naive forecasts",
               "Run a rolling-origin backtest over 28-day horizons",
-              "Report scaled errors by horizon and name the floor"
+              "Report scaled errors by horizon, name the floor and read any MAPE against the floor's"
             ],
             "lo": [
               "LO1"
@@ -632,8 +632,7 @@
             "outcomes": [
               "Compute skill against the floor for every method",
               "Weigh accuracy against run time, upkeep and licence",
-              "Defend the simplest method within noise of the best",
-              "Compare how forecast error grows under different retraining schedules and choose one"
+              "Defend the simplest method within noise of the best"
             ],
             "lo": [
               "LO3"
@@ -839,7 +838,7 @@
             "lab": {
               "id": "4.4",
               "title": "Fan chart and planner's note",
-              "summary": "Draw the fan chart of the next 28 days for Al-Rimal, write the planner's note with its coverage statement and limits, and choose the capstone dataset.",
+              "summary": "Draw the fan chart of the next 28 days for Region R01, write the planner's note with its coverage statement and limits, and choose the capstone dataset.",
               "minutes": 25,
               "href": "../labs/D4_4_draw_fan_chart.ipynb",
               "steps": [
