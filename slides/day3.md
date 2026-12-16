@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Reconcile bottom-up, top-down and by least squares
 - Compare errors at the feeder and the regional level
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#from-one-to-many] Four hundred feeders, and every one of them adds up to a region
 
 *The case grows*
@@ -183,6 +185,8 @@ Forecast every feeder of one region and the region itself, show that the forecas
 - Build lag and calendar features that use nothing after the origin
 - Train one boosted model on scaled targets across series
 - Backtest it with point and quantile scores on held-out weeks
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#local-and-global-models] A local model learns one series; a global model learns from all of them
 
@@ -317,6 +321,8 @@ Train one LightGBM model on lag and calendar features across the feeders, backte
 - Record accuracy, quantile scores and run time
 - Read a model card for licence and permitted use
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#what-pretraining-buys] A forecaster trained on other people's series, used on yours as it is
 
 *A third family*
@@ -419,6 +425,8 @@ Run a small pretrained forecaster zero-shot on the feeders, time it, score it on
 - Compute skill against the floor for every method
 - Weigh accuracy against run time, upkeep and licence
 - Defend the simplest method within noise of the best
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#accuracy-is-one-column] Accuracy is one column of the decision
 

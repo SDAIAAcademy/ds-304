@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Recognise selection on the test window
 - Correct a backtest and report the score before and after
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#a-score-too-good] A score far below every honest result is a finding to explain
 
 *A backtest arrives for review*
@@ -187,6 +189,8 @@ Review a backtest with three seeded faults, fix each one, and write a review mem
 - Pool information from similar series
 - Compare pooled, global and pretrained forecasts on a new series
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#twelve-new-feeders] Twelve feeders with eight weeks of history, and four weeks to forecast
 
 *The cold start*
@@ -288,6 +292,8 @@ Forecast the twelve new feeders from their first eight weeks with their own hist
 - Choose the best single method without looking at the test folds
 - Combine quantiles and check coverage
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#why-averages-work] Methods that err in different directions cancel part of each other's error
 
 *Combining forecasts*
@@ -385,6 +391,8 @@ Average three supplied backtests, choose the best single method on the early fol
 - Draw a fan chart from quantile forecasts
 - State interval coverage in plain words
 - Write a forecast note that says when not to use the forecast
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#the-fan-chart] The planner's picture: where demand is expected, and how sure we are
 

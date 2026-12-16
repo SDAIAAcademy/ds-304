@@ -53,6 +53,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Fit ETS models with a weekly season
 - Combine a decomposition with ETS and score it against the floor
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#averages-that-forget] A weighted average that forgets the past at a rate you choose
 
 *Simple exponential smoothing*
@@ -173,6 +175,8 @@ Write simple exponential smoothing, fit ETS with a weekly season, add the annual
 - Difference a series and read its autocorrelation
 - Fit a seasonal ARIMA model
 - Check residuals with a portmanteau test before trusting intervals
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#arima-three-parts] Difference until the level stops wandering, then model the memory
 
@@ -303,6 +307,8 @@ Difference the series, fit a seasonal ARIMA model, test its residuals, add annua
 - Fit a regression with ARIMA errors
 - Separate what is known at the origin from what is measured later
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#regression-with-arima-errors] A regression explains what it can; ARIMA models what is left
 
 *Dynamic regression*
@@ -411,6 +417,8 @@ Add temperature and Ramadan, Eid and national-day regressors to the ARIMA model,
 - Measure the coverage of 80% and 95% intervals in a backtest
 - Score quantiles with pinball loss
 - Rebuild intervals from backtest errors when the model's are too narrow
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#interval-is-a-promise] An 80% interval is a promise about frequency, and it can be checked
 

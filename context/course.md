@@ -104,6 +104,8 @@ uv run jupyter lab
 - Fix horizon, granularity and level from the decision
 - Turn the cost of over- and under-forecasting into a target quantile
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#forecast-plan-target] A forecast, a plan and a target are three different numbers
 
 *Before any model*
@@ -217,6 +219,8 @@ Turn three requests from the distributor's planners into a forecast frame each: 
 - Measure the weekday profile and the Eid dip
 - Explain why a Hijri holiday is not a seasonal pattern
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#nine-years-trend-and-summer] Nine years show two things: growth and summer
 
 *The longest time scale*
@@ -314,6 +318,8 @@ Plot Region R01's demand over nine years, one year and four weeks, shade Ramadan
 - Decompose a series with weekly and annual seasons
 - Compute the strength of trend and of seasonality
 - Read the remainder for holidays, outages and breaks
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#series-as-parts] Split the series into parts you can name, and one you cannot
 
@@ -436,6 +442,8 @@ Decompose regional demand into trend, weekly season, annual season and remainder
 - Write naive and seasonal-naive forecasts
 - Run a rolling-origin backtest over 28-day horizons
 - Report scaled errors by horizon, name the floor and read any MAPE against the floor's
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#a-floor-before-any-model] Before any model, find out how good "no model" is
 
@@ -617,6 +625,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Fit ETS models with a weekly season
 - Combine a decomposition with ETS and score it against the floor
 
+Course map: Day 2 of 4, session 1 of 4
+
 #### [day2#averages-that-forget] A weighted average that forgets the past at a rate you choose
 
 *Simple exponential smoothing*
@@ -737,6 +747,8 @@ Write simple exponential smoothing, fit ETS with a weekly season, add the annual
 - Difference a series and read its autocorrelation
 - Fit a seasonal ARIMA model
 - Check residuals with a portmanteau test before trusting intervals
+
+Course map: Day 2 of 4, session 2 of 4
 
 #### [day2#arima-three-parts] Difference until the level stops wandering, then model the memory
 
@@ -867,6 +879,8 @@ Difference the series, fit a seasonal ARIMA model, test its residuals, add annua
 - Fit a regression with ARIMA errors
 - Separate what is known at the origin from what is measured later
 
+Course map: Day 2 of 4, session 3 of 4
+
 #### [day2#regression-with-arima-errors] A regression explains what it can; ARIMA models what is left
 
 *Dynamic regression*
@@ -975,6 +989,8 @@ Add temperature and Ramadan, Eid and national-day regressors to the ARIMA model,
 - Measure the coverage of 80% and 95% intervals in a backtest
 - Score quantiles with pinball loss
 - Rebuild intervals from backtest errors when the model's are too narrow
+
+Course map: Day 2 of 4, session 4 of 4
 
 #### [day2#interval-is-a-promise] An 80% interval is a promise about frequency, and it can be checked
 
@@ -1152,6 +1168,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Reconcile bottom-up, top-down and by least squares
 - Compare errors at the feeder and the regional level
 
+Course map: Day 3 of 4, session 1 of 4
+
 #### [day3#from-one-to-many] Four hundred feeders, and every one of them adds up to a region
 
 *The case grows*
@@ -1282,6 +1300,8 @@ Forecast every feeder of one region and the region itself, show that the forecas
 - Build lag and calendar features that use nothing after the origin
 - Train one boosted model on scaled targets across series
 - Backtest it with point and quantile scores on held-out weeks
+
+Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#local-and-global-models] A local model learns one series; a global model learns from all of them
 
@@ -1416,6 +1436,8 @@ Train one LightGBM model on lag and calendar features across the feeders, backte
 - Record accuracy, quantile scores and run time
 - Read a model card for licence and permitted use
 
+Course map: Day 3 of 4, session 3 of 4
+
 #### [day3#what-pretraining-buys] A forecaster trained on other people's series, used on yours as it is
 
 *A third family*
@@ -1518,6 +1540,8 @@ Run a small pretrained forecaster zero-shot on the feeders, time it, score it on
 - Compute skill against the floor for every method
 - Weigh accuracy against run time, upkeep and licence
 - Defend the simplest method within noise of the best
+
+Course map: Day 3 of 4, session 4 of 4
 
 #### [day3#accuracy-is-one-column] Accuracy is one column of the decision
 
@@ -1678,6 +1702,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 - Recognise selection on the test window
 - Correct a backtest and report the score before and after
 
+Course map: Day 4 of 4, session 1 of 4
+
 #### [day4#a-score-too-good] A score far below every honest result is a finding to explain
 
 *A backtest arrives for review*
@@ -1812,6 +1838,8 @@ Review a backtest with three seeded faults, fix each one, and write a review mem
 - Pool information from similar series
 - Compare pooled, global and pretrained forecasts on a new series
 
+Course map: Day 4 of 4, session 2 of 4
+
 #### [day4#twelve-new-feeders] Twelve feeders with eight weeks of history, and four weeks to forecast
 
 *The cold start*
@@ -1913,6 +1941,8 @@ Forecast the twelve new feeders from their first eight weeks with their own hist
 - Choose the best single method without looking at the test folds
 - Combine quantiles and check coverage
 
+Course map: Day 4 of 4, session 3 of 4
+
 #### [day4#why-averages-work] Methods that err in different directions cancel part of each other's error
 
 *Combining forecasts*
@@ -2010,6 +2040,8 @@ Average three supplied backtests, choose the best single method on the early fol
 - Draw a fan chart from quantile forecasts
 - State interval coverage in plain words
 - Write a forecast note that says when not to use the forecast
+
+Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#the-fan-chart] The planner's picture: where demand is expected, and how sure we are
 

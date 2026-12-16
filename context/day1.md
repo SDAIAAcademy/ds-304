@@ -89,6 +89,8 @@ uv run jupyter lab
 - Fix horizon, granularity and level from the decision
 - Turn the cost of over- and under-forecasting into a target quantile
 
+Course map: Day 1 of 4, session 1 of 4
+
 #### [day1#forecast-plan-target] A forecast, a plan and a target are three different numbers
 
 *Before any model*
@@ -202,6 +204,8 @@ Turn three requests from the distributor's planners into a forecast frame each: 
 - Measure the weekday profile and the Eid dip
 - Explain why a Hijri holiday is not a seasonal pattern
 
+Course map: Day 1 of 4, session 2 of 4
+
 #### [day1#nine-years-trend-and-summer] Nine years show two things: growth and summer
 
 *The longest time scale*
@@ -299,6 +303,8 @@ Plot Region R01's demand over nine years, one year and four weeks, shade Ramadan
 - Decompose a series with weekly and annual seasons
 - Compute the strength of trend and of seasonality
 - Read the remainder for holidays, outages and breaks
+
+Course map: Day 1 of 4, session 3 of 4
 
 #### [day1#series-as-parts] Split the series into parts you can name, and one you cannot
 
@@ -421,6 +427,8 @@ Decompose regional demand into trend, weekly season, annual season and remainder
 - Write naive and seasonal-naive forecasts
 - Run a rolling-origin backtest over 28-day horizons
 - Report scaled errors by horizon, name the floor and read any MAPE against the floor's
+
+Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#a-floor-before-any-model] Before any model, find out how good "no model" is
 

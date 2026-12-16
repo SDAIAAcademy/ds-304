@@ -1,6 +1,6 @@
 {
   "v": 1,
-  "engine": "1.0.5",
+  "engine": "1.1.1",
   "build": {
     "at": "2026-12-15T11:28:14Z",
     "version": "2027.3.0",
@@ -69,7 +69,7 @@
       "n": 7,
       "session": 1,
       "title": "What is forecast, and why",
-      "text": "Session 1 What is forecast, and why Separate a forecast from a plan and a target Fix horizon, granularity and level from the decision Turn the cost of over- and under-forecasting into a target quantile 01",
+      "text": "Session 1 What is forecast, and why Separate a forecast from a plan and a target Fix horizon, granularity and level from the decision Turn the cost of over- and under-forecasting into a target quantile 01 Day 1 Look, frame and set the floor You are here Day 2 Statistical forecasters Day 3 Many series and pretrained… Day 4 Review and communicate Capstone",
       "href": "../slides/day1.html#s1"
     },
     {
@@ -150,7 +150,7 @@
       "n": 16,
       "session": 2,
       "title": "Seeing structure",
-      "text": "Session 2 Seeing structure Plot a series at three time scales and name what each shows Measure the weekday profile and the Eid dip Explain why a Hijri holiday is not a seasonal pattern 02",
+      "text": "Session 2 Seeing structure Plot a series at three time scales and name what each shows Measure the weekday profile and the Eid dip Explain why a Hijri holiday is not a seasonal pattern 02 Day 1 Look, frame and set the floor You are here Day 2 Statistical forecasters Day 3 Many series and pretrained… Day 4 Review and communicate Capstone",
       "href": "../slides/day1.html#s2"
     },
     {
@@ -231,7 +231,7 @@
       "n": 25,
       "session": 3,
       "title": "Decomposition",
-      "text": "Session 3 Decomposition Decompose a series with weekly and annual seasons Compute the strength of trend and of seasonality Read the remainder for holidays, outages and breaks 03",
+      "text": "Session 3 Decomposition Decompose a series with weekly and annual seasons Compute the strength of trend and of seasonality Read the remainder for holidays, outages and breaks 03 Day 1 Look, frame and set the floor You are here Day 2 Statistical forecasters Day 3 Many series and pretrained… Day 4 Review and communicate Capstone",
       "href": "../slides/day1.html#s3"
     },
     {
@@ -312,7 +312,7 @@
       "n": 34,
       "session": 4,
       "title": "The benchmark floor",
-      "text": "Session 4 The benchmark floor Write naive and seasonal-naive forecasts Run a rolling-origin backtest over 28-day horizons Report scaled errors by horizon, name the floor and read any MAPE against the floor's 04",
+      "text": "Session 4 The benchmark floor Write naive and seasonal-naive forecasts Run a rolling-origin backtest over 28-day horizons Report scaled errors by horizon, name the floor and read any MAPE against the floor's 04 Day 1 Look, frame and set the floor You are here Day 2 Statistical forecasters Day 3 Many series and pretrained… Day 4 Review and communicate Capstone",
       "href": "../slides/day1.html#s4"
     },
     {
@@ -447,7 +447,7 @@
       "n": 4,
       "session": 1,
       "title": "Exponential smoothing",
-      "text": "Session 1 Exponential smoothing Compute simple exponential smoothing by hand Fit ETS models with a weekly season Combine a decomposition with ETS and score it against the floor 01",
+      "text": "Session 1 Exponential smoothing Compute simple exponential smoothing by hand Fit ETS models with a weekly season Combine a decomposition with ETS and score it against the floor 01 Day 1 Look, frame and set the floor Day 2 Statistical forecasters You are here Day 3 Many series and pretrained… Day 4 Review and communicate Capstone",
       "href": "../slides/day2.html#s1"
     },
     {
@@ -528,7 +528,7 @@
       "n": 13,
       "session": 2,
       "title": "ARIMA-family models",
-      "text": "Session 2 ARIMA-family models Difference a series and read its autocorrelation Fit a seasonal ARIMA model Check residuals with a portmanteau test before trusting intervals 02",
+      "text": "Session 2 ARIMA-family models Difference a series and read its autocorrelation Fit a seasonal ARIMA model Check residuals with a portmanteau test before trusting intervals 02 Day 1 Look, frame and set the floor Day 2 Statistical forecasters You are here Day 3 Many series and pretrained… Day 4 Review and communicate Capstone",
       "href": "../slides/day2.html#s2"
     },
     {
@@ -609,7 +609,7 @@
       "n": 22,
       "session": 3,
       "title": "Weather and moving holidays",
-      "text": "Session 3 Weather and moving holidays Build cooling-degree and Hijri holiday regressors Fit a regression with ARIMA errors Separate what is known at the origin from what is measured later 03",
+      "text": "Session 3 Weather and moving holidays Build cooling-degree and Hijri holiday regressors Fit a regression with ARIMA errors Separate what is known at the origin from what is measured later 03 Day 1 Look, frame and set the floor Day 2 Statistical forecasters You are here Day 3 Many series and pretrained… Day 4 Review and communicate Capstone",
       "href": "../slides/day2.html#s3"
     },
     {
@@ -699,7 +699,7 @@
       "n": 32,
       "session": 4,
       "title": "Intervals that hold",
-      "text": "Session 4 Intervals that hold Measure the coverage of 80% and 95% intervals in a backtest Score quantiles with pinball loss Rebuild intervals from backtest errors when the model's are too narrow 04",
+      "text": "Session 4 Intervals that hold Measure the coverage of 80% and 95% intervals in a backtest Score quantiles with pinball loss Rebuild intervals from backtest errors when the model's are too narrow 04 Day 1 Look, frame and set the floor Day 2 Statistical forecasters You are here Day 3 Many series and pretrained… Day 4 Review and communicate Capstone",
       "href": "../slides/day2.html#s4"
     },
     {
@@ -834,7 +834,7 @@
       "n": 4,
       "session": 1,
       "title": "Many series and hierarchies",
-      "text": "Session 1 Many series and hierarchies Forecast every series of a two-level hierarchy Reconcile bottom-up, top-down and by least squares Compare errors at the feeder and the regional level 01",
+      "text": "Session 1 Many series and hierarchies Forecast every series of a two-level hierarchy Reconcile bottom-up, top-down and by least squares Compare errors at the feeder and the regional level 01 Day 1 Look, frame and set the floor Day 2 Statistical forecasters Day 3 Many series and pretrained models You are here Day 4 Review and communicate Capstone",
       "href": "../slides/day3.html#s1"
     },
     {
@@ -924,7 +924,7 @@
       "n": 14,
       "session": 2,
       "title": "Global boosted forecasters",
-      "text": "Session 2 Global boosted forecasters Build lag and calendar features that use nothing after the origin Train one boosted model on scaled targets across series Backtest it with point and quantile scores on held-out weeks 02",
+      "text": "Session 2 Global boosted forecasters Build lag and calendar features that use nothing after the origin Train one boosted model on scaled targets across series Backtest it with point and quantile scores on held-out weeks 02 Day 1 Look, frame and set the floor Day 2 Statistical forecasters Day 3 Many series and pretrained models You are here Day 4 Review and communicate Capstone",
       "href": "../slides/day3.html#s2"
     },
     {
@@ -1014,7 +1014,7 @@
       "n": 24,
       "session": 3,
       "title": "Pretrained zero-shot forecasters",
-      "text": "Session 3 Pretrained zero-shot forecasters Run a pretrained forecaster zero-shot on held-out weeks Record accuracy, quantile scores and run time Read a model card for licence and permitted use 03",
+      "text": "Session 3 Pretrained zero-shot forecasters Run a pretrained forecaster zero-shot on held-out weeks Record accuracy, quantile scores and run time Read a model card for licence and permitted use 03 Day 1 Look, frame and set the floor Day 2 Statistical forecasters Day 3 Many series and pretrained models You are here Day 4 Review and communicate Capstone",
       "href": "../slides/day3.html#s3"
     },
     {
@@ -1095,7 +1095,7 @@
       "n": 33,
       "session": 4,
       "title": "Choosing among families",
-      "text": "Session 4 Choosing among families Compute skill against the floor for every method Weigh accuracy against run time, upkeep and licence Defend the simplest method within noise of the best 04",
+      "text": "Session 4 Choosing among families Compute skill against the floor for every method Weigh accuracy against run time, upkeep and licence Defend the simplest method within noise of the best 04 Day 1 Look, frame and set the floor Day 2 Statistical forecasters Day 3 Many series and pretrained models You are here Day 4 Review and communicate Capstone",
       "href": "../slides/day3.html#s4"
     },
     {
@@ -1221,7 +1221,7 @@
       "n": 4,
       "session": 1,
       "title": "Leakage across time",
-      "text": "Session 1 Leakage across time Find features and regressors that use data after the origin Recognise selection on the test window Correct a backtest and report the score before and after 01",
+      "text": "Session 1 Leakage across time Find features and regressors that use data after the origin Recognise selection on the test window Correct a backtest and report the score before and after 01 Day 1 Look, frame and set the floor Day 2 Statistical forecasters Day 3 Many series and pretrained… Day 4 Review and communicate You are here Capstone",
       "href": "../slides/day4.html#s1"
     },
     {
@@ -1311,7 +1311,7 @@
       "n": 14,
       "session": 2,
       "title": "New and short series",
-      "text": "Session 2 New and short series Forecast a short series from its own history Pool information from similar series Compare pooled, global and pretrained forecasts on a new series 02",
+      "text": "Session 2 New and short series Forecast a short series from its own history Pool information from similar series Compare pooled, global and pretrained forecasts on a new series 02 Day 1 Look, frame and set the floor Day 2 Statistical forecasters Day 3 Many series and pretrained… Day 4 Review and communicate You are here Capstone",
       "href": "../slides/day4.html#s2"
     },
     {
@@ -1392,7 +1392,7 @@
       "n": 23,
       "session": 3,
       "title": "Combining forecasts",
-      "text": "Session 3 Combining forecasts Average forecasts from different method families Choose the best single method without looking at the test folds Combine quantiles and check coverage 03",
+      "text": "Session 3 Combining forecasts Average forecasts from different method families Choose the best single method without looking at the test folds Combine quantiles and check coverage 03 Day 1 Look, frame and set the floor Day 2 Statistical forecasters Day 3 Many series and pretrained… Day 4 Review and communicate You are here Capstone",
       "href": "../slides/day4.html#s3"
     },
     {
@@ -1464,7 +1464,7 @@
       "n": 31,
       "session": 4,
       "title": "Fan charts and forecast notes",
-      "text": "Session 4 Fan charts and forecast notes Draw a fan chart from quantile forecasts State interval coverage in plain words Write a forecast note that says when not to use the forecast 04",
+      "text": "Session 4 Fan charts and forecast notes Draw a fan chart from quantile forecasts State interval coverage in plain words Write a forecast note that says when not to use the forecast 04 Day 1 Look, frame and set the floor Day 2 Statistical forecasters Day 3 Many series and pretrained… Day 4 Review and communicate You are here Capstone",
       "href": "../slides/day4.html#s4"
     },
     {
