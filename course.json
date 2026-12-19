@@ -476,7 +476,7 @@
             ],
             "stretch": "Repeat for all 12 regions"
           },
-          "summary": "Forecasts made level by level do not add up; reconciliation makes them coherent and often better"
+          "summary": "Forecasts made level by level do not add up; reconciliation makes them coherent"
         },
         {
           "title": "Global boosted forecasters",
@@ -696,7 +696,7 @@
             ],
             "stretch": "Cut the history to four weeks and compare again"
           },
-          "summary": "A series with eight weeks of history borrows strength from its neighbours, from a global model or from pretraining"
+          "summary": "With eight weeks of history a series needs help from other series"
         },
         {
           "title": "Combining forecasts",
@@ -739,7 +739,7 @@
             ],
             "stretch": "Weight the three methods by their early-fold errors"
           },
-          "summary": "An average of different methods is hard to beat, and \"the best single method\" is only known afterwards"
+          "summary": "An average of several methods needs no choice; compare it with one method chosen in advance"
         },
         {
           "title": "Fan charts and forecast notes",
@@ -784,7 +784,7 @@
           "summary": "The planner reads a fan chart and a short note: the forecast, how often the bands held, and when not to use it"
         }
       ],
-      "subtitle": "Review a backtest for leaks, forecast series with little history, combine methods and write the note the planner reads"
+      "subtitle": "Review a backtest, forecast series with little history, combine methods and write the note the planner reads"
     },
     {
       "id": "capstone",
