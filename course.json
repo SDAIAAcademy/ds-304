@@ -297,7 +297,7 @@
             ],
             "stretch": "Compare a damped trend with an undamped one at 28 days"
           },
-          "summary": "Exponential smoothing forecasts from weighted averages that forget; it needs help to see the annual season"
+          "summary": "Exponential smoothing forecasts from weighted averages that forget the past at a rate you choose"
         },
         {
           "title": "ARIMA-family models",
@@ -381,7 +381,7 @@
             ],
             "stretch": "Give Eid al-Fitr and Eid al-Adha separate regressors"
           },
-          "summary": "Regression with ARIMA errors brings in what you know about the future: the calendar always, the weather only in part"
+          "summary": "Regression with ARIMA errors brings in what you know about the future"
         },
         {
           "title": "Intervals that hold",
