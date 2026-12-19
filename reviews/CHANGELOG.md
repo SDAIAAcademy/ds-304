@@ -1,5 +1,18 @@
 # Changes
 
+## 2027.4.0 (2026-12-20)
+
+Revised to the pacing standard: one idea a slide, shown step by step, with the question asked before its answer. Slide ids, checkpoint keys, outcomes and measured figures are unchanged.
+
+- Added: `course-assumes` (day 1, session 1), a five-line refresher: quantile, correlation, variance, mean absolute error, training data. Later assumed ideas (residual, p-value, regression and coefficient, boosted model, leakage) are recalled in one line where they are first needed.
+- Added: `ljung-box-test` (day 2, session 2). `residuals-must-be-noise` now keeps what residual autocorrelation is and costs; the new slide holds the test and its result.
+- Added: 63 terms, each defined once where the room first meets it (`terms` in course.json).
+- Changed: `four-days-one-backtest` (day 1) is now the course map, day by day.
+- Changed: content slides of all days reveal in steps that the notes follow press by press; about half the headings now ask the question the slide answers. Kickers name ideas; the lab of a code sample stands in its file label.
+- Changed: six session and day summaries in course.json no longer give away a result the room is asked to predict.
+- Changed: figures on `the-fan-chart` and the paired charts of days 2 and 3 appear in steps; date labels clipped at the right edge are fixed.
+- README: no longer mentions an entry quiz or supervised checks, which the course does not have.
+
 ## 2027.3.0 (2026-12-14)
 
 - Changed: the prerequisite "DS-204 Machine Learning for Tabular Data: Baselines and Validation" is now "AE-201 Machine Learning Foundations and Model Evaluation"; the speaker notes that recalled DS-204 on day 1 now recall AE-201.
