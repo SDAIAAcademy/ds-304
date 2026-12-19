@@ -27,13 +27,14 @@
 <section class="slide" data-label="400 feeders" id="from-one-to-many" data-lo="LO3">
   <div class="kicker">The case grows</div>
   <h2>Four hundred feeders, and every one of them adds up to a region</h2>
+  <p class="small">Series that add up level by level, here feeders to regions, form a <dfn data-term="hierarchy|hierarchies">hierarchy</dfn>.</p>
   <div class="cols cols-3">
     <div class="stat"><div class="big">400</div><div class="lbl">feeders in 12 regions, daily since 2017</div></div>
     <div class="stat frag" data-frag="a"><div class="big">388</div><div class="lbl">established: three years of history or more</div></div>
     <div class="stat frag" data-frag="b"><div class="big">12</div><div class="lbl">new since September 2025: Day 4</div></div>
   </div>
   <div class="callout note mt frag" data-frag="c"><b>Today's frame.</b> Eight weeks held out in two folds of 28 days. Every method gets the same feeders and days.</div>
-  <aside class="notes"><p>Press 1: the feeders used today. Press 2: the ones left for Day 4. Press 3: the test every method will face.</p><p>The two origins are 5 November and 3 December 2025. Three kinds of feeder: residential, commercial, industrial. A region's demand is the sum of its feeders. Say the limit of the evidence now: two folds, both in the mild season. The scores of today are not comparable with the 13-fold year of the regional labs, and a difference of a few hundredths between two methods is inside the spread between the folds.</p></aside>
+  <aside class="notes"><p>Read the definition. Press 1: the feeders used today. Press 2: the ones left for Day 4. Press 3: the test every method will face.</p><p>The two origins are 5 November and 3 December 2025. Three kinds of feeder: residential, commercial, industrial. A region's demand is the sum of its feeders. Say the limit of the evidence now: two folds, both in the mild season. The scores of today are not comparable with the 13-fold year of the regional labs, and a difference of a few hundredths between two methods is inside the spread between the folds.</p></aside>
 </section>
 
 <section class="slide" data-label="Two readers" id="two-readers-two-levels" data-lo="LO3">
@@ -408,8 +409,8 @@ print(info["model"], info["seconds"])</code></pre>
     <tr><td>One boosted model, all feeders</td><td class="num"><span class="frag" data-frag="c">0.622</span></td><td class="num"><span class="frag" data-frag="c">0.730, 0.515</span></td><td class="num"><span class="frag" data-frag="c">0.17</span></td></tr>
     <tr><td>Pretrained, zero-shot</td><td class="num">your run</td><td class="num">your run</td><td class="num">your run</td></tr>
   </table>
-  <div class="callout tip small mt-s frag" data-frag="d"><b>Read the folds.</b> Every method moves by 0.2 between folds: 0.04 is noise; 0.17, ahead in both, is not.</div>
-  <aside class="notes"><p>Press 1: 388 fitted models lose to a table lookup. Press 2: decomposing first. Ask whether 0.04 is a win. Press 3: the boosted model of Lab 3.2. Press 4: how to tell a win from noise.</p><p>Skill is 1 minus the method's error over the floor's. The weekly ETS repeats Day 2's finding on 388 series: without the annual season it loses to the floor. Decomposing first brings it level with the floor. The global model is the only family clearly ahead. The pretrained row comes from each participant's Colab run of Lab 3.3; the supplied file holds a stand-in, which the notebook shows and leaves out of the ranking.</p></aside>
+  <div class="callout tip small mt-s frag" data-frag="d"><b>Compare the leads, fold by fold.</b> Decompose then ETS: 0.04 and 0.02. Boosted: 0.15 and 0.11. Scores move by 0.2 or more between folds, so two folds cannot confirm the small lead.</div>
+  <aside class="notes"><p>Press 1: 388 fitted models lose to a table lookup. Press 2: decomposing first. Ask: is a skill of 0.04 a win? Press 3: the boosted model of Lab 3.2. Press 4: the lead over the floor in each fold.</p><p>Skill is 1 minus the method's error over the floor's. The weekly ETS repeats Day 2's finding on 388 series: without the annual season it loses to the floor. Decomposing first is ahead of the floor in both folds, by 0.038 and 0.016: too little to tell from level on two folds. The global model is ahead by 0.148 and 0.113, about four and seven times as much: the only family clearly ahead, though more folds would be welcome here too. The pretrained row comes from each participant's Colab run of Lab 3.3; the supplied file holds a stand-in, which the notebook shows and leaves out of the ranking.</p></aside>
 </section>
 
 <section class="slide" data-label="Cost" id="run-time-upkeep-licence" data-lo="LO3">

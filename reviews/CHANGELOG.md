@@ -6,11 +6,13 @@ Revised to the pacing standard: one idea a slide, shown step by step, with the q
 
 - Added: `course-assumes` (day 1, session 1), a five-line refresher: quantile, correlation, variance, mean absolute error, training data. Later assumed ideas (residual, p-value, regression and coefficient, boosted model, leakage) are recalled in one line where they are first needed.
 - Added: `ljung-box-test` (day 2, session 2). `residuals-must-be-noise` now keeps what residual autocorrelation is and costs; the new slide holds the test and its result.
-- Added: 63 terms, each defined once where the room first meets it (`terms` in course.json).
+- Added: 65 terms, each defined once where the room first meets it (`terms` in course.json).
 - Changed: `four-days-one-backtest` (day 1) is now the course map, day by day.
 - Changed: content slides of all days reveal in steps that the notes follow press by press; about half the headings now ask the question the slide answers. Kickers name ideas; the lab of a code sample stands in its file label.
 - Changed: six session and day summaries in course.json no longer give away a result the room is asked to predict.
 - Changed: figures on `the-fan-chart` and the paired charts of days 2 and 3 appear in steps; date labels clipped at the right edge are fixed.
+- Corrected: `the-floor-table` (day 1) names the week in which "last week" is furthest behind the floor (week 2); `skill-against-the-floor` (day 3) compares the leads over the floor fold by fold.
+- Corrected: the local setup commands on `setup-and-reference-state` (day 1) use the folder `ds-304/labs`; the AI policy on `backtest-before-belief` no longer mentions entry and exit checks.
 - README: no longer mentions an entry quiz or supervised checks, which the course does not have.
 
 ## 2027.3.0 (2026-12-14)

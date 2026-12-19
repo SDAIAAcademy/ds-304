@@ -168,7 +168,7 @@ np.exp(U.sf(model, np.log(train), h))</code></pre>
     <div class="callout warn small frag" data-frag="c"><b>Before.</b> Near 1 at every lag: the level wanders. Nothing to model yet.</div>
     <div class="callout tip small frag" data-frag="d"><b>After.</b> Memory dies out in five days, with a dip at lag 7: a short AR part and a seasonal MA term.</div>
   </div>
-  <aside class="notes"><p>Read the definition. Press 1: demand itself. Press 2: after subtracting the same weekday of last week. Ask what changed between the two rows. Press 3: the first row. Press 4: the second.</p><p>The values are from the three training years of the last fold. Reading orders from such a table is a craft; the practical rule is enough: difference until the correlations die out quickly, then keep the model small. The negative value at lag 7 after a seasonal difference is the usual sign that a seasonal moving-average term is needed.</p></aside>
+  <aside class="notes"><p>Read the definition. Press 1: demand itself. Press 2: after subtracting the same weekday of last week. Press 3: how to read the first row. Ask: in the second row, at which lag is the memory gone? Press 4: after five days, and what the dip at lag 7 means.</p><p>The values are from the three training years of the last fold. Reading orders from such a table is a craft; the practical rule is enough: difference until the correlations die out quickly, then keep the model small. The negative value at lag 7 after a seasonal difference is the usual sign that a seasonal moving-average term is needed.</p></aside>
 </section>
 
 <section class="slide" data-label="Weekly ARIMA" id="weekly-arima-loses-too" data-lo="LO2">
@@ -202,7 +202,7 @@ U.sf(weekly_arima(), train, h)</code></pre>
     <li class="frag" data-frag="c">It costs twice: the forecast misses that pattern, and the model understates its uncertainty.</li>
     <li class="frag" data-frag="d">Look at lag 1 (yesterday) and lag 7 (last week). Many small positive values point to a slow drift.</li>
   </ul>
-  <aside class="notes"><p>Ask the heading's question and take two answers. Press 1: noise. Press 2: the name for what an unfinished model leaves. Press 3: why it matters to a planner. Press 4: where to look in the plot of Lab 2.2.</p><p>Example to say aloud: if the model was 100 MWh too low yesterday and is usually too low again today, yesterday's residual is information the model has not used. This is LO2's evidence: residual diagnostics beside the score.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, residual diagnostics.</p></aside>
+  <aside class="notes"><p>Read the recap, then ask: what should the residuals of a finished model look like? Take two answers. Press 1: noise. Press 2: the name for what an unfinished model leaves. Press 3: why it matters to a planner. Press 4: where to look in the plot of Lab 2.2.</p><p>Example to say aloud: if the model was 100 MWh too low yesterday and is usually too low again today, yesterday's residual is information the model has not used. This is LO2's evidence: residual diagnostics beside the score.</p><p>Sources: Forecasting: Principles and Practice, 3rd edition, residual diagnostics.</p></aside>
 </section>
 
 <section class="slide" data-label="One test" id="ljung-box-test" data-lo="LO2">
@@ -321,7 +321,7 @@ U.sf(weekly_arima(), train, h,
     <div class="card c-teal frag" data-frag="a"><h4><dfn data-term="known at the origin">Known at the origin</dfn></h4><p class="small mb0">On the day the model stops seeing data you already have it: Ramadan, both Eids, national days. Use the true values.</p></div>
     <div class="card c-coral frag" data-frag="b"><h4>Not known at the origin</h4><p class="small mb0">Any measured quantity: temperature, prices, another region's demand. Only its forecast may be used.</p></div>
   </div>
-  <div class="callout tip small mt frag" data-frag="c"><b>In the labs.</b> Future temperature = the normal for the date plus the origin day's anomaly, fading each day.</div>
+  <div class="callout tip small mt frag" data-frag="c"><b>In the labs.</b> Future temperature = the normal for the date plus how far the origin day was from normal, fading each day.</div>
   <aside class="notes"><p>Go back one slide if needed and let each table sort the five columns. Press 1: the calendar columns. Press 2: the weather columns, and everything else that is measured. Press 3: what the labs use.</p><p>The helper U.temp_known implements the last line. It is a deliberately simple weather forecast: persistence that decays. A real desk would use a weather provider's forecast and must then backtest with the forecasts that were issued at each origin, not with the measured temperatures: archives of issued forecasts are the hard thing to get. The slide serves LO2 and prepares LO4: using the measured temperature is the second of Day 4's three leaks.</p></aside>
 </section>
 
