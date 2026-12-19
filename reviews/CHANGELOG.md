@@ -12,6 +12,7 @@ Revised to the pacing standard: one idea a slide, shown step by step, with the q
 - Changed: six session and day summaries in course.json no longer give away a result the room is asked to predict.
 - Changed: figures on `the-fan-chart` and the paired charts of days 2 and 3 appear in steps; date labels clipped at the right edge are fixed.
 - Corrected: `the-floor-table` (day 1) names the week in which "last week" is furthest behind the floor (week 2); `skill-against-the-floor` (day 3) compares the leads over the floor fold by fold.
+- Corrected: `the-verdict-on-averaging` (day 4) sets the averaged quantiles against the method chosen in advance, not against the best one in hindsight. Speaker notes of six slides on days 2 to 4 say more exactly what their numbers show.
 - Corrected: the local setup commands on `setup-and-reference-state` (day 1) use the folder `ds-304/labs`; the AI policy on `backtest-before-belief` no longer mentions entry and exit checks.
 - README: no longer mentions an entry quiz or supervised checks, which the course does not have.
 

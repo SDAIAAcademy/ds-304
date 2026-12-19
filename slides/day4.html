@@ -309,7 +309,7 @@ X["cdd"] = (temp - 22).clip(lower=0)</code></pre>
     <tr><td>Average of the three</td><td class="num"><span class="frag" data-frag="a">0.652</span></td><td class="num"><span class="frag" data-frag="b">0.914</span></td></tr>
   </table>
   <div class="callout tip small mt-s frag" data-frag="c"><b>A tie.</b> On the late folds the average and the single method chosen in advance, the regression, differ by 0.001.</div>
-  <aside class="notes"><p>Press 1: the early folds. The room commits to one single method, aloud. Ask whether the average will beat it on the late folds. Press 2: the late folds. Press 3: the reading.</p><p>Early folds: origins from January to May. Late folds: June to December. Here the early choice happened to be the method that also won later, so the single method was given its best case, and the average still matched it. Had the early folds pointed to another method, the average would have won clearly. Report what was measured: a tie.</p></aside>
+  <aside class="notes"><p>Press 1: the early folds. The room commits to one single method, aloud. Ask whether the average will beat it on the late folds. Press 2: the late folds. Press 3: the reading.</p><p>Early folds: origins from January to May. Late folds: June to December. Here the early choice happened to be the method that also won later, so the single method was given its best case, and the average still matched it. Had the early folds pointed to the ARIMA, the average would have been ahead by 0.914 to 0.945, a small lead on seven folds. Report what was measured: a tie.</p></aside>
 </section>
 
 <section class="slide" data-label="Quantiles" id="average-the-quantiles" data-lo="LO3">
@@ -331,11 +331,11 @@ X["cdd"] = (temp - 22).clip(lower=0)</code></pre>
   <h2>The verdict, with its numbers and its limits</h2>
   <div class="cols cols-3">
     <div class="card c-navy"><h4>Point forecast</h4><p class="small mb0 frag" data-frag="a">A tie on the late folds: 0.914 for the average, 0.913 for the method chosen in advance.</p></div>
-    <div class="card c-teal"><h4>Quantiles</h4><p class="small mb0 frag" data-frag="b">The average wins: pinball 0.184 against 0.190 for the best single method, with coverage near the label.</p></div>
+    <div class="card c-teal"><h4>Quantiles</h4><p class="small mb0 frag" data-frag="b">The average beats the method chosen in advance: pinball 0.184 against 0.208 on all 13 folds. Its 80% interval covers 81.6% of days, not 63.5%.</p></div>
     <div class="card c-coral"><h4>Cost</h4><p class="small mb0 frag" data-frag="c">Three pipelines to keep running in place of one: a scorecard row.</p></div>
   </div>
   <div class="callout note small mt frag" data-frag="d"><b>Other weights.</b> Weights from early-fold errors score 0.906 against 0.914 for equal weights: inside the noise.</div>
-  <aside class="notes"><p>Presses 1 to 3: one line of the verdict each. Press 4: the stretch task of Lab 4.3.</p><p>The honest sentence for a report: "On seven late folds the average of three matched the single method we would have chosen in advance, and its intervals held closer to their label." Not: "averaging improves accuracy." Seven folds of one region do not support a general claim.</p></aside>
+  <aside class="notes"><p>Presses 1 to 3: one line of the verdict each. Press 4: the stretch task of Lab 4.3.</p><p>If someone asks about the ARIMA, at 0.190 the best single method on quantiles: only hindsight picks it, and a lead of 0.006 is as small as the one at press 4. The verdict does not rest on it. The 13 folds include the six that chose the regression; if anything, that favours the regression.</p><p>The honest sentence for a report: "On seven late folds the average of three matched the single method we would have chosen in advance, and its intervals held closer to their label." Not: "averaging improves accuracy." Seven folds of one region do not support a general claim.</p></aside>
 </section>
 
 <section class="slide" id="check-best-in-hindsight" data-lo="LO4">
