@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.4.1"
+version: "2027.5.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-304/index.html"
@@ -19,7 +19,7 @@ Participants forecast with the discipline of a backtest. On synthetic daily elec
 
 **Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 ## The case study
 
@@ -216,4 +216,4 @@ A forecasting analysis on a supplied or public dataset with three method familie
 
 SDAIA Academy · Data Science Track · Forecasting and Time Series
 
-Course version 2027.4.1 · engine 1.1.2 · built 2026-12-20 · commit 1e3a010
+Course version 2027.5.0 · engine 1.1.2 · built 2026-12-20 · commit e88f29b
