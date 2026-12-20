@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day1"
 day: 1
 language: "en"
@@ -23,26 +23,26 @@ Day 1: From a planner's request to a series you have looked at and a floor every
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-304
 
-#### [day1#four-days-one-backtest] Four days, one backtest that every method must pass, and a capstone
+#### [day1#four-days-one-backtest] Four days, one test that every method must pass, and a capstone
 
 *The course at a glance*
 
-- **Day 1 · Look and set the floor.** Frame, look, decompose, backtest the naive forecasts.
-- **Day 2 · Statistical forecasters.** Smoothing, ARIMA, weather and Hijri regressors, intervals.
-- **Day 3 · Many series.** Hierarchies, one boosted model, a pretrained forecaster, a scorecard.
-- **Day 4 · Review and communicate.** Leaks across time, short series, combinations, the planner's note.
+- **Day 1 · Look first.** Frame the request, look at the data, score the simplest forecasts.
+- **Day 2 · Statistical models.** Two classic families, weather and holidays, honest ranges.
+- **Day 3 · Many series.** Forecasts that add up, one model for 400 series, a choice.
+- **Day 4 · Review and communicate.** Scores that are too good, new series, the planner's note.
 
-> **Day 5 · Capstone.** Three method families against the floor on a new dataset, with a planner's note, defended live.
+> **Day 5 · Capstone.** Three kinds of method on a new dataset, defended live.
 
-#### [day1#backtest-before-belief] No forecast is believed before its backtest
+#### [day1#backtest-before-belief] No forecast is believed until it has been tested on the past
 
 *How this course works*
 
-- **A floor first.** The best naive forecast is the price of entry. A method that does not beat it is not worth its upkeep.
-- **One instrument.** Every method gets the same rolling origins, horizon and scaled error.
-- **Uncertainty is part of the forecast.** A number without a checked interval is not delivered.
+- **One test for all.** Forecast days that have already happened, using only what was known before them, and score the result: a backtest.
+- **The simplest forecast first.** A method that does not beat repeating the past is not worth its upkeep.
+- **Uncertainty is part of it.** A number without a checked range is not delivered.
 
-> **AI policy.** AI off for the entry and exit checks and for Lab 1.4. Elsewhere an assistant may explain output, not write the backtest.
+> **AI policy.** AI off for Lab 1.4. Elsewhere an assistant may explain output, not write the backtest.
 
 #### [day1#case-distributor] An electricity distributor and its forecast desk
 
@@ -50,22 +50,22 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 A fictional electricity distributor (the case organisation): 12 regions, 400 feeders. You are its **forecast desk**.
 
-- **Regions.** Daily demand in MWh and temperature, 2017 to 2025. A region is the sum of its feeders.
-- **Feeders.** 400 series: residential, commercial or industrial. Twelve are new since September 2025.
+- **Feeders.** A feeder is a line that supplies one group of customers: residential, commercial or industrial.
+- **Regions.** A region is the sum of its feeders: daily demand in megawatt-hours (MWh) and temperature, 2017 to 2025.
 - **Calendar.** Gregorian and Hijri: weekend, Ramadan, both Eids and national days.
 
 #### [day1#setup-and-reference-state] Open the notebooks in Colab, or run them locally with uv
 
 *Lab environment*
 
-1. **Colab:** open a notebook from the course page. Its first cell sets everything up.
-2. **Locally:** the commands on the right. Run `00_setup_check.ipynb` once.
-3. Each lab starts from a **supplied reference state**. No lab depends on your earlier run.
+1. **Colab:** open a notebook from the course page.
+2. **Locally:** the commands on the right, then `00_setup_check.ipynb`.
+3. Each lab starts from **supplied results**. No lab depends on your earlier run.
 
 ```bash
 # file: terminal (local option)
 git clone https://github.com/SDAIAAcademy/ds-304
-cd forecasting/labs
+cd ds-304/labs
 uv sync
 uv run jupyter lab
 ```
@@ -79,6 +79,10 @@ uv run jupyter lab
 - **Session 3 · Decomposition**: Decomposition splits a series into trend, seasons and remainder, and gives each a strength you can compare
 - **Session 4 · The benchmark floor**: No method counts until it beats the best naive forecast in a rolling-origin backtest
 
+#### [day1#course-map] The course at a glance
+
+*Forecasting and Time Series*
+
 ### Session 1: What is forecast, and why
 
 #### [day1#s1] What is forecast, and why
@@ -91,13 +95,25 @@ uv run jupyter lab
 
 Course map: Day 1 of 4, session 1 of 4
 
+#### [day1#course-assumes] What this course assumes
+
+*A short refresher*
+
+- The 0.8 quantile, or 80th percentile, is the value that results stay under 80% of the time.
+- Correlation says how closely two quantities move together, from -1 to 1.
+- Variance measures how widely values spread around their mean.
+- The mean absolute error is the average size of the misses, above or below.
+- A model learns from training data and is scored on test data it has not seen.
+
+More depth: DS-201 and AE-201.
+
 #### [day1#forecast-plan-target] A forecast, a plan and a target are three different numbers
 
 *Before any model*
 
 - **Forecast.** What you expect to happen, with its uncertainty. Never biased on purpose.
-- **Plan.** What you decide to do about it: how much energy to buy, which day to maintain a feeder.
-- **Target.** What someone wants to happen. A target that leaks into a forecast makes both useless.
+- **Plan.** What you decide to do about it: how much energy to buy.
+- **Target.** What someone wants to happen. A forecast bent towards a target makes both useless.
 
 > **Ask first.** What will be done with the number?
 
@@ -107,15 +123,17 @@ Course map: Day 1 of 4, session 1 of 4
 
 | Who asks | The decision | If the forecast is too low | If it is too high |
 | --- | --- | --- | --- |
-| Energy purchasing lead | Energy to nominate for each of the next 28 days | Buys the gap at about three times the price | Resells the surplus at about half price |
+| Energy purchasing lead | Energy to buy for each of the next 28 days | Buys the gap at about three times the price | Resells the surplus at about half price |
 | Network operations engineer | The day next week a feeder can be taken out | Neighbouring feeders overload | A safe day is refused |
 | Load planning manager | Transformer capacity over three years | The peak day exceeds capacity | Capital is spent early |
 
 > **Write the decision down** before the first plot.
 
-#### [day1#horizon-granularity-level] The decision fixes horizon, time step, level and what is forecast
+#### [day1#horizon-granularity-level] The decision fixes what to forecast, where and how far ahead
 
 *The frame*
+
+The horizon is how far ahead the furthest forecast lies. The level is where demand is added up.
 
 | Request | Horizon | Time step | Level | What is forecast |
 | --- | --- | --- | --- | --- |
@@ -123,28 +141,33 @@ Course map: Day 1 of 4, session 1 of 4
 | Maintenance | 7 days | day | one feeder | how high it could go |
 | Capacity | 3 years | year | region | the highest day of each summer |
 
-> **What goes wrong.** The capacity request is not a 28-day model run 39 times. An annual peak is another target.
+> **What goes wrong.** The capacity request is not a 28-day model run 39 times. A yearly peak is another quantity.
 
-#### [day1#cost-to-quantile] Unequal costs move the answer away from the middle
+#### [day1#cost-to-quantile] How much energy should the purchasing lead buy?
 
 *Which number to hand over*
 
+A missing MWh costs two extra prices. A surplus MWh loses half a price.
+
+> **More than the middle.** Unequal costs move the answer towards the cheaper mistake.
+
 ```python
-# file: Lab 1.1 · step 3
+# file: Lab 1.1
 def target_quantile(cost_under, cost_over):
     return cost_under / (cost_under + cost_over)
 
-target_quantile(2.0, 0.5)   # purchasing lead: 0.8
+target_quantile(2.0, 0.5)   # 0.8
 ```
 
-A missing MWh costs two extra prices; a surplus MWh loses half a price.
-
-- **80th** percentile for purchasing: demand stays under it four days in five
+- **80th** percentile for purchasing: enough on four days in five
 - **90th** percentile for the maintenance request
 
-#### [day1#data-delay-steps] A 28-day forecast from two-day-old data is a 30-step forecast
+#### [day1#data-delay-steps] Meter data arrives two days late. How far ahead is day 28?
 
 *What the desk knows, and when*
+
+- The origin is the last day the model has seen, not the day the forecast is sent.
+- So day 28 is **step 30**.
 
 | Days ahead | Mean change in demand |
 | --- | --- |
@@ -154,16 +177,14 @@ A missing MWh costs two extra prices; a surplus MWh loses half a price.
 | 28 | 15.0% |
 | 30 | 16.5% |
 
-- Regional meter data reaches the desk **two days late**.
-- The origin is the last day the model has seen, not the day the forecast is sent.
-- A delay costs most at short horizons: tomorrow becomes step 3.
+> **The delay costs most at short horizons:** tomorrow becomes step 3.
 
-#### [day1#feeder-level-personal-data] The finer the level, the closer the series is to a household
+#### [day1#feeder-level-personal-data] What could a stranger learn from one home's meter?
 
 *Responsible use*
 
-- A regional total describes a city. A meter describes when a family is home.
-- A feeder with a handful of customers sits between the two.
+- When the family is home. A regional total describes only a city.
+- A small feeder sits between the two.
 - Before a fine-grained series leaves the desk, ask the data protection officer whether the Personal Data Protection Law applies.
 
 - **In this course.** Every series is synthetic: regions and feeders, never meters.
@@ -206,34 +227,42 @@ Turn three requests from the distributor's planners into a forecast frame each: 
 
 Course map: Day 1 of 4, session 2 of 4
 
-#### [day1#nine-years-trend-and-summer] Nine years show two things: growth and summer
+#### [day1#nine-years-trend-and-summer] Nine years of demand in Region R01
 
 *The longest time scale*
 
-Figure: Region R01, weekly mean of daily demand in MWh, 2017 to 2025 (synthetic).
+Figure: Weekly mean of daily demand in MWh (synthetic).
 
-#### [day1#summer-is-temperature] The annual shape is the temperature, not the calendar
+> **It shows** growth, 2.7% a year, and a peak every summer.
+
+> **It hides** the week, the holidays and single odd days.
+
+#### [day1#summer-is-temperature] How much higher is July than January?
 
 *One year*
 
-- **2.3×** July 2025 demand against January 2025
-- **0.97** correlation of daily demand with cooling degrees above 22 °C
-- **2.7%** growth per year, 2017 to 2025
+**2.3×** July 2025 demand against January 2025
 
-> **Cooling degrees.** How far the day is above the point where cooling starts: `max(0, temp - 22)`.
+> **Cooling degrees.** Degrees above 22 °C, where cooling starts: `max(0, temp - 22)`.
 
-#### [day1#friday-is-the-low-day] The week only shows when you zoom in, and it starts on Sunday
+**0.97** correlation of daily demand with cooling degrees
 
-*Four weeks*
+> **So** the annual shape is the temperature, not the calendar.
+
+#### [day1#friday-is-the-low-day] Four weeks of the same series
+
+*Zoom in*
 
 Figure: Region R01, four weeks in autumn 2025. The dashed lines are Fridays.
 
 - **0.94** Friday, against the mean day
 - **0.98** Saturday
 
-#### [day1#hijri-holidays-move] Eid arrives 10 to 12 days earlier every Gregorian year
+> A pattern that repeats with a fixed period is a season: 7 days here, a year for the summer.
 
-*A pattern that is not a season*
+#### [day1#hijri-holidays-move] When did Eid al-Fitr start in 2025?
+
+*The holiday calendar*
 
 | Year | First day of Eid al-Fitr |
 | --- | --- |
@@ -243,22 +272,24 @@ Figure: Region R01, four weeks in autumn 2025. The dashed lines are Fridays.
 | 2024 | 10 April |
 | 2025 | 30 March |
 
-- The Hijri year is about 11 days shorter than the Gregorian year.
-- Ramadan and both Eids drift through the seasons.
+- 10 to 12 days earlier every year: the Hijri year is about 11 days shorter.
+- Ramadan and both Eids drift through the year.
 - A 365-day season looks for last year's Eid on the wrong days.
 
-#### [day1#eid-dip-measured] Every Eid al-Fitr is a dip, from 8% to 28% in Region R01
+#### [day1#eid-dip-measured] Demand drops at Eid. How would you measure by how much?
 
 *Measure it*
 
-Figure: Region R01, February to July 2025. Light: Ramadan. Dark: Eid al-Fitr and Eid al-Adha.
+Figure: Region R01, February to July 2025. Light: Ramadan. Dark: the two Eids.
 
-- **How the dip is measured.** The first day of Eid against the same weekday a week before and a week after.
-- **Why both sides.** Spring demand climbs every week: "before" alone hides part of the dip.
+- **Compare with both sides.** The first day of Eid against the same weekday a week before and after.
+- **Why both.** Spring demand climbs every week: "before" alone hides part of the dip.
 
-#### [day1#drop-weather-does-not-explain] Look for the drop the weather does not explain, then ask someone
+**8% to 28%**: the dip at nine Eid al-Fitr holidays.
 
-*Outliers*
+#### [day1#drop-weather-does-not-explain] How would you find one odd day in nine years?
+
+*Single days*
 
 - A cool week can cut demand by a quarter. A drop alone proves nothing.
 - Keep the days with no event that were **not cooler** than their neighbours.
@@ -306,23 +337,25 @@ Plot Region R01's demand over nine years, one year and four weeks, shade Ramadan
 
 Course map: Day 1 of 4, session 3 of 4
 
-#### [day1#series-as-parts] Split the series into parts you can name, and one you cannot
+#### [day1#series-as-parts] Split the series into parts that add up
 
-*Decomposition*
+*Taking a series apart*
 
-1. **Trend** the slow level: growth, new feeders
+1. **Trend** the slow level: growth
 2. **Weekly season** Friday and Saturday
 3. **Annual season** the summer
 4. **Remainder** everything else
 
-> **On the log scale.** Summer swings are larger in MWh when the level is higher, so the parts multiply. Taking the logarithm turns the product into this sum.
+This split is a decomposition.
 
-#### [day1#stl-with-two-periods] A decomposition with two seasonal periods, robust to odd days
+> **On the log scale.** Summer swings grow with the level, so the parts multiply. The logarithm turns the product into this sum.
+
+#### [day1#stl-with-two-periods] One call splits off both seasons
 
 *The tool*
 
 ```python
-# file: Lab 1.3 · step 1
+# file: Lab 1.3
 from statsmodels.tsa.seasonal import MSTL
 
 res = MSTL(np.log(y), periods=(7, 365),
@@ -336,14 +369,14 @@ res.resid
 
 - Each season is smoothed over its own cycles and may change slowly.
 - **Robust** fitting gives an odd day little weight: an outage stays in the remainder.
-- The four parts add up to the log of demand exactly. Check it.
+- The four parts add up to the log of demand.
 
-#### [day1#strength-of-a-component] Strength compares a component with the noise around it
+#### [day1#strength-of-a-component] Which part of Region R01's demand matters most?
 
 *A number per part*
 
 ```python
-# file: Lab 1.3 · step 2
+# file: Lab 1.3
 def strength(component, remainder):
     ratio = remainder.var() / (
         component + remainder).var()
@@ -352,24 +385,24 @@ def strength(component, remainder):
 
 | Region R01, 2017 to 2025 | Strength |
 | --- | --- |
-| Annual season | 0.96 |
 | Trend | 0.50 |
 | Weekly season | 0.16 |
+| Annual season | 0.96 |
 
-> **Read it as.** Near 1: the component dominates the remainder. Near 0: it is lost in it.
+> **Strength** compares a part with the remainder. Near 1 it dominates; near 0 it is lost.
 
-#### [day1#twelve-regions-differ] The regions are not alike, so one model setting will not suit all
+#### [day1#twelve-regions-differ] Four of the 12 regions, side by side
 
-*One table for 12 regions*
+*Strength by region*
 
 | Region, 2021 to 2025 | Trend | Annual | Weekly | What it says |
 | --- | --- | --- | --- | --- |
-| Region R01 (R01) | 0.19 | 0.96 | 0.17 | hot, residential: the summer rules |
-| Region R02 (R02) | 0.27 | 0.85 | 0.51 | coastal, more commerce: the week counts |
-| Region R03 (R03) | 0.40 | 0.71 | 0.34 | cool mountain: a weaker summer |
-| Region R11 (R11) | 0.89 | 0.83 | 0.56 | industrial port: a trend that is too strong |
+| Region R01 | 0.19 | 0.96 | 0.17 | hot, residential: the summer rules |
+| Region R02 | 0.27 | 0.85 | 0.51 | coastal, more commerce: the week counts |
+| Region R03 | 0.40 | 0.71 | 0.34 | cool mountain: a weaker summer |
+| Region R11 | 0.89 | 0.83 | 0.56 | industrial port: a trend that is too strong |
 
-Trend strength depends on the window: compare regions within one table.
+One model setting will not suit all. Trend strength also depends on the years used.
 
 #### [day1#what-the-remainder-holds] The remainder is the to-do list of the next model
 
@@ -379,13 +412,13 @@ Trend strength depends on the window: compare regions within one table.
 - **2 of 12** largest remainders are Eid days; most are weather
 - **-0.35** log remainder on 14 March 2023, the outage
 
-> **What goes wrong.** Expecting holidays to top the list. An unusually hot or cool week moves demand more than Eid.
+> **The list.** The next model needs the temperature and the moving calendar as inputs. Such an input is a regressor.
 
-#### [day1#a-step-is-not-a-trend] Region R11 grew 52% in two years: a step, not a trend
+#### [day1#a-step-is-not-a-trend] Region R11 grew 52% in two years. What happened?
 
-*Structural breaks*
+*Back to Region R11*
 
-- On 1 July 2022 six industrial feeders joined the region.
+- On 1 July 2022 six industrial feeders joined: a step, not a trend. A lasting jump like this is a structural break.
 - A decomposition smooths the step into a steep trend.
 - A model trained across it reads fast growth, or averages two levels.
 
@@ -432,18 +465,18 @@ Course map: Day 1 of 4, session 4 of 4
 
 #### [day1#a-floor-before-any-model] Before any model, find out how good "no model" is
 
-*The benchmark floor*
+*A first yardstick*
 
 - **It costs nothing.** No fitting, no tuning, no upkeep.
-- **It is often good.** On seasonal series, repeating the right past period is hard to beat.
-- **It sets the price.** Every later method reports its distance to the floor.
+- **It is often good.** Repeating the right past period is hard to beat.
+- **It sets the price.** The best such forecast is the benchmark floor. Every later method reports its distance to it.
 
 #### [day1#naive-and-seasonal-naive] Naive repeats the last day; seasonal naive repeats the last cycle
 
 *Three ways to repeat the past*
 
 ```python
-# file: Lab 1.4 · step 2
+# file: Lab 1.4
 def naive(train, h):
     return np.repeat(train.iloc[-1], h)
 
@@ -452,31 +485,34 @@ def seasonal_naive(train, h, m):
     return np.resize(last, h)
 ```
 
-| Method | Next Friday equals |
+| Method, cycle of m days | Next Friday equals |
 | --- | --- |
 | Naive | the last day seen |
 | Seasonal naive, m = 7 | last Friday |
 | Seasonal naive, m = 364 | the Friday 52 weeks ago |
 
-> **364, not 365.** Fifty-two whole weeks keep a Friday on a Friday.
+> **364, not 365.** Whole weeks keep a Friday on a Friday.
 
-#### [day1#rolling-origins] Move the origin through the last year and forecast 28 days each time
+#### [day1#rolling-origins] How do we test a 28-day forecast on the past?
 
 *The instrument*
 
-Figure: One fold. Solid: what happened. Dashed coral: last week repeated. Teal: the same weekdays a year earlier.
+Figure: One test, from 18 June 2025. Solid: what happened. Dashed coral: last week repeated. Teal: the same weekdays a year earlier.
 
-- The **origin** is the last day the forecaster has seen.
-- 13 origins, 28 days apart: every day of 2025 is tested once.
-- Each fold trains on the 1,096 days before its origin.
 - Nothing after the origin reaches the forecast.
+- 13 origins, 28 days apart, test every day of 2025 once: a rolling-origin backtest.
+- One origin and its 28 days are one fold.
+- Each fold trains on the 1,096 days before its origin.
 
-#### [day1#scaled-error] A scaled error lets a region and a feeder share one table
+#### [day1#scaled-error] How can a region and a feeder share one table?
 
 *The measure*
 
+- Take the mean absolute error on the test days.
+- Divide it by the error of "last week" **inside the training data**. The result is the scaled error (MASE).
+
 ```python
-# file: Lab 1.4 · step 3
+# file: Lab 1.4
 def scaled_error(actual, forecast, train, m=7):
     v = train.to_numpy()
     scale = np.mean(np.abs(v[m:] - v[:-m]))
@@ -484,49 +520,45 @@ def scaled_error(actual, forecast, train, m=7):
     return err / scale
 ```
 
-- Numerator: mean absolute error on the test days.
-- Denominator: the error of "last week" **inside the training data**.
-- No unit. Below 1 beats that in-sample error.
-- Above 1 at 28 days is normal.
+> **No unit.** Below 1 beats that yardstick. Above 1 at 28 days is normal: the yardstick looks one week ahead.
 
-#### [day1#the-floor-table] The floor is "the same weekday last year", at 1.06
+#### [day1#the-floor-table] Which of the three is the floor?
 
-*Lab 1.4 · Region R01, 13 origins, 364 test days*
+*Region R01, 13 origins, 364 test days*
 
 | Method | Scaled error | Week 1 | Week 2 | Week 3 | Week 4 |
 | --- | --- | --- | --- | --- | --- |
 | Naive (last day) | 1.64 | 1.09 | 1.87 | 1.55 | 2.07 |
 | Last week (m = 7) | 1.62 | 1.18 | 1.77 | 1.46 | 2.05 |
-| Same weekday last year (m = 364) | 1.06 | 0.92 | 0.96 | 1.08 | 1.28 |
+| Same weekday last year (m = 364) | **1.06** | 0.92 | 0.96 | 1.08 | 1.28 |
 
-> **Report by horizon.** "Last week" is close in week 1 and far worse in week 4.
+> **Report by horizon.** "Last week" is close in week 1, furthest behind in week 2 and still far behind in week 4.
 
-#### [day1#mape-against-the-floor] A MAPE means something only next to the floor's MAPE
+#### [day1#mape-against-the-floor] A vendor reports an error of 9%. Is that good?
 
-*Lab 1.4 · step 5 · percentage errors*
+*Percentage errors*
+
+- The MAPE (mean absolute percentage error) divides each day's error by that day's actual value.
+- It means something only next to the floor's: 9% here is worse than repeating last year.
+- A model at 6.3% removes 1 - 6.3 / 7.9 = 20% of the floor's error.
 
 | Region R01, 13 origins | MAPE |
 | --- | --- |
 | Naive (last day) | 12.4% |
 | Last week (m = 7) | 11.9% |
-| Same weekday last year (m = 364) | 7.9% |
+| Same weekday last year (m = 364) | **7.9%** |
 
-- A vendor's "MAPE 9%" here is worse than repeating last year.
-- A model at 6.3% removes 1 - 6.3 / 7.9 = 20% of the floor's error.
-- MAPE (mean absolute percentage error) divides by each day's actual value.
+> **Near zero it explodes.** Actual 2 MWh, forecast 5 MWh: one day's error is 150%.
 
-> **Near zero it explodes.** Actual 2 MWh, forecast 5 MWh: one day's error is 150%. A scaled error does not divide by the day.
+#### [day1#where-the-floor-fails] On which days does this floor fail?
 
-#### [day1#where-the-floor-fails] On Eid days the floor's error doubles
-
-*Know your floor's weak days*
+*Know your floor*
 
 - **2.17** scaled error of the floor on the 11 Eid days of 2025
 - **1.03** on the other 353 days
 
-- Last year's Eid was about 11 days later: the floor puts the dip on the wrong days.
-- Eleven days barely move the year's score.
-- They are the days the purchasing lead remembers.
+- Last year's Eid was about 11 days later: the dip lands on the wrong days.
+- Eleven days barely move the year's score, but the purchasing lead remembers them.
 
 #### [day1#check-which-floor] Which backtest is a fair floor?
 
@@ -558,12 +590,12 @@ Write the rolling origins, the naive forecasts and the scaled error yourself, wi
 
 *Day 1 · wrap-up*
 
-- **The frame comes first.** The decision fixes horizon, level and quantile: 28 days, daily, by region, the 80th percentile.
-- **Look, then decompose.** Summer is temperature, the weekend is Friday and Saturday, Eid moves. The rest sits in the remainder.
+- **The frame comes first.** 28 days, daily, by region, at the 80th percentile.
+- **Look, then decompose.** Summer is temperature, Friday is the low day, Eid moves.
 - **The floor is 1.06.** "The same weekday last year", over 13 origins; MAPE 7.9%. It fails on Eid days.
 
 #### [day1#next] Day 2: Statistical forecasters
 
 *Next*
 
-Exponential smoothing and ARIMA against the floor, temperature and Hijri regressors, and whether an 80% interval holds 80% of the time.
+Two families of fitted models against the floor, then weather and the Hijri calendar, then ranges that keep their promise.

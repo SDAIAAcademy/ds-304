@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.1",
   "build": {
-    "at": "2026-12-15T11:28:14Z",
-    "version": "2027.3.0",
-    "commit": "85cf1bd"
+    "at": "2026-12-19T23:56:54Z",
+    "version": "2027.4.0",
+    "commit": "f1efeb6"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-304",
     "code": "DS-304",
-    "version": "2027.3.0",
+    "version": "2027.4.0",
     "title": "Forecasting and Time Series",
     "tagline": "Forecast daily demand with a backtest behind every number, and hand the planner a fan chart they can act on",
     "description": "Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from a fictional electricity distributor with 12 regions and 400 feeders (the case organisation), they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.",
@@ -296,7 +296,7 @@
             "n": 1,
             "label": "Session 1",
             "title": "Exponential smoothing",
-            "summary": "Exponential smoothing forecasts from weighted averages that forget; it needs help to see the annual season",
+            "summary": "Exponential smoothing forecasts from weighted averages that forget the past at a rate you choose",
             "outcomes": [
               "Compute simple exponential smoothing by hand",
               "Fit ETS models with a weekly season",
@@ -386,7 +386,7 @@
             "n": 3,
             "label": "Session 3",
             "title": "Weather and moving holidays",
-            "summary": "Regression with ARIMA errors brings in what you know about the future: the calendar always, the weather only in part",
+            "summary": "Regression with ARIMA errors brings in what you know about the future",
             "outcomes": [
               "Build cooling-degree and Hijri holiday regressors",
               "Fit a regression with ARIMA errors",
@@ -492,7 +492,7 @@
             "n": 1,
             "label": "Session 1",
             "title": "Many series and hierarchies",
-            "summary": "Forecasts made level by level do not add up; reconciliation makes them coherent and often better",
+            "summary": "Forecasts made level by level do not add up; reconciliation makes them coherent",
             "outcomes": [
               "Forecast every series of a two-level hierarchy",
               "Reconcile bottom-up, top-down and by least squares",
@@ -678,7 +678,7 @@
         "number": 4,
         "label": "Day 4",
         "title": "Review and communicate",
-        "subtitle": "Review a backtest for leaks, forecast series with little history, combine methods and write the note the planner reads",
+        "subtitle": "Review a backtest, forecast series with little history, combine methods and write the note the planner reads",
         "shape": "4 sessions · 4 labs",
         "deck": "../slides/day4.html",
         "md": "../slides/day4.md",
@@ -733,7 +733,7 @@
             "n": 2,
             "label": "Session 2",
             "title": "New and short series",
-            "summary": "A series with eight weeks of history borrows strength from its neighbours, from a global model or from pretraining",
+            "summary": "With eight weeks of history a series needs help from other series",
             "outcomes": [
               "Forecast a short series from its own history",
               "Pool information from similar series",
@@ -779,7 +779,7 @@
             "n": 3,
             "label": "Session 3",
             "title": "Combining forecasts",
-            "summary": "An average of different methods is hard to beat, and \"the best single method\" is only known afterwards",
+            "summary": "An average of several methods needs no choice; compare it with one method chosen in advance",
             "outcomes": [
               "Average forecasts from different method families",
               "Choose the best single method without looking at the test folds",

@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day2"
 day: 2
 language: "en"
@@ -27,9 +27,9 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Exponential smoothing**: Exponential smoothing forecasts from weighted averages that forget; it needs help to see the annual season
+- **Session 1 · Exponential smoothing**: Exponential smoothing forecasts from weighted averages that forget the past at a rate you choose
 - **Session 2 · ARIMA-family models**: ARIMA models the correlation left after differencing; the residuals say whether it has finished
-- **Session 3 · Weather and moving holidays**: Regression with ARIMA errors brings in what you know about the future: the calendar always, the weather only in part
+- **Session 3 · Weather and moving holidays**: Regression with ARIMA errors brings in what you know about the future
 - **Session 4 · Intervals that hold**: An interval is a promise about frequency: measure whether 80% intervals hold 80% of the time
 
 #### [day2#review-day-1] What does the scaled error compare?
@@ -57,10 +57,10 @@ Course map: Day 2 of 4, session 1 of 4
 
 #### [day2#averages-that-forget] A weighted average that forgets the past at a rate you choose
 
-*Simple exponential smoothing*
+*The simplest fitted forecast*
 
 ```python
-# file: Lab 2.1 · step 1
+# file: Lab 2.1
 def ses_level(values, alpha):
     level = values[0]
     for x in values[1:]:
@@ -68,14 +68,14 @@ def ses_level(values, alpha):
     return level      # the forecast, for every h
 ```
 
-- The value k days back has the weight `alpha * (1 - alpha) ** k`.
+- Each new value gets the weight alpha; older ones fade. This is exponential smoothing.
 - **alpha near 0:** a long memory, a smooth level.
 - **alpha = 1:** the level is the last value. That is the naive forecast.
 - The forecast is flat: the same level for every day ahead.
 
-#### [day2#alpha-close-to-one] On daily demand the best alpha is at the top of the grid
+#### [day2#alpha-close-to-one] Which alpha forecasts tomorrow best?
 
-*Lab 2.1 · step 1*
+*Region R01, one day ahead*
 
 | alpha | One-step error, MWh |
 | --- | --- |
@@ -89,27 +89,29 @@ def ses_level(values, alpha):
 - **Why.** Demand moves in weather spells: yesterday beats any average of the past.
 - **What it means.** The model is close to "tomorrow equals today".
 
-#### [day2#error-trend-season] Level plus an optional trend plus an optional season
+#### [day2#error-trend-season] Add a trend and a season, each with its own weight
 
-*The ETS family*
+*More than a level*
 
-- **Error.** Additive or multiplicative. It decides the shape of the intervals.
+- **Error.** Additive or multiplicative: misses of a fixed size, or in proportion to the level.
 - **Trend.** None, additive, or damped: a slope that fades with the horizon.
 - **Season.** None, additive or multiplicative, with one period: here 7 days.
 
+> **The name.** Error, trend, season: the ETS family of smoothing models.
+
 ```python
-# file: Lab 2.1 · step 2
+# file: Lab 2.1
 from statsforecast.models import AutoETS
 U.sf(AutoETS(season_length=7, model="ANA"), train, h)   # additive error, no trend, additive season
 ```
 
-#### [day2#weekly-ets-loses] A fitted model with intervals loses to the floor by half
+#### [day2#weekly-ets-loses] Does ETS with a weekly season beat the floor?
 
-*Lab 2.1 · step 2*
+*Region R01, 13 origins*
 
-- **1.59** ETS with a weekly season, 13 origins
 - **1.06** the floor: the same weekday last year
-- **-0.50** skill: it adds half again to the floor's error
+- **1.59** ETS with a weekly season
+- **-0.50** skill: 1 minus the method's error over the floor's. Above 0 beats the floor
 
 > **Why.** A flat level with a weekday pattern has no summer.
 
@@ -123,14 +125,14 @@ U.sf(AutoETS(season_length=7, model="ANA"), train, h)   # additive error, no tre
 4. **4 · Restore** add the seasons, take the exponential
 
 ```python
-# file: Lab 2.1 · step 3
+# file: Lab 2.1
 model = MSTL(season_length=[7, 365], trend_forecaster=AutoETS(model="ZZN"))
 np.exp(U.sf(model, np.log(train), h))
 ```
 
-#### [day2#ets-against-the-floor] With the annual season, exponential smoothing beats the floor
+#### [day2#ets-against-the-floor] Does the annual season bring ETS under the floor?
 
-*Lab 2.1 · Region R01, 13 origins*
+*Region R01, 13 origins*
 
 | Method | Scaled error | Week 1 | Week 2 | Week 3 | Week 4 | Skill |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -178,32 +180,34 @@ Write simple exponential smoothing, fit ETS with a weekly season, add the annual
 
 Course map: Day 2 of 4, session 2 of 4
 
-#### [day2#arima-three-parts] Difference until the level stops wandering, then model the memory
+#### [day2#arima-three-parts] Model the changes, then the memory that is left
 
-*ARIMA*
+*A second family*
 
-- **I · differencing.** Work on changes, not levels. A seasonal difference subtracts the same weekday of last week.
-- **AR · autoregression.** Today depends on the last few days, each with a coefficient.
+- **I · integrated.** Subtract the same weekday of last week: the level stops wandering. This is differencing.
+- **AR · autoregressive.** Today depends on the last few days, each with its own weight.
 - **MA · moving average.** Today depends on the last few forecast errors.
 
-> **Written as.** ARIMA(p, d, q)(P, D, Q) with period m: day-to-day memory, then week-to-week.
+> **Together: ARIMA**(p, d, q)(P, D, Q) with period m: day-to-day memory, then week-to-week.
 
-#### [day2#autocorrelation-before-after] The autocorrelation says whether differencing has done its work
+#### [day2#autocorrelation-before-after] How long does demand remember?
 
-*Lab 2.2 · step 1*
+*How far back does today depend?*
+
+Autocorrelation at lag k is the correlation of the series with itself k days earlier.
 
 | Lag in days | 1 | 2 | 3 | 4 | 5 | 6 | 7 |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | Demand | 0.98 | 0.97 | 0.96 | 0.95 | 0.94 | 0.94 | 0.94 |
 | After a seasonal difference | 0.83 | 0.59 | 0.40 | 0.24 | 0.08 | -0.09 | -0.21 |
 
-> **Before.** Correlations that stay near 1: the level wanders. Nothing to model yet.
+> **Before.** Near 1 at every lag: the level wanders. Nothing to model yet.
 
-> **After.** Memory that dies out in five days, and a dip at lag 7: a short AR part and a seasonal MA term.
+> **After.** Memory dies out in five days, with a dip at lag 7: a short AR part and a seasonal MA term.
 
-#### [day2#weekly-arima-loses-too] The weekly ARIMA has the same blindness as the weekly ETS
+#### [day2#weekly-arima-loses-too] A second family on the same test: what will it score?
 
-*Lab 2.2 · step 2*
+*Region R01, 13 origins*
 
 ```python
 # file: Lab 2.2
@@ -217,30 +221,44 @@ def weekly_arima():
 U.sf(weekly_arima(), train, h)
 ```
 
-**1.62** scaled error, against 1.59 for the weekly ETS and 1.06 for the floor
+Weekly ETS 1.59. The floor 1.06.
+
+**1.62** scaled error of the weekly ARIMA
 
 > **Two families, one miss.** Neither can see the summer through a period of 7.
 
-#### [day2#residuals-must-be-noise] If the residuals still hold a pattern, the model has not finished
+#### [day2#residuals-must-be-noise] When has a model finished its work?
 
-*Diagnostics*
+*Check the model, not only the score*
 
-- **Residuals** are the one-step errors inside the training data.
-- A finished model leaves noise: no autocorrelation.
-- The **Ljung-Box test** asks whether the first 14 autocorrelations together are larger than noise gives.
-- A small p-value: a pattern is left, and the model's intervals cannot be trusted.
+> **Recap.** A residual is the actual value minus the model's value, here one day ahead inside the training data.
 
-**0.0001** p-value of the weekly ARIMA: not noise
+- A finished model leaves noise: one day's residual says nothing about the next.
+- Residual autocorrelation means the residuals still follow one another, a day or a week apart: a pattern is left.
+- It costs twice: the forecast misses that pattern, and the model understates its uncertainty.
+- Look at lag 1 (yesterday) and lag 7 (last week). Many small positive values point to a slow drift.
+
+#### [day2#ljung-box-test] Is the weekly ARIMA finished?
+
+*Fourteen lags at once*
+
+> **Recap.** A p-value is the chance of a result at least this large if only noise were present.
+
+The Ljung-Box test asks whether the first 14 residual autocorrelations, taken together, are larger than noise gives.
 
 ```python
-# file: Lab 2.2 · step 3
+# file: Lab 2.2
 acorr_ljungbox(residuals, lags=[14],
                model_df=3)["lb_pvalue"]
 ```
 
+**0.0001** p-value of the weekly ARIMA: not noise
+
+> **Small is bad news here.** A pattern is left: name it and give the model a term for it.
+
 #### [day2#annual-fourier-terms] Two pairs of annual waves give ARIMA the summer
 
-*Lab 2.2 · step 4*
+*A term for the summer*
 
 ```python
 # file: Lab 2.2
@@ -256,12 +274,14 @@ U.sf(weekly_arima(), train, h,
      fourier(train.index), fourier(future))
 ```
 
+Fourier terms are sine and cosine columns of the date. They repeat every year, so every future day is known.
+
 - **0.83** scaled error: 22% under the floor
 - **0.62** Ljung-Box p-value: the residuals pass
 
-#### [day2#arima-record] Score and diagnostics, side by side, against the floor
+#### [day2#arima-record] Score and residual test, side by side, against the floor
 
-*Lab 2.2 · the record*
+*What to write down*
 
 | Model | Scaled error | Week 1 | Week 4 | Ljung-Box p |
 | --- | --- | --- | --- | --- |
@@ -269,7 +289,7 @@ U.sf(weekly_arima(), train, h,
 | ARIMA, weekly | 1.62 | 1.06 | 2.10 | 0.0001 |
 | ARIMA, weekly + annual Fourier | 0.83 | 0.71 | 0.87 | 0.62 |
 
-> **Automatic order search.** 0.82 against 0.85 on two folds, for 53 seconds. Know what it buys before running it 400 times.
+> **Automatic search for the orders.** 0.82 against 0.85 on two folds, for 53 seconds. Know what it buys before running it 400 times.
 
 #### [day2#check-residual-test] What does this diagnostic tell you?
 
@@ -309,19 +329,23 @@ Difference the series, fit a seasonal ARIMA model, test its residuals, add annua
 
 Course map: Day 2 of 4, session 3 of 4
 
-#### [day2#regression-with-arima-errors] A regression explains what it can; ARIMA models what is left
+#### [day2#regression-with-arima-errors] Explain what you can, then model what is left
 
-*Dynamic regression*
+*Add what you know*
+
+> **Recap.** A regression predicts a value from inputs. Each input's coefficient is its effect per unit.
 
 1. **Demand** MWh per day
 2. **Coefficients × regressors** temperature, Ramadan, Eid, national days
 3. **An ARIMA series** the week, the memory, the noise
 
-> **The condition.** Every regressor must be available for the future days, at the origin.
+> **Fitted together:** a dynamic regression, or regression with ARIMA errors.
+
+> **The condition.** Every regressor needs a value for each future day.
 
 #### [day2#cooling-degrees-and-calendar] Five columns carry the weather and the calendar
 
-*Lab 2.3 · step 1*
+*What the model is given*
 
 | Date | Cooling degrees | Heating degrees | Ramadan | Eid | National |
 | --- | --- | --- | --- | --- | --- |
@@ -331,20 +355,22 @@ Course map: Day 2 of 4, session 3 of 4
 | 31 March 2025 | 0.9 | 0 | 0 | 0.9 | 0 |
 | 1 April 2025 | 1.1 | 0 | 0 | 0.7 | 0 |
 
-Cooling degrees: `max(0, temp - 22)`. Heating degrees: `max(0, 16 - temp)`. The Eid column is a weight: 1 on the first day, lower on the eve and the days after.
+Heating degrees mirror cooling degrees on cold days: `max(0, 16 - temp)`.
 
-#### [day2#known-at-the-origin] The calendar is known for the future. The temperature is not.
+The Eid column is a weight: 1 on the first day, lower on the eve and the days after.
 
-*The rule*
+#### [day2#known-at-the-origin] Which of the five columns can you fill in for next month?
 
-- **Known at the origin.** Dates, weekdays, Ramadan, both Eids, national days. Use the true future values.
+*Thursday, next 28 days*
+
+- **Known at the origin.** On the day the model stops seeing data you already have it: Ramadan, both Eids, national days. Use the true values.
 - **Not known at the origin.** Any measured quantity: temperature, prices, another region's demand. Only its forecast may be used.
 
-> **In the labs.** Future temperature = the normal for the date plus the origin day's anomaly, fading each day.
+> **In the labs.** Future temperature = the normal for the date plus how far the origin day was from normal, fading each day.
 
-#### [day2#gain-on-eid-days] The calendar moves the Eid days from 1.34 to 0.80
+#### [day2#gain-on-eid-days] What is the holiday calendar worth?
 
-*Lab 2.3 · step 3 · 13 origins, 11 Eid days*
+*13 origins, 11 Eid days*
 
 | Model | All days | Eid days | Other days |
 | --- | --- | --- | --- |
@@ -358,11 +384,11 @@ Cooling degrees: `max(0, temp - 22)`. Heating degrees: `max(0, 16 - temp)`. The 
 
 *The fold that holds Eid al-Fitr 2025*
 
-Figure: Region R01, origin 26 March 2025. Navy: demand. Grey dashes: the floor. Coral dots: weather only. Teal: weather and calendar. Shaded: Eid al-Fitr.
+Figure: Region R01, origin 26 March 2025. Navy: demand. Shaded: Eid al-Fitr. Grey dashes: the floor. Coral dots: weather only. Teal: weather and calendar.
 
-#### [day2#honest-against-oracle] With the temperature measured later, the score flatters by 0.22
+#### [day2#honest-against-oracle] What if the model were handed the measured temperature?
 
-*Lab 2.3 · step 4*
+*The same model, two temperatures*
 
 | Future temperature | Scaled error | Week 1 | Week 4 |
 | --- | --- | --- | --- |
@@ -374,13 +400,13 @@ Figure: Region R01, origin 26 March 2025. Navy: demand. Grey dashes: the floor. 
 
 #### [day2#coefficients-in-mwh] The coefficients are sentences a planner can check
 
-*Lab 2.3 · step 5*
+*Read the model aloud*
 
 - **+147** MWh per cooling degree: 4.2% of a mean day
 - **-599** MWh on the first day of Eid: 17% of a mean day
 - **-296** MWh on a national day
 
-> **One Eid regressor or two?** Two separate ones make the Eid days worse: 1.00 against 0.80.
+> **Two Eid regressors instead of one** make the Eid days worse: 1.00 against 0.80.
 
 #### [day2#check-future-regressor] Which regressor may use its true future values?
 
@@ -420,19 +446,19 @@ Add temperature and Ramadan, Eid and national-day regressors to the ARIMA model,
 
 Course map: Day 2 of 4, session 4 of 4
 
-#### [day2#interval-is-a-promise] An 80% interval is a promise about frequency, and it can be checked
+#### [day2#interval-is-a-promise] A range is a promise about frequency, and it can be checked
 
-*Probabilistic forecasts*
+*A range, not a point*
 
 - **Quantile.** The 0.9 quantile is a value demand stays under on 9 days in 10.
-- **Interval.** The 80% interval runs from the 0.1 to the 0.9 quantile.
+- **Prediction interval.** A range for a future value. The 80% interval runs from the 0.1 to the 0.9 quantile.
 - **Coverage.** The share of actual values inside. For an 80% interval, near 80%.
 
-> **What goes wrong.** Every library prints intervals; almost nobody checks them.
+> **What goes wrong.** The library prints the interval, and nobody checks it.
 
-#### [day2#coverage-of-three-models] The most accurate model keeps its promise least
+#### [day2#coverage-of-three-models] Which model keeps its promise?
 
-*Lab 2.4 · step 1 · 364 test days*
+*Region R01, 364 test days*
 
 | Model | Scaled error | 80% interval covers | 95% interval covers |
 | --- | --- | --- | --- |
@@ -440,22 +466,24 @@ Course map: Day 2 of 4, session 4 of 4
 | ARIMA + annual Fourier | 0.83 | 78.8% | 93.1% |
 | Regression: weather + calendar | 0.77 | 63.5% | 76.9% |
 
-> **Read the last row.** Its "95%" interval is missed on almost one day in four.
+> **Read the last row.** The most accurate model keeps its promise least: its "95%" interval is missed on almost one day in four.
 
-#### [day2#narrow-band-wide-band] The model's own band is thin; the rebuilt band admits what is unknown
+#### [day2#narrow-band-wide-band] One forecast, one summer month, two 80% intervals
 
-*One summer fold, origin 16 July 2025*
+*The regression, origin 16 July 2025*
 
-Figure: The model's own 80% interval. Demand (navy) is inside on 16 of 28 days.
+Figure: The model's own interval. Demand (navy) is inside on 16 of 28 days.
 
 Figure: Rebuilt from the errors of earlier folds. Inside on 21 of 28 days.
 
-#### [day2#pinball-loss] Pinball loss charges a quantile unequally for its two kinds of miss
+> **What the thin band leaves out.** The model treated the future temperature as if it were certain.
 
-*The score for a quantile*
+#### [day2#pinball-loss] How do you score a 0.9 quantile?
+
+*One number for a quantile*
 
 ```python
-# file: Lab 2.4 · step 3
+# file: Lab 2.4
 def pinball(y, q, tau):
     return np.mean(np.where(
         y >= q,
@@ -466,14 +494,14 @@ pinball([10], [8], 0.9)    # 1.8
 pinball([10], [12], 0.9)   # 0.2
 ```
 
-- A 0.9 quantile pays nine times as much for being too low as for being too high.
-- That is Day 1's planner: the quantile **is** the cost ratio.
-- At 0.5 it is half the absolute error. Lower is better.
-- Averaged over quantiles it scores the whole distribution.
+- Pinball loss charges a quantile unequally for its two kinds of miss.
+- A 0.9 quantile pays nine times as much for being too low as for being too high: the planner's cost ratio.
+- Lower is better. At 0.5 it is half the absolute error.
+- Averaged over quantiles, it scores the whole range.
 
-#### [day2#pinball-changes-the-ranking] By pinball loss the ranking of the three models changes
+#### [day2#pinball-changes-the-ranking] Does the best point forecast also have the best quantiles?
 
-*Lab 2.4 · step 3 · scaled pinball loss*
+*Scaled pinball loss, lower is better*
 
 | Model | q 0.025 | q 0.1 | q 0.5 | q 0.9 | q 0.975 | Mean |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -481,11 +509,11 @@ pinball([10], [12], 0.9)   # 0.2
 | ARIMA + annual Fourier | 0.065 | 0.209 | 0.413 | 0.193 | 0.069 | 0.190 |
 | Regression: weather + calendar | 0.134 | 0.246 | 0.383 | 0.197 | 0.083 | 0.209 |
 
-> **Read by column.** The regression wins at the median and loses at both ends.
+> **Read by column.** The regression wins in the middle and loses at both ends.
 
 #### [day2#intervals-from-backtest-errors] Rebuild the interval from the errors the backtest already made
 
-*Lab 2.4 · step 4*
+*Keep the model, replace its range*
 
 1. Collect the scaled errors of all **earlier** folds, by week of the horizon.
 2. Take their quantiles: 0.025, 0.1, 0.5, 0.9, 0.975.
@@ -501,7 +529,7 @@ pinball([10], [12], 0.9)   # 0.2
 
 #### [day2#report-coverage-as-measured] Report the coverage you measured, not the one on the label
 
-*Honest reporting*
+*What the planner is told*
 
 | Rebuilt 80% interval | Covers |
 | --- | --- |
@@ -510,7 +538,7 @@ pinball([10], [12], 0.9)   # 0.2
 | Horizon week 3 | 82.4% |
 | Horizon week 4 | 89.0% |
 
-- Overall 78.3%: close to the promise. By week it still moves from 69% to 89%.
+- Overall 78.3%, close to the promise. By week it still moves.
 - 364 days can show and repair a broken interval, not tune it to a decimal.
 - The purchasing quantile, 0.8: demand stayed under it on 81.0% of days.
 
@@ -548,8 +576,8 @@ Measure the 80% and 95% coverage of three supplied backtests by horizon week, sc
 - **Known at the origin.** The Hijri calendar is; the temperature is not. The calendar took Eid days from 1.34 to 0.80.
 - **Intervals are measured.** The best model's 80% interval covered 63.5%. Rebuilt from backtest errors: 78.3%.
 
-#### [day2#next] Day 3: Many series and pretrained models
+#### [day2#next] Day 3: From one region to 400 feeders
 
 *Next*
 
-From one region to 400 feeders: forecasts that add up, one boosted model across all series, a pretrained forecaster, and a scorecard. Lab 3.3 runs best in Colab.
+Forecasts that add up, one model across all series, a model that arrives already trained, and a choice among them. Lab 3.3 runs best in Colab.

@@ -6,7 +6,7 @@
     "code": "DS-304",
     "title": "Forecasting and Time Series",
     "lang": "en",
-    "version": "2027.3.0"
+    "version": "2027.4.0"
   },
   "questions": [
     {
@@ -261,7 +261,7 @@
       "correct": [
         1
       ],
-      "explanation": "An uncalibrated quantile costs the planner on every purchase. Deliver intervals that hold, or repair P's from its backtest errors.",
+      "explanation": "A quantile that breaks its promise costs the planner on every purchase. Deliver intervals that hold, or repair P's from its backtest errors.",
       "misconceptions": [
         "Ranks by the point score alone: the planner acts on a quantile, and this model's quantiles are too close to the middle",
         "",

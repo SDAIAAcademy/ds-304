@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day4"
 day: 4
 language: "en"
@@ -13,13 +13,13 @@ source: "https://sdaiaacademy.github.io/ds-304/slides/day4.html"
 
 ## Day 4: Review and communicate
 
-Review a backtest for leaks, forecast series with little history, combine methods and write the note the planner reads
+Review a backtest, forecast series with little history, combine methods and write the note the planner reads
 
 #### [day4#title] Review and communicate
 
 *SDAIA Academy · Forecasting and Time Series*
 
-Day 4: Review a backtest for leaks, forecast series with little history, combine methods and write the note the planner reads
+Day 4: Review a backtest, forecast series with little history, combine methods and write the note the planner reads
 
 Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · DS-304
 
@@ -28,8 +28,8 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 *Today*
 
 - **Session 1 · Leakage across time**: A backtest leaks when anything after the origin reaches the forecast: a feature, a regressor or the choice of model
-- **Session 2 · New and short series**: A series with eight weeks of history borrows strength from its neighbours, from a global model or from pretraining
-- **Session 3 · Combining forecasts**: An average of different methods is hard to beat, and "the best single method" is only known afterwards
+- **Session 2 · New and short series**: With eight weeks of history a series needs help from other series
+- **Session 3 · Combining forecasts**: An average of several methods needs no choice; compare it with one method chosen in advance
 - **Session 4 · Fan charts and forecast notes**: The planner reads a fan chart and a short note: the forecast, how often the bands held, and when not to use it
 
 #### [day4#review-day-3] What may be said about these two methods?
@@ -69,20 +69,22 @@ Course map: Day 4 of 4, session 1 of 4
 
 *Leakage across time*
 
-- **1 · A feature.** A column from the series that reaches past the origin: a centred average, a lag shorter than the horizon.
-- **2 · A regressor.** An outside variable with values not known on the origin day: measured weather, revised figures.
-- **3 · A choice.** A setting picked because it scored best on the test folds. The decision leaks.
+- **1 · A feature.** A column built from the series itself that reaches past the origin.
+- **2 · A regressor.** An outside variable with values not known on the origin day.
+- **3 · A choice.** A setting picked because it scored best on the test folds: selection on the test window.
 
-> **From AE-201.** You audited target leakage in a tabular model. Here the test is one question: was it known on the origin day?
+> **One question for all three:** was it known on the origin day?
 
-#### [day4#feature-sees-the-future] A centred average contains the days being forecast
+#### [day4#feature-sees-the-future] Which days are inside this average?
 
-*Lab 4.1 · step 2*
+*A feature, as received*
 
 ```python
 # file: as received
-X["smooth"] = data.demand.rolling(7, center=True, min_periods=1).mean().reindex(dates)   # t-3 to t+3
+X["smooth"] = data.demand.rolling(7, center=True, min_periods=1).mean().reindex(dates)
 ```
+
+For day t, the days from t-3 to t+3: the day being forecast and three days after it.
 
 ```python
 # file: fix 1
@@ -95,7 +97,7 @@ X["smooth"] = data.demand.rolling(7).mean().shift(28).reindex(dates)       # end
 
 #### [day4#regressor-from-the-future] The measured temperature of the test days was never available
 
-*Lab 4.1 · step 3*
+*A regressor*
 
 ```python
 # file: fix 2
@@ -110,7 +112,7 @@ X["cdd"] = (temp - 22).clip(lower=0)
 
 #### [day4#selection-on-the-test-window] The best setting in every test fold is known only afterwards
 
-*Lab 4.1 · step 4*
+*A choice*
 
 | Training window, days | 2024 folds | 2025 folds |
 | --- | --- | --- |
@@ -125,7 +127,7 @@ X["cdd"] = (temp - 22).clip(lower=0)
 
 #### [day4#a-test-for-leaking-columns] Change the future, and see which columns change with it
 
-*Lab 4.1 · stretch*
+*Ten lines that catch a leak*
 
 - Build the features for one origin.
 - Replace every value after the origin and build them again.
@@ -141,7 +143,7 @@ X["cdd"] = (temp - 22).clip(lower=0)
 
 #### [day4#the-review-memo] The memo reports every fault with the score before and after
 
-*Lab 4.1 · step 5*
+*What the reviewer sends back*
 
 | State of the backtest | Scaled error | What changed |
 | --- | --- | --- |
@@ -193,16 +195,18 @@ Course map: Day 4 of 4, session 2 of 4
 
 #### [day4#twelve-new-feeders] Twelve feeders with eight weeks of history, and four weeks to forecast
 
-*The cold start*
+*New since September*
 
 Figure: One new feeder: 56 days up to the origin of 5 November 2025, then the 28 days to forecast (dashed).
 
 - **What is missing.** No last year: no floor and no annual season.
 - **What exists.** A level, weekday patterns, a region, a kind, and 388 older feeders.
 
+Forecasting with almost no history is a cold start.
+
 #### [day4#from-its-own-history] From its own eight weeks, a feeder can repeat or smooth
 
-*Lab 4.2 · step 2*
+*12 feeders, one fold*
 
 - **1.10** last week repeated four times
 - **0.95** ETS with a weekly season on 56 days
@@ -211,20 +215,20 @@ Figure: One new feeder: 56 days up to the origin of 5 November 2025, then the 28
 
 #### [day4#borrow-the-shape] Borrow the shape from similar feeders; keep your own level
 
-*Lab 4.2 · step 3*
+*What older feeders know*
 
 1. **1 · Similar** established feeders of the same region and kind
 2. **2 · Their shape** last year's next 28 days, divided by the recent level
 3. **3 · Median** one shape for the group
 4. **4 · Own level** multiply by the new feeder's last 28 days
 
-**0.92** pooled shape of similar feeders
+> **Pooling** lets a short series borrow from similar ones. The new feeder supplied one number, its level.
 
-> **The new feeder supplied one number,** its level. The season came from its neighbours.
+**0.92** pooled shape of similar feeders
 
 #### [day4#global-model-on-new-series] The global model needs nothing more than 28 days of a new feeder
 
-*Lab 4.2 · step 4*
+*Yesterday's model, a new feeder*
 
 - Trained on the 388 established feeders only.
 - For a new feeder `year_ago` is missing. The trees route missing values by themselves.
@@ -233,9 +237,9 @@ Figure: One new feeder: 56 days up to the origin of 5 November 2025, then the 28
 - **0.75** scaled error on the 12 new feeders
 - **60%** coverage of its 80% interval
 
-#### [day4#short-history-comparison] The methods that borrow from other series come first
+#### [day4#short-history-comparison] Five ways to forecast a new feeder: what does each one use?
 
-*Lab 4.2 · step 5 · 12 new feeders, one fold*
+*12 new feeders, one fold*
 
 | Method | Uses | Scaled error |
 | --- | --- | --- |
@@ -245,11 +249,13 @@ Figure: One new feeder: 56 days up to the origin of 5 November 2025, then the 28
 | Global boosted model | own 28 days, 388 feeders' patterns | 0.75 |
 | Pretrained, zero-shot | own 56 days, pretraining | your run |
 
+> **Borrowing comes first.** The two lowest errors learn from other feeders.
+
 > **Thin evidence.** 336 feeder-days in one fold: differences of a tenth can be noise.
 
 #### [day4#what-to-tell-the-planner] What the operations engineer is told about a forecast for a new feeder
 
-*Lab 4.2 · step 5*
+*One paragraph to operations*
 
 - **Say.** Which method; its error on the one fold there is; that no last-year benchmark exists; when it will be reviewed.
 - **Do not say.** "The model is 80% confident." Its 80% band held on 60% of days. Give the point forecast and past misses.
@@ -296,9 +302,9 @@ Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#why-averages-work] Methods that err in different directions cancel part of each other's error
 
-*Combining forecasts*
+*More than one method*
 
-- The error of an average is never above the average of the errors.
+- A forecast combination averages the forecasts of several methods. Its error is never above the average of their errors.
 - The gain is larger the less the methods' errors move together.
 - Three models from one family, fed the same inputs, cancel little.
 
@@ -306,9 +312,9 @@ Course map: Day 4 of 4, session 3 of 4
 
 > **The simple average has no settings**, so nothing can be tuned on the test window.
 
-#### [day4#average-of-three] Over the year the average beats two of the three, not the best one
+#### [day4#average-of-three] Where does the average land over the whole year?
 
-*Lab 4.3 · steps 1 and 2 · Region R01, 13 folds of 2025*
+*Region R01, 13 folds of 2025*
 
 | Method | Scaled error |
 | --- | --- |
@@ -322,39 +328,39 @@ Course map: Day 4 of 4, session 3 of 4
 
 #### [day4#choose-before-you-look] Choose the single method on early folds, then compare on late folds
 
-*Lab 4.3 · step 3*
+*A fair comparison*
 
 | Method | 6 early folds | 7 late folds |
 | --- | --- | --- |
 | Decompose, then ETS | 0.895 | 1.059 |
 | ARIMA with annual Fourier terms | 0.686 | 0.945 |
-| Regression: chosen on the early folds | 0.596 | 0.913 |
+| Regression: weather and calendar | 0.596 | 0.913 |
 | Average of the three | 0.652 | 0.914 |
 
-> **A tie.** On the late folds the average and the honestly chosen single method differ by 0.001.
+> **A tie.** On the late folds the average and the single method chosen in advance, the regression, differ by 0.001.
 
-#### [day4#average-the-quantiles] On the quantiles the average is the best row of the table
+#### [day4#average-the-quantiles] What does averaging do to the intervals?
 
-*Lab 4.3 · step 4*
+*All 13 folds, quantile by quantile*
 
-| Method, all 13 folds | Pinball | 80% covers | 95% covers |
+| Method | Pinball | 80% covers | 95% covers |
 | --- | --- | --- | --- |
 | Decompose, then ETS | 0.243 | 83.5% | 93.1% |
 | ARIMA with annual Fourier terms | 0.190 | 78.8% | 93.1% |
 | Regression: weather and calendar | 0.208 | 63.5% | 76.9% |
-| Average of the three, quantile by quantile | 0.184 | 81.6% | 94.0% |
+| Average of the three | 0.184 | 81.6% | 94.0% |
 
-> **Why.** The regression's centre is best and its intervals too narrow; the average keeps the centre and borrows width.
+> **Why it is the best row.** The regression's centre is best and its intervals too narrow; the average keeps the centre and borrows width.
 
 #### [day4#the-verdict-on-averaging] The verdict, with its numbers and its limits
 
-*Lab 4.3 · step 5*
+*One region, one year*
 
 - **Point forecast.** A tie on the late folds: 0.914 for the average, 0.913 for the method chosen in advance.
-- **Quantiles.** The average wins: pinball 0.184 against 0.190 for the best single method, with coverage near nominal.
+- **Quantiles.** The average beats the method chosen in advance: pinball 0.184 against 0.208 on all 13 folds. Its 80% interval covers 81.6% of days, not 63.5%.
 - **Cost.** Three pipelines to keep running in place of one: a scorecard row.
 
-> **Stretch.** Weights from early-fold errors score 0.906 against 0.914 for equal weights: inside the noise.
+> **Other weights.** Weights from early-fold errors score 0.906 against 0.914 for equal weights: inside the noise.
 
 #### [day4#check-best-in-hindsight] Is this comparison fair to the average?
 
@@ -396,16 +402,16 @@ Course map: Day 4 of 4, session 4 of 4
 
 #### [day4#the-fan-chart] The planner's picture: where demand is expected, and how sure we are
 
-*Lab 4.4 · step 1 · Region R01, 1 to 28 January 2026*
+*Region R01, 1 to 28 January 2026*
 
-Figure: Navy: the last eight weeks of 2025. Teal line: the median forecast. Dark band: 8 days in 10. Light band: 19 days in 20.
+Figure: Navy: the last eight weeks of 2025. Teal line: the median forecast. Dark band: 8 days in 10. Light band: 19 days in 20. A forecast drawn with its bands is a fan chart.
 
 #### [day4#bands-from-backtest-errors] The bands are the backtest's own errors, by week of the horizon
 
-*Lab 4.4 · step 1*
+*Where the bands come from*
 
 ```python
-# file: Lab 4.4 · step 1
+# file: Lab 4.4
 week = (np.arange(28) // 7) + 1
 for q in U.QS:      # 0.025, 0.1, 0.5, 0.9, 0.975
     out[f"q{q}"] = (point.yhat
@@ -421,7 +427,7 @@ for q in U.QS:      # 0.025, 0.1, 0.5, 0.9, 0.975
 
 #### [day4#coverage-in-plain-words] State what the bands did, in counts a planner can check
 
-*Lab 4.4 · step 2*
+*A sentence for the planner*
 
 - **Not this.** "The 80% prediction interval has an empirical coverage of 0.783 and the 95% interval of 0.945."
 - **This.** "In the 2025 backtest the dark band held on 78 of 100 days and the light band on 95 of 100."
@@ -430,7 +436,7 @@ for q in U.QS:      # 0.025, 0.1, 0.5, 0.9, 0.975
 
 #### [day4#the-forecast-note] A forecast note has six parts, and the planner reads the first three
 
-*Lab 4.4 · step 3*
+*The note beside the chart*
 
 - **1 · Decision.** What is forecast, for which days, for which decision.
 - **2 · Forecast.** The range of the median, and the quantile the reader acts on.
@@ -442,7 +448,7 @@ for q in U.QS:      # 0.025, 0.1, 0.5, 0.9, 0.975
 
 #### [day4#when-not-to-use-it] Say when the forecast should not be used
 
-*The part most notes leave out*
+*The part that is easy to leave out*
 
 - **Outside its scope:** not for one feeder, not for hours within the day, not beyond 28 days.
 - **When its assumptions break:** a declared heat wave or dust storm; a holiday date that moves.
@@ -454,7 +460,7 @@ for q in U.QS:      # 0.025, 0.1, 0.5, 0.9, 0.975
 
 #### [day4#capstone-brief] Your capstone: a dataset, a planner's request, three families, one note
 
-*Lab 4.4 · step 5 · the capstone starts here*
+*The capstone starts here*
 
 | Supplied dataset | What it holds |
 | --- | --- |
@@ -463,7 +469,7 @@ for q in U.QS:      # 0.025, 0.1, 0.5, 0.9, 0.975
 | A public dataset | allowed when its terms permit, and you state them |
 
 - A floor and three method families in one backtest.
-- A README with point and probabilistic accuracy.
+- A README with point accuracy and probabilistic accuracy: coverage and pinball loss.
 - A two-page planner's note with fan charts.
 - A public repository that runs from a clean copy.
 

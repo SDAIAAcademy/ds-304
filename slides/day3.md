@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.3.0"
+version: "2027.4.0"
 deck: "day3"
 day: 3
 language: "en"
@@ -27,7 +27,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 *Today*
 
-- **Session 1 · Many series and hierarchies**: Forecasts made level by level do not add up; reconciliation makes them coherent and often better
+- **Session 1 · Many series and hierarchies**: Forecasts made level by level do not add up; reconciliation makes them coherent
 - **Session 2 · Global boosted forecasters**: One boosted model trained across all feeders learns shared patterns from features known at the origin
 - **Session 3 · Pretrained zero-shot forecasters**: A pretrained forecaster needs no training on your data: measure it like any other baseline, and read its licence
 - **Session 4 · Choosing among families**: Accuracy is one column: choose a method family on accuracy, cost, licence and upkeep together
@@ -59,6 +59,8 @@ Course map: Day 3 of 4, session 1 of 4
 
 *The case grows*
 
+Series that add up level by level, here feeders to regions, form a hierarchy.
+
 - **400** feeders in 12 regions, daily since 2017
 - **388** established: three years of history or more
 - **12** new since September 2025: Day 4
@@ -72,14 +74,14 @@ Course map: Day 3 of 4, session 1 of 4
 - **Energy purchasing lead.** Buys energy by region: the regional total and its upper quantile.
 - **Network operations engineer.** Plans maintenance by feeder: each feeder's next four weeks.
 
-> **The problem.** If the feeders do not add up to the region, two departments plan on two futures.
+> **The problem.** Forecasts that add up across levels are coherent. If they do not, two departments plan on two futures.
 
-#### [day3#base-forecasts-disagree] Forecast each level with its best model, and the two disagree
+#### [day3#base-forecasts-disagree] Forecast each level with its own best model, then compare the totals
 
-*Lab 3.1 · steps 1 and 2 · Region R05, 37 feeders*
+*Region R05, 37 feeders*
 
 ```python
-# file: Lab 3.1 · step 1
+# file: Lab 3.1
 # 37 feeders: ETS with a weekly season, each
 feeders_fc = U.sf_many(
     AutoETS(season_length=7, model="ANA"),
@@ -88,32 +90,36 @@ feeders_fc = U.sf_many(
 region_fc = U.dynreg(rid, region_train, 28, origin)
 ```
 
+Base forecasts: each level by its own model, with nothing shared.
+
 - **3.0%** mean gap between the regional forecast and the sum of feeders, first fold
 - **2.4%** second fold
 
 #### [day3#bottom-up-top-down] Two simple ways to make them add up
 
-*Reconciliation*
+*When the totals differ*
+
+Adjusting base forecasts until they are coherent is reconciliation.
 
 - **Bottom-up.** Keep the feeder forecasts. The region is their sum. **Throws away** the regional model, with its temperature and calendar.
 - **Top-down.** Keep the regional forecast. Split it by each feeder's forecast share, day by day. **Throws away** each feeder model's level.
 
 ```python
-# file: Lab 3.1 · step 3
+# file: Lab 3.1
 share = feeders_fc.div(feeders_fc.sum(axis=1), axis=0)
 top_down = share.mul(region_fc, axis=0)
 ```
 
-#### [day3#least-squares-reconciliation] Least squares: move every forecast as little as possible
+#### [day3#least-squares-reconciliation] Move every forecast as little as possible
 
-*Use both levels*
+*A third way*
 
-- Find the coherent forecasts closest to the base forecasts, in squared distance.
+- Least-squares reconciliation finds the coherent forecasts closest to the base forecasts, in squared distance.
 - For one region with n feeders, every feeder takes an equal part of the gap.
 - With 37 feeders the total lands almost on the regional forecast.
 
 ```python
-# file: Lab 3.1 · step 4
+# file: Lab 3.1
 n = feeders_fc.shape[1]
 gap = region_fc - feeders_fc.sum(axis=1)
 least_sq = feeders_fc.add(gap / (n + 1), axis=0)
@@ -121,9 +127,9 @@ least_sq = feeders_fc.add(gap / (n + 1), axis=0)
 
 > **The weakness.** Feeders of 30 MWh and 175 MWh get the same correction.
 
-#### [day3#errors-at-both-levels] Reconciling made the feeder forecasts better, not only coherent
+#### [day3#errors-at-both-levels] Adding up is required. What does it do to the errors?
 
-*Lab 3.1 · step 5 · Region R05, two folds*
+*Region R05, two folds*
 
 | Forecasts | Scaled error, feeders | Scaled error, region | Coherent |
 | --- | --- | --- | --- |
@@ -134,9 +140,9 @@ least_sq = feeders_fc.add(gap / (n + 1), axis=0)
 
 > **Why.** The regional model knows the weather and the calendar; reconciliation passes that down to the feeders.
 
-#### [day3#reconciliation-twelve-regions] Top-down helps where the regional model is the better one
+#### [day3#reconciliation-twelve-regions] Does top-down help the feeders of every region?
 
-*Lab 3.1 · stretch · all 12 regions*
+*The same comparison, everywhere*
 
 | Region | Feeders, bottom-up | Feeders, top-down |
 | --- | --- | --- |
@@ -190,16 +196,16 @@ Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#local-and-global-models] A local model learns one series; a global model learns from all of them
 
-*One model for many series*
+*Two ways to use 400 series*
 
-- **Local: one model per feeder.** 388 fits. None can learn what Eid does from the feeder next door.
-- **Global: one model, all feeders.** One fit. An Eid seen on 388 feeders is thousands of examples.
+- **One model per feeder.** 388 fits. None can learn what Eid does from the feeder next door.
+- **One model, all feeders.** One fit. An Eid seen on 388 feeders is thousands of examples.
 
-> **From AE-201.** You know boosted trees and a feature pipeline. New here: one row per forecast to make, built from what is known at the origin.
+> **Recap.** A boosted model adds up many small decision trees, each correcting the ones before. Its inputs are called features.
 
 #### [day3#one-row-per-forecast] One row per feeder, origin and horizon day
 
-*Lab 3.2 · step 1*
+*What the model reads*
 
 | Column | What it holds | Known at the origin because |
 | --- | --- | --- |
@@ -213,36 +219,38 @@ Course map: Day 3 of 4, session 2 of 4
 
 #### [day3#scale-the-target] Divide each feeder by its own recent level, and the series look alike
 
-*Why the target is scaled*
+*Large and small feeders in one table*
 
 Figure: Three feeders of Region R05, MWh a day: means of 33, 78 and 175.
 
 Figure: The same three, each divided by its mean.
 
-#### [day3#split-by-target-date] Split by the date of the target, not by the origin
+#### [day3#split-by-target-date] Which rows may the model train on?
 
-*Lab 3.2 · step 1*
+*Before training*
 
 ```python
-# file: Lab 3.2 · step 1
-# leaks: a row with an earlier origin can
-# have a target day inside the test weeks
+# file: first try
+# every row made before the test starts
 frame[frame.origin < first_test_origin]
+```
 
+**5,432** of these rows have a target day inside the held-out weeks
+
+> **Recap.** Leakage: the model is given something it could not know at the time. Each of these rows hands it an answer from the test weeks.
+
+```python
+# file: Lab 3.2
 # honest: the target is known by then
 frame[frame.date <= first_test_origin]
 ```
 
-**5,432** rows with an earlier origin and a target inside the held-out weeks
-
-> **Each one** hands the model a label from the test period.
-
 #### [day3#one-boosted-model] One model, 300 trees, all 388 feeders
 
-*Lab 3.2 · steps 2 and 3*
+*388 feeders, two folds*
 
 ```python
-# file: Lab 3.2 · step 2
+# file: Lab 3.2
 params = {**U.LGB, "objective": "l1"}                 # absolute error: the measure we score
 model = lgb.train(params, lgb.Dataset(rows[U.FEATURES], rows.y), num_boost_round=300)
 forecast_mwh = model.predict(test[U.FEATURES]) * test.level
@@ -252,12 +260,12 @@ forecast_mwh = model.predict(test[U.FEATURES]) * test.level
 - **0.622** one boosted model: 0.730 and 0.515
 - **0.17** skill against the floor
 
-#### [day3#boosted-quantiles] A quantile is one more model, with the pinball loss as its objective
+#### [day3#boosted-quantiles] A quantile is one more model, trained on the pinball loss
 
-*Lab 3.2 · step 4*
+*From one number to a range*
 
 ```python
-# file: Lab 3.2 · step 4
+# file: Lab 3.2
 for tau in (0.1, 0.5, 0.9):
     q[tau] = train_model(rows,
         objective="quantile", alpha=tau)
@@ -271,9 +279,11 @@ for tau in (0.1, 0.5, 0.9):
 
 > **72 is not 80.** Too narrow, as on Day 2. The repair is the same: backtest errors.
 
-#### [day3#what-the-model-uses] Half of the model's gain comes from one feature
+#### [day3#what-the-model-uses] Which of the twelve features does the model lean on?
 
-*Lab 3.2 · step 5*
+*Look inside*
+
+Feature importance is the share of the model's improvement owed to each feature.
 
 | Item | Value |
 | --- | --- |
@@ -328,10 +338,10 @@ Course map: Day 3 of 4, session 3 of 4
 *A third family*
 
 1. **Pretraining** many real and synthetic series, done once by the publisher
-2. **Context** you pass the recent history of one series
-3. **Forecast** quantiles for the next days. No training on your data
+2. **Context** the recent history of one series, passed in by you
+3. **Forecast** quantiles for the next days
 
-> **Zero-shot:** the model was never trained on your series. It knows only the context you pass in.
+> **The names.** A pretrained forecaster arrives already trained. Used without any training on your data, it forecasts zero-shot.
 
 #### [day3#what-the-model-sees] The model in the lab sees one thing: the series' own past
 
@@ -340,46 +350,48 @@ Course map: Day 3 of 4, session 3 of 4
 - **It can use.** Level, trend and patterns inside the context: the week, and the year if the context holds one.
 - **It cannot know.** That Eid falls in the horizon, or a heat wave. No calendar and no weather are passed in.
 
-> **Predict before you run.** Where should a model like this do well against the floor, and where should it lose?
+> **Predict before you run.** The floor scores 0.753 on the feeders, the boosted model 0.622. Where will this one land?
 
 #### [day3#run-zero-shot] Three lines, no training, and a clock
 
-*Lab 3.3 · steps 1 and 2*
+*The call*
 
 ```python
-# file: Lab 3.3 · step 2
+# file: Lab 3.3
 contexts = [context_of(W, f, origin, 512) for f in W.columns]   # 388 arrays of history
 q, info = U.pretrained(contexts)        # shape: series x quantiles (0.1, 0.5, 0.9) x 28 days
 print(info["model"], info["seconds"])
 ```
 
-- **In Colab.** The weights (9 million parameters) load into the runtime and run on its processor.
+- **In Colab.** The model (9 million parameters) loads into the runtime and runs on its processor.
 - **Anywhere else.** A stand-in answers and says so. Its numbers are not a pretrained result.
 
 #### [day3#score-it-like-any-method] Score it like any other method: the same feeders, days and columns
 
-*Lab 3.3 · step 3*
+*388 feeders, two folds*
 
-| Method, 388 feeders, two folds | Scaled error | Pinball | 80% covers | Seconds |
+| Method | Scaled error | Pinball | 80% covers | Seconds |
 | --- | --- | --- | --- | --- |
 | Floor: same weekday last year | 0.753 | none | none | 0 |
 | One boosted model | 0.622 | 0.196 | 72.1% | 49 |
 | Pretrained, zero-shot | your run | your run | your run | your run |
 
-> **Fill the last row from your Colab run.** Which fold was harder, and what did the model not know?
+> **Fill the last row from your Colab run.** Compare the two folds before you compare the averages.
 
 #### [day3#context-length] The context is the model's only knowledge of your series
 
-*Lab 3.3 · stretch*
+*Two lengths, same folds*
 
 - **512 days.** Holds a full year, including last year's season.
 - **56 days.** Eight weeks: a weekly pattern and a short trend, no year.
 
 > **Measure the difference.** It predicts what happens to a feeder eight weeks old: Lab 4.2.
 
-#### [day3#read-the-model-card] The licence is on the model card, and it is not the same for every family
+#### [day3#read-the-model-card] Which of these may a company use in its operations?
 
-*Lab 3.3 · step 4 · model cards read on 15 November 2026*
+*Read on 15 November 2026*
+
+The model card is the publisher's page about a model: its size, its licence, its limits.
 
 | Family | Model | Parameters | Licence | Use by a company |
 | --- | --- | --- | --- | --- |
@@ -432,16 +444,18 @@ Course map: Day 3 of 4, session 4 of 4
 
 *Choosing among families*
 
+A scorecard has one row per method and puts costs beside scores.
+
 - **Accuracy.** Skill, pinball loss, coverage, on the same series and days.
 - **Run time.** Seconds per 1,000 forecasts.
-- **Upkeep.** Fits, a feature pipeline, a pinned model.
-- **Licence.** Of the software and the weights, with a date.
+- **Upkeep.** What must be kept working: fits, a feature table, a fixed model version.
+- **Licence.** Of the software and the model, with a date.
 
 > **The question.** Which family would you run weekly for a year, and what would change your mind?
 
-#### [day3#skill-against-the-floor] 388 fitted models can lose to a table lookup
+#### [day3#skill-against-the-floor] Which families beat the floor?
 
-*Lab 3.4 · steps 1 and 2 · 388 feeders, two folds*
+*388 feeders, two folds*
 
 | Family | Scaled error | By fold | Skill |
 | --- | --- | --- | --- |
@@ -451,25 +465,25 @@ Course map: Day 3 of 4, session 4 of 4
 | One boosted model, all feeders | 0.622 | 0.730, 0.515 | 0.17 |
 | Pretrained, zero-shot | your run | your run | your run |
 
-> **Read the folds.** Every method moves by 0.2 between folds: 0.04 is noise; 0.17, ahead in both, is not.
+> **Compare the leads in scaled error, fold by fold.** Decompose then ETS: 0.04 and 0.02. Boosted: 0.15 and 0.11. Scores move by 0.2 or more between folds, so two folds cannot confirm the small lead.
 
 #### [day3#run-time-upkeep-licence] The same five rows, by what they cost to run and to keep
 
-*Lab 3.4 · step 3*
+*The other columns*
 
 | Family | Seconds per 1,000 forecasts | What must be kept working | Licence |
 | --- | --- | --- | --- |
 | Floor | 0 | nothing to fit; one year of history | none needed |
 | ETS, weekly, per feeder | 181 | a fit per feeder at every run | Apache-2.0 |
 | Decompose then ETS | 1,884 | a slow fit per feeder; three years of history | Apache-2.0 |
-| One boosted model | 63 | a feature pipeline and one training job | MIT |
-| Pretrained, zero-shot | your run | a pinned model version and its runtime | Apache-2.0 |
+| One boosted model | 63 | a feature table and one training job | MIT |
+| Pretrained, zero-shot | your run | a fixed model version and its runtime | Apache-2.0 |
 
 > **Read the ratios.** The per-feeder decomposition costs 30 times the boosted model, for less skill.
 
 #### [day3#two-planners-two-weightings] Two readers weigh the same scorecard differently
 
-*Lab 3.4 · step 4*
+*Who is asking?*
 
 | Criterion, each scored 0 to 1 | Purchasing lead | Operations engineer |
 | --- | --- | --- |
@@ -481,9 +495,9 @@ Course map: Day 3 of 4, session 4 of 4
 
 > **Where the weights come from.** Purchasing buys on a quantile. Operations has 400 feeders and a small team.
 
-#### [day3#the-ranking-flips] The two weightings do not agree on the first place
+#### [day3#the-ranking-flips] Which family comes first for each reader?
 
-*Lab 3.4 · step 4 · four measured rows*
+*Four measured rows, two readers*
 
 | Family | Purchasing | Operations |
 | --- | --- | --- |
@@ -492,11 +506,11 @@ Course map: Day 3 of 4, session 4 of 4
 | Decompose then ETS, per feeder | 0.58 | 0.35 |
 | One boosted model, all feeders | **0.83** | 0.57 |
 
-> **Stretch.** Lower upkeep's weight for operations from 0.30 to 0.25 and the boosted model wins. Discuss such a choice; do not compute it.
+> **Change one weight.** Lower upkeep for operations from 0.30 to 0.25 and the boosted model wins. Discuss such a choice; do not compute it.
 
 #### [day3#write-the-choice] A scorecard does not decide: you do, and you write down why
 
-*Lab 3.4 · step 5*
+*After the numbers*
 
 - **The decision-log entry.**
   - **Chosen:** a row of the scorecard.
@@ -543,4 +557,4 @@ Fill a scorecard of accuracy, cost and licence for five method families from the
 
 *Next*
 
-A backtest that scores too well, with three faults. Twelve feeders with eight weeks of history. Whether an average beats the best method. The fan chart and note a planner reads.
+A backtest to review. Twelve feeders with eight weeks of history. Whether an average beats the best method. The chart and the note a planner reads.
