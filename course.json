@@ -3,7 +3,7 @@
   "engine": "1",
   "id": "ds-304",
   "code": "DS-304",
-  "version": "2027.4.1",
+  "version": "2027.5.0",
   "lang": "en",
   "title": {
     "en": "Forecasting and Time Series",
@@ -64,7 +64,7 @@
     "summary": "The distributor has 12 regions and 400 feeders. Its forecast desk owes the load planners a 28-day daily forecast per region for energy purchasing, with honest intervals. Participants work on nine years of synthetic daily demand with temperature and a Hijri and Gregorian calendar: Eid dips that move through the year, a level shift, an outage, twelve new feeders and a notebook with three seeded leaks. All data is synthetic and generated with a fixed seed."
   },
   "format": "intensive",
-  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task",
+  "format_note": "Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task",
   "hours": {
     "instruction": 6,
     "lab": 7,

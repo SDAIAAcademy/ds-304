@@ -9,7 +9,7 @@ Forecast daily demand with a backtest behind every number, and hand the planner 
 
 Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from a fictional electricity distributor with 12 regions and 400 feeders (the case organisation), they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.
 
-**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with guided pre-work and a tracked follow-up task
+**Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
 **Course page:** https://sdaiaacademy.github.io/ds-304/
 <!-- /academy:title -->
@@ -49,7 +49,8 @@ The people, by role: the load planning manager (the planner the forecast note is
 - **One instrument for every method.** A rolling-origin backtest: 13 origins 28 days apart over 2025 for the regions, two origins over the last eight weeks for the feeders, a 28-day horizon, a scaled error whose yardstick is the in-sample weekly seasonal-naive error, pinball loss and interval coverage at 80% and 95%.
 - **A floor first.** Day 1 sets the seasonal-naive benchmark floor. Every later method reports its distance to it.
 - **Every lab starts from a supplied reference state**: the data files and, in `labs/data/reference/`, the results earlier labs would have produced. No lab depends on a participant's earlier run, and every exercise has a safety net.
-- **Pre-work and follow-up.** Before Day 1: the Academy's air-passengers starter worked to a seasonal-naive benchmark. After the course: backtest one workplace or public forecast against that floor.
+- **Before Day 1.** Revise three things: what a 95% interval says (DS-201), how a model is trained and scored on separate data (AE-201), and how to resample and reshape time-indexed data in pandas. Run `labs/00_setup_check.ipynb` once. The practice questions on the course page are a self-check for each day, without marks.
+- **Follow-up.** After the course: backtest one workplace or public forecast against the seasonal-naive floor.
 - **AI policy.** AI off for writing the first backtest (Lab 1.4). In the other labs an assistant may explain output without writing the backtest. In the capstone any use of AI is allowed and defended live.
 - **Responsible use.** Meter-level demand can reveal how a household lives, so the labs use aggregated synthetic series and discuss when linked consumption is personal data. Every forecast note states its interval coverage and when not to use the forecast; licences of pretrained models are read from their model cards; public capstone data is used under its stated open-data terms.
 - **No model is called over an API and none is needed on a laptop.** Lab 3.3 runs a small open-weight pretrained forecaster inside a Colab runtime; where its package is absent, a labelled stand-in keeps the notebook running.

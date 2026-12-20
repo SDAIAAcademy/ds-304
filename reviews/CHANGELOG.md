@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.5.0 (2026-12-20)
+
+The course now promises only what it holds. Text only: no lab, data, outcome, checkpoint key or practice question changed.
+
+- Before Day 1: the README asked for pre-work on an air-passengers starter that is not in the course. A short revision list takes its place, with the setup check and the practice questions as a self-check without marks. The format line says so too.
+
 ## 2027.4.1 (2026-12-20)
 
 Corrections after every figure was checked against the labs. Slide ids, checkpoint keys, outcomes, lab data and lab results are unchanged.
