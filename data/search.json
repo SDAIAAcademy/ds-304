@@ -1,10 +1,10 @@
 {
   "v": 1,
-  "engine": "1.1.1",
+  "engine": "1.1.2",
   "build": {
-    "at": "2026-12-19T23:56:54Z",
-    "version": "2027.4.0",
-    "commit": "f1efeb6"
+    "at": "2026-12-20T09:38:45Z",
+    "version": "2027.4.1",
+    "commit": "1e3a010"
   },
   "lang": "en",
   "dir": "ltr",
@@ -222,7 +222,7 @@
       "n": 24,
       "session": 2,
       "title": "How would you find one odd day in nine years?",
-      "text": "Single days How would you find one odd day in nine years? A cool week can cut demand by a quarter. A drop alone proves nothing. Keep the days with no event that were not cooler than their neighbours. One day stands out twice as far as any other. -30.5% 14 March 2023, no holiday, no cold spell Do not delete it yet. Ask operations what happened that day.",
+      "text": "Single days How would you find one odd day in nine years? A cool week can cut demand by a quarter. A drop alone proves nothing. Keep the days with no event that were not cooler than their neighbours. Two neighbouring days stand out. The next largest drop is 16%. -30.5% 14 March 2023, no holiday, no cold spell Do not delete it yet. Ask operations what happened that day.",
       "href": "../slides/day1.html#drop-weather-does-not-explain"
     },
     {
@@ -357,7 +357,7 @@
       "n": 39,
       "session": 4,
       "title": "How do we test a 28-day forecast on the past?",
-      "text": "The instrument How do we test a 28-day forecast on the past? 3,3414,1865,0325,878origin 18 Jun 2025 One test, from 18 June 2025. Solid: what happened. Dashed coral: last week repeated. Teal: the same weekdays a year earlier. Nothing after the origin reaches the forecast. 13 origins, 28 days apart, test every day of 2025 once: a rolling-origin backtest. One origin and its 28 days are one fold. Each fold trains on the 1,096 days before its origin.",
+      "text": "The instrument How do we test a 28-day forecast on the past? 3,3414,1865,0325,878origin 18 Jun 2025 One test, from 18 June 2025. Solid: what happened. Dashed coral: last week repeated. Teal: the same weekdays a year earlier. Nothing after the origin reaches the forecast. 13 origins, 28 days apart, test the last 364 days of 2025: a rolling-origin backtest. One origin and its 28 days are one fold. Each fold trains on the 1,096 days before its origin.",
       "href": "../slides/day1.html#rolling-origins"
     },
     {
@@ -1104,7 +1104,7 @@
       "n": 31,
       "session": 3,
       "title": "What does this result allow you to say?",
-      "text": "Checkpoint What does this result allow you to say? A pretrained forecaster, zero-shot, has a skill of 0.10 on a fold of ordinary weeks and of -0.30 on a fold with a moving holiday. It was given 512 days of history and nothing else. Which conclusion is supported? Pretrained forecasters do not work on energy demand It lacks the calendar: a baseline for ordinary weeks, not for holidays Its skill is -0.10 on average, so it is slightly worse than the floor It needs a longer context to learn the holiday",
+      "text": "Checkpoint What does this result allow you to say? A pretrained forecaster, zero-shot, has a skill of 0.10 on a fold of ordinary weeks and of -0.30 on a fold with a moving holiday. It was given 512 days of history and nothing else. Which conclusion is best supported? Pretrained forecasters do not work on energy demand It lacks the calendar: a baseline for ordinary weeks, not for holidays Its skill is -0.10 on average, so expect it to lose to the floor in any week It needs a longer context to learn the holiday",
       "href": "../slides/day3.html#check-pretrained-baseline"
     },
     {
@@ -1239,7 +1239,7 @@
       "n": 3,
       "session": 0,
       "title": "What may be said about these two methods?",
-      "text": "Review · Day 3 What may be said about these two methods? On two held-out folds, P scores 0.64 (0.75 and 0.53 by fold) and Q scores 0.62 (0.73 and 0.51). P is a table lookup; Q needs a feature pipeline. What is the sound reading? Q is the more accurate method and should replace P The gap is small beside the spread between folds: prefer the simpler P Two folds are too few to say anything about either method Q, because a trained model will improve as data arrives",
+      "text": "Review · Day 3 What may be said about these two methods? On two held-out folds, P scores 0.64 (0.75 and 0.53 by fold) and Q scores 0.62 (0.73 and 0.51). P is a table lookup; Q needs a feature pipeline. What is the sound reading? Q is the more accurate method and should replace P The gap is small beside the spread between folds: prefer the simpler P Two folds carry no information, so pick either method Q, because a trained model will improve as data arrives",
       "href": "../slides/day4.html#review-day-3"
     },
     {

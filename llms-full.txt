@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.4.0"
+version: "2027.4.1"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -308,7 +308,7 @@ Figure: Region R01, February to July 2025. Light: Ramadan. Dark: the two Eids.
 
 - A cool week can cut demand by a quarter. A drop alone proves nothing.
 - Keep the days with no event that were **not cooler** than their neighbours.
-- One day stands out twice as far as any other.
+- Two neighbouring days stand out. The next largest drop is 16%.
 
 **-30.5%** 14 March 2023, no holiday, no cold spell
 
@@ -515,7 +515,7 @@ def seasonal_naive(train, h, m):
 Figure: One test, from 18 June 2025. Solid: what happened. Dashed coral: last week repeated. Teal: the same weekdays a year earlier.
 
 - Nothing after the origin reaches the forecast.
-- 13 origins, 28 days apart, test every day of 2025 once: a rolling-origin backtest.
+- 13 origins, 28 days apart, test the last 364 days of 2025: a rolling-origin backtest.
 - One origin and its 28 days are one fold.
 - Each fold trains on the 1,096 days before its origin.
 
@@ -1581,11 +1581,11 @@ The model card is the publisher's page about a model: its size, its licence, its
 
 *Checkpoint*
 
-**Question:** A pretrained forecaster, zero-shot, has a skill of 0.10 on a fold of ordinary weeks and of -0.30 on a fold with a moving holiday. It was given 512 days of history and nothing else. Which conclusion is supported?
+**Question:** A pretrained forecaster, zero-shot, has a skill of 0.10 on a fold of ordinary weeks and of -0.30 on a fold with a moving holiday. It was given 512 days of history and nothing else. Which conclusion is best supported?
 
 - A. Pretrained forecasters do not work on energy demand
 - B. It lacks the calendar: a baseline for ordinary weeks, not for holidays
-- C. Its skill is -0.10 on average, so it is slightly worse than the floor
+- C. Its skill is -0.10 on average, so expect it to lose to the floor in any week
 - D. It needs a longer context to learn the holiday
 
 #### [day3#lab-3-3] A pretrained forecaster, zero-shot
@@ -1763,7 +1763,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - A. Q is the more accurate method and should replace P
 - B. The gap is small beside the spread between folds: prefer the simpler P
-- C. Two folds are too few to say anything about either method
+- C. Two folds carry no information, so pick either method
 - D. Q, because a trained model will improve as data arrives
 
 ### Session 1: Leakage across time

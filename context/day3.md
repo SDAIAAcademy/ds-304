@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day3"
 day: 3
 language: "en"
@@ -406,11 +406,11 @@ The model card is the publisher's page about a model: its size, its licence, its
 
 *Checkpoint*
 
-**Question:** A pretrained forecaster, zero-shot, has a skill of 0.10 on a fold of ordinary weeks and of -0.30 on a fold with a moving holiday. It was given 512 days of history and nothing else. Which conclusion is supported?
+**Question:** A pretrained forecaster, zero-shot, has a skill of 0.10 on a fold of ordinary weeks and of -0.30 on a fold with a moving holiday. It was given 512 days of history and nothing else. Which conclusion is best supported?
 
 - A. Pretrained forecasters do not work on energy demand
 - B. It lacks the calendar: a baseline for ordinary weeks, not for holidays
-- C. Its skill is -0.10 on average, so it is slightly worse than the floor
+- C. Its skill is -0.10 on average, so expect it to lose to the floor in any week
 - D. It needs a longer context to learn the holiday
 
 #### [day3#lab-3-3] A pretrained forecaster, zero-shot

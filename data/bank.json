@@ -6,7 +6,7 @@
     "code": "DS-304",
     "title": "Forecasting and Time Series",
     "lang": "en",
-    "version": "2027.4.0"
+    "version": "2027.4.1"
   },
   "questions": [
     {
@@ -370,11 +370,11 @@
     {
       "id": "check-pretrained-baseline-q1",
       "type": "single",
-      "prompt": "A pretrained forecaster, zero-shot, has a skill of 0.10 on a fold of ordinary weeks and of -0.30 on a fold with a moving holiday. It was given 512 days of history and nothing else. Which conclusion is supported?",
+      "prompt": "A pretrained forecaster, zero-shot, has a skill of 0.10 on a fold of ordinary weeks and of -0.30 on a fold with a moving holiday. It was given 512 days of history and nothing else. Which conclusion is best supported?",
       "options": [
         "Pretrained forecasters do not work on energy demand",
         "It lacks the calendar: a baseline for ordinary weeks, not for holidays",
-        "Its skill is -0.10 on average, so it is slightly worse than the floor",
+        "Its skill is -0.10 on average, so expect it to lose to the floor in any week",
         "It needs a longer context to learn the holiday"
       ],
       "correct": [
@@ -384,7 +384,7 @@
       "misconceptions": [
         "Generalises from one family and one size: the result is about this model with this input",
         "",
-        "Averages away the finding: the mean hides that the loss sits in one kind of week",
+        "Averages away the finding: in the ordinary weeks it beat the floor",
         "Blames the amount of history: a moving holiday is at a different date in any context of past days"
       ],
       "lo": [
@@ -434,7 +434,7 @@
       "options": [
         "Q is the more accurate method and should replace P",
         "The gap is small beside the spread between folds: prefer the simpler P",
-        "Two folds are too few to say anything about either method",
+        "Two folds carry no information, so pick either method",
         "Q, because a trained model will improve as data arrives"
       ],
       "correct": [
@@ -444,7 +444,7 @@
       "misconceptions": [
         "Reads two hundredths as a result: the folds of one method differ by ten times as much",
         "",
-        "Dismisses two folds that agree: both methods can still be compared with the floor and with each other",
+        "Dismisses two folds that agree: they measure both methods, and upkeep still separates the two",
         "Assumes complexity earns trust: upkeep is a cost, and nothing here pays for it"
       ],
       "lo": [

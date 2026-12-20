@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day1"
 day: 1
 language: "en"
@@ -293,7 +293,7 @@ Figure: Region R01, February to July 2025. Light: Ramadan. Dark: the two Eids.
 
 - A cool week can cut demand by a quarter. A drop alone proves nothing.
 - Keep the days with no event that were **not cooler** than their neighbours.
-- One day stands out twice as far as any other.
+- Two neighbouring days stand out. The next largest drop is 16%.
 
 **-30.5%** 14 March 2023, no holiday, no cold spell
 
@@ -500,7 +500,7 @@ def seasonal_naive(train, h, m):
 Figure: One test, from 18 June 2025. Solid: what happened. Dashed coral: last week repeated. Teal: the same weekdays a year earlier.
 
 - Nothing after the origin reaches the forecast.
-- 13 origins, 28 days apart, test every day of 2025 once: a rolling-origin backtest.
+- 13 origins, 28 days apart, test the last 364 days of 2025: a rolling-origin backtest.
 - One origin and its 28 days are one fold.
 - Each fold trains on the 1,096 days before its origin.
 

@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.4.0"
+version: "2027.4.1"
 deck: "day4"
 day: 4
 language: "en"
@@ -40,7 +40,7 @@ Data Science Track · 4 teaching days + capstone day · 4 sessions · 4 labs · 
 
 - A. Q is the more accurate method and should replace P
 - B. The gap is small beside the spread between folds: prefer the simpler P
-- C. Two folds are too few to say anything about either method
+- C. Two folds carry no information, so pick either method
 - D. Q, because a trained model will improve as data arrives
 
 ### Session 1: Leakage across time
