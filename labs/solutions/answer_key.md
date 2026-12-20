@@ -13,8 +13,8 @@ divides by the in-sample error of "the same weekday last week".
 
 | Planted | Where | Found in |
 |---|---|---|
-| Eid dips that move about 11 days earlier each year | every region; Eid al-Fitr days fall 8% to 28% below the same weekdays around them | Labs 1.2, 1.3, 1.4, 2.3 |
-| A two-day outage | Region R01, 14 and 15 March 2023, about 30% below its neighbours | Lab 1.2 |
+| Eid dips that move about 11 days earlier each year | every region; in Region R01 the first day of Eid al-Fitr falls 8% to 28% below the same weekdays around it | Labs 1.2, 1.3, 1.4, 2.3 |
+| A two-day outage | Region R01, 14 and 15 March 2023, about 30% and 23% below the same weekdays around them | Lab 1.2 |
 | A level shift | Region R11 (R11), when six industrial feeders join: about +52% | Lab 1.3 |
 | Stale data | requests with a delay of 1 to 30 days | Lab 1.1 |
 | Intervals that are too narrow | the regression's own 80% interval covers 63.5% | Labs 2.4, 4.3 |

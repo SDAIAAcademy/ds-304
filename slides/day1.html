@@ -287,14 +287,14 @@ target_quantile(2.0, 0.5)   # 0.8</code></pre>
     <ul class="bullets small">
       <li>A cool week can cut demand by a quarter. A drop alone proves nothing.</li>
       <li class="frag" data-frag="a">Keep the days with no event that were <b>not cooler</b> than their neighbours.</li>
-      <li class="frag" data-frag="b">One day stands out twice as far as any other.</li>
+      <li class="frag" data-frag="b">Two neighbouring days stand out. The next largest drop is 16%.</li>
     </ul>
     <div class="stack">
       <div class="stat frag" data-frag="b"><div class="big">-30.5%</div><div class="lbl">14 March 2023, no holiday, no cold spell</div></div>
       <div class="callout warn small frag" data-frag="c"><b>Do not delete it yet.</b> Ask operations what happened that day.</div>
     </div>
   </div>
-  <aside class="notes"><p>Read the first line, then ask the heading: how do you separate an odd day from a cool one? Press 1: look for the drop the weather does not explain. Press 2: the day it finds. Ask: what do you do with it now? Press 3: ask before you delete. Lab 1.2 step 5. The operations engineer's answer: a sandstorm outage on 14 and 15 March 2023 took half the feeders of Region R01 down. Demand was not low, supply was: the meter measured what was delivered. The right treatment is a note and a flag, so that no model learns it as a pattern and no backtest is blamed for missing it. Deleting silently is the wrong habit.</p></aside>
+  <aside class="notes"><p>Read the first line, then ask the heading: how do you separate an odd day from a cool one? Press 1: look for the drop the weather does not explain. Press 2: the largest drop it finds; the next day, 15 March, was 23% below its neighbours. Ask: what do you do with it now? Press 3: ask before you delete. Lab 1.2 step 5. The operations engineer's answer: a sandstorm outage on 14 and 15 March 2023 took half the feeders of Region R01 down. Demand was not low, supply was: the meter measured what was delivered. The right treatment is a note and a flag, so that no model learns it as a pattern and no backtest is blamed for missing it. Deleting silently is the wrong habit.</p></aside>
 </section>
 
 <section class="slide" id="check-wrong-eid-days" data-lo="LO1">
@@ -486,7 +486,7 @@ def seasonal_naive(train, h, m):
     </div>
     <ul class="bullets small">
       <li class="frag" data-frag="b">Nothing after the origin reaches the forecast.</li>
-      <li class="frag" data-frag="c">13 origins, 28 days apart, test every day of 2025 once: a <dfn data-term="rolling origin">rolling-origin</dfn> backtest.</li>
+      <li class="frag" data-frag="c">13 origins, 28 days apart, test the last 364 days of 2025: a <dfn data-term="rolling origin">rolling-origin</dfn> backtest.</li>
       <li class="frag" data-frag="c">One origin and its 28 days are one <dfn>fold</dfn>.</li>
       <li class="frag" data-frag="d">Each fold trains on the 1,096 days before its origin.</li>
     </ul>

@@ -1,5 +1,16 @@
 # Changes
 
+## 2027.4.1 (2026-12-20)
+
+Corrections after every figure was checked against the labs. Slide ids, checkpoint keys, outcomes, lab data and lab results are unchanged.
+
+- Corrected: `drop-weather-does-not-explain` (day 1) says that two neighbouring days stand out, 14 and 15 March 2023, and that the next largest drop is 16%.
+- Corrected: `rolling-origins` (day 1) and the forecast note of Lab 4.4 say that the backtest covers the last 364 days of 2025, not every day.
+- Corrected: speaker notes on day 4. `a-score-too-good`: one new column, not two. `feature-sees-the-future`: the score rises by about 70%. `the-fan-chart` and `the-forecast-note`: the 0.8 quantile lies a little over halfway from the median to the upper edge of the dark band, and the width of the bands changes from week to week.
+- Corrected: Lab 1.3 no longer says that a weak annual season means a stronger weekly one. Lab 2.4 compares the regression with the ARIMA at both ends. Lab 4.2 names its printed 1.103 as last week repeated. Lab 4.4 describes the bands and the 0.8 quantile as above, and its example capstone choice names three method families besides the floor.
+- Corrected: the trainer's answer key gives the Eid al-Fitr dip of 8% to 28% for Region R01 only, and the outage as about 30% and 23% on its two days.
+- Reworded: one weak option each in `check-pretrained-baseline` (day 3) and `review-day-3` (day 4), so that only the key can be defended; the first now asks for the best supported conclusion.
+
 ## 2027.4.0 (2026-12-20)
 
 Revised to the pacing standard: one idea a slide, shown step by step, with the question asked before its answer. Slide ids, checkpoint keys, outcomes and measured figures are unchanged.

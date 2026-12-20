@@ -54,7 +54,7 @@ print(f"forecast for {DAYS[0].date()} to {DAYS[-1].date()}; point forecast from 
 # %% [markdown]
 # ## 1 · The fan chart (7')
 #
-# A fan chart shows the median and the bands, widening with the horizon. The bands come from the errors the
+# A fan chart shows the median and the bands around it. The bands come from the errors the
 # same model made in its backtest (Lab 2.4): for each week of the horizon, the quantiles of the scaled errors
 # of all 26 folds, added to the point forecast.
 #
@@ -103,8 +103,8 @@ fig.savefig(OUT_DIR / "d4_4_fan.png", dpi=150, bbox_inches="tight"); plt.show()
 fc.round(1).to_csv(OUT_DIR / "d4_4_forecast.csv", index=False)
 
 # %% [markdown]
-# **Look at.** The median line is the least important thing on the chart. The purchasing lead buys near the upper edge of
-# the dark band; the load planning manager reads how wide the fan is in week 4.
+# **Look at.** The median line is the least important thing on the chart. The purchasing lead buys above it, a little over
+# halfway to the upper edge of the dark band; the load planning manager reads how wide the fan is in week 4.
 
 # %% [markdown]
 # ## 2 · Coverage in plain words (4')
@@ -176,7 +176,7 @@ def planners_note(facts: dict, sentence: str) -> dict:
                      f"The upper edge of the dark band, under which demand is expected on 9 days in 10, reaches {facts['q90_peak']:,} MWh on the highest day, {facts['q90_peak_day']}."),
         "uncertainty": (f"The dark band is where demand is expected on 8 days in 10, the light band on 19 in 20. The dark band is about "
                         f"{facts['band80_week1']:,} MWh wide in the first week and {facts['band80_week4']:,} MWh in the fourth. {sentence}"),
-        "evidence": (f"Tested on every day of 2025, 28 days ahead: scaled error {facts['score']} against {facts['floor']} for repeating the same "
+        "evidence": (f"Tested on the last 364 days of 2025, 28 days ahead: scaled error {facts['score']} against {facts['floor']} for repeating the same "
                      f"weekday of last year, {facts['skill_percent']}% better."),
         "limits": ("Do not use it for a single feeder, for hours within the day, or beyond 28 days. It assumes ordinary weather around the "
                    "seasonal normal: in a declared heat wave or dust storm, ask for a rerun. It knows the announced calendar: if a holiday "
@@ -254,13 +254,13 @@ print(f"cooling_plants.csv: {plants.plant.nunique()} district-cooling plants, {p
 
 # %% [markdown]
 # ✏️ **Exercise** · Fill your choice: the dataset, the decision your forecast serves, the horizon in days,
-# and three method families (at least one statistical and one that learns across series or is pretrained).
+# and three method families besides the floor (at least one statistical and one that learns across series or is pretrained).
 
 # %%
 def capstone_choice() -> dict:
     # BEGIN SOLUTION
     return {"dataset": "ev_hubs.csv", "decision": "energy to reserve for each charging hub over the next 14 days",
-            "horizon_days": 14, "families": ["seasonal naive floor", "ETS per hub", "one boosted model across hubs"]}
+            "horizon_days": 14, "families": ["ETS per hub", "one boosted model across hubs", "pretrained forecaster, zero-shot"]}
     # END SOLUTION
 
 # %%

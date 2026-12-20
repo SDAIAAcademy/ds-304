@@ -149,8 +149,9 @@ print(table.sort_values("annual", ascending=False).to_string())
 U.check(table.loc["R03", "annual"] < table.loc["R01", "annual"], "the cool mountain region R03 has a weaker annual season than Region R01")
 
 # %% [markdown]
-# **Look at.** Where the annual strength is lower, a forecaster gains less from temperature and the weekly
-# pattern weighs more. One model setting will not suit all 12 regions.
+# **Look at.** Where the annual strength is lower, a forecaster gains less from temperature. The weekly
+# strength does not follow from it: in the full table, Region R10 is low on both. One model setting will not
+# suit all 12 regions.
 
 # %% [markdown]
 # ## 4 · What is in the remainder (5')

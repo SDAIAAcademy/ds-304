@@ -365,11 +365,11 @@ print(info["model"], info["seconds"])</code></pre>
   <div class="kicker">Checkpoint</div>
   <h2>What does this result allow you to say?</h2>
   <div class="quiz" data-type="single" data-lo="LO3">
-    <p class="lead">A pretrained forecaster, zero-shot, has a skill of 0.10 on a fold of ordinary weeks and of -0.30 on a fold with a moving holiday. It was given 512 days of history and nothing else. Which conclusion is supported?</p>
+    <p class="lead">A pretrained forecaster, zero-shot, has a skill of 0.10 on a fold of ordinary weeks and of -0.30 on a fold with a moving holiday. It was given 512 days of history and nothing else. Which conclusion is best supported?</p>
     <div class="opts">
       <div class="opt" data-why="Generalises from one family and one size: the result is about this model with this input">Pretrained forecasters do not work on energy demand</div>
       <div class="opt" data-ok>It lacks the calendar: a baseline for ordinary weeks, not for holidays</div>
-      <div class="opt" data-why="Averages away the finding: the mean hides that the loss sits in one kind of week">Its skill is -0.10 on average, so it is slightly worse than the floor</div>
+      <div class="opt" data-why="Averages away the finding: in the ordinary weeks it beat the floor">Its skill is -0.10 on average, so expect it to lose to the floor in any week</div>
       <div class="opt" data-why="Blames the amount of history: a moving holiday is at a different date in any context of past days">It needs a longer context to learn the holiday</div>
     </div>
     <div class="callout tip why"><b>Why.</b> A model that sees only past values cannot place a holiday that moves 11 days a year.</div>

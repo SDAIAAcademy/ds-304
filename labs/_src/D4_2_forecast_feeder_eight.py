@@ -234,7 +234,7 @@ try:
 except NotImplementedError:
     best = table[table.measured]["mase"].astype(float).idxmin()
 own = float(table.loc["last week repeated", "mase"])
-print(f"best measured method: {best} ({float(table.loc[best, 'mase']):.3f}); from own history alone: {own:.3f}")
+print(f"best measured method: {best} ({float(table.loc[best, 'mase']):.3f}); last week repeated: {own:.3f}")
 U.check(best not in ("last week repeated", "ETS, weekly, own history"), "a method that borrows from other series wins on short history")
 note = (f"Twelve new feeders, eight weeks of history. Forecast by: {best}. Scaled error {float(table.loc[best, 'mase']):.2f} on one fold of "
         f"28 days (336 feeder-days): one fold is thin evidence. No last-year benchmark exists for these feeders. "

@@ -142,8 +142,8 @@ print(pin.to_string())
 U.check(pin["mean"].idxmin() == "ARIMA + annual Fourier", "by pinball loss the ranking changes: the best point forecast is not the best quantile forecast")
 
 # %% [markdown]
-# **Look at.** Compare the columns at the two ends. The regression pays most at `q0.025` and `q0.975`: its
-# extreme quantiles sit too close to the middle.
+# **Look at.** Compare the columns at the two ends. The regression does worse than the ARIMA at both `q0.025`
+# and `q0.975`: its extreme quantiles sit too close to the middle.
 
 # %% [markdown]
 # ## 4 · Rebuild the intervals from earlier folds (8')
