@@ -77,6 +77,9 @@ A link to your public GitHub repository. It holds:
 | Uncertainty and communication | 25% | coverage measured and stated in counts; a note a planner can act on, with its limits |
 | Reproducibility | 10% | runs from a clean copy; numbers traceable to files; licences stated |
 
+This rubric is 75% of the course result and the live defence is 25%. Passing needs 70% overall and at least 60% on
+this rubric.
+
 ## The defence
 
 Eight minutes: the decision and the floor, what you built, what you measured, the note. Then four minutes of

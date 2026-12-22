@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:33:11Z",
-    "version": "2027.5.0",
-    "commit": "e88f29b"
+    "at": "2026-12-22T12:22:40Z",
+    "version": "2027.6.0",
+    "commit": "5889583"
   },
   "lang": "en",
   "dir": "ltr",
@@ -1608,7 +1608,7 @@
       "n": 3,
       "session": 0,
       "title": "The rubric",
-      "text": "How the work is scored The rubric Framing and floor 15% Methods 25% Backtest design 25% Uncertainty and communication 25% Reproducibility 10% Every claim is read against the floor. A score without the floor beside it, or an interval without its measured coverage, earns nothing.",
+      "text": "How the work is scored The rubric Framing and floor 15% Methods 25% Backtest design 25% Uncertainty and communication 25% Reproducibility 10% Every claim is read against the floor. A score without the floor beside it, or an interval without its measured coverage, earns nothing. How the course is assessed. This rubric is 75% of the mark and the live defence 25%. To pass: 70% overall and at least 60% on the rubric.",
       "href": "../slides/capstone.html#rubric"
     },
     {

@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.5.0"
+version: "2027.6.0"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-304/index.html"
@@ -216,4 +216,4 @@ A forecasting analysis on a supplied or public dataset with three method familie
 
 SDAIA Academy · Data Science Track · Forecasting and Time Series
 
-Course version 2027.5.0 · engine 1.1.2 · built 2026-12-20 · commit e88f29b
+Course version 2027.6.0 · engine 1.1.2 · built 2026-12-22 · commit 5889583

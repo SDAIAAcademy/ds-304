@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.5.0"
+version: "2027.6.0"
 scope: "course"
 language: "en"
 view: "trainee"
@@ -2271,6 +2271,8 @@ Data Science Track · 4 teaching days + capstone day · 8 min talk and demo · 4
 | Reproducibility | 10% |
 
 > **Every claim is read against the floor.** A score without the floor beside it, or an interval without its measured coverage, earns nothing.
+
+> **How the course is assessed.** This rubric is 75% of the mark and the live defence 25%. To pass: 70% overall and at least 60% on the rubric.
 
 #### [capstone#format] Eight minutes to present, four minutes of questions
 

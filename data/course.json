@@ -2,9 +2,9 @@
   "v": 1,
   "engine": "1.1.2",
   "build": {
-    "at": "2026-12-20T13:33:11Z",
-    "version": "2027.5.0",
-    "commit": "e88f29b"
+    "at": "2026-12-22T12:22:40Z",
+    "version": "2027.6.0",
+    "commit": "5889583"
   },
   "lang": "en",
   "dir": "ltr",
@@ -15,7 +15,7 @@
   "course": {
     "id": "ds-304",
     "code": "DS-304",
-    "version": "2027.5.0",
+    "version": "2027.6.0",
     "title": "Forecasting and Time Series",
     "tagline": "Forecast daily demand with a backtest behind every number, and hand the planner a fan chart they can act on",
     "description": "Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from a fictional electricity distributor with 12 regions and 400 feeders (the case organisation), they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.",
