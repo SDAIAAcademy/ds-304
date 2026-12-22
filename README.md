@@ -96,6 +96,8 @@ Two synthetic datasets are supplied in `labs/capstone/data/`: 36 electric-vehicl
 | Uncertainty and communication | 25 |
 | Reproducibility | 10 |
 
+**Assessment.** The capstone on the rubric above (75%) and the live defence (25%). Passing needs 70% overall and at least 60% on the capstone rubric. The practice questions are a self-check without marks.
+
 ## Prerequisites
 
 - DS-201 Statistical Inference by Simulation

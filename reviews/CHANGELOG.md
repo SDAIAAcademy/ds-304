@@ -1,5 +1,11 @@
 # Changes
 
+## 2027.6.0 (2026-12-22)
+
+The course now states its marks. Text only: no lab, data, outcome, checkpoint key or practice question changed.
+
+- The README, the capstone brief and the rubric slide say how the course is assessed: the capstone on its rubric counts for 75% and the live defence for 25%. Passing needs 70% overall and at least 60% on the capstone rubric.
+
 ## 2027.5.0 (2026-12-20)
 
 The course now promises only what it holds. Text only: no lab, data, outcome, checkpoint key or practice question changed.
