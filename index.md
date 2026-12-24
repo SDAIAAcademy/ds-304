@@ -1,7 +1,7 @@
 ---
 course: "Forecasting and Time Series"
 code: "DS-304"
-version: "2027.6.0"
+version: "2027.6.1"
 language: "en"
 view: "trainee"
 source: "https://sdaiaacademy.github.io/ds-304/index.html"
@@ -17,7 +17,7 @@ Forecast daily demand with a backtest behind every number, and hand the planner 
 
 Participants forecast with the discipline of a backtest. On synthetic daily electricity demand from a fictional electricity distributor with 12 regions and 400 feeders (the case organisation), they decompose series, set a seasonal-naive benchmark floor, fit exponential smoothing and ARIMA-family models with weather and Hijri holidays, train one boosted model across many series, reconcile feeder and regional forecasts and run pretrained zero-shot forecasters as baselines. Every method is scored by rolling-origin cross-validation with point and probabilistic measures and reaches the planner as a fan chart.
 
-**Who it is for:** Specialists. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
+**Who it is for:** Practitioners. Analysts and data scientists who have completed the level 200 set or can show equivalent work: an analysis or model they built, validated and can explain.
 
 **Format:** Intensive: 4 teaching days of four sessions and a capstone day, with a short revision list before Day 1 and a tracked follow-up task
 
@@ -216,4 +216,4 @@ A forecasting analysis on a supplied or public dataset with three method familie
 
 SDAIA Academy · Data Science Track · Forecasting and Time Series
 
-Course version 2027.6.0 · engine 1.1.2 · built 2026-12-22 · commit 5889583
+Course version 2027.6.1 · engine 1.1.2 · built 2026-12-24 · commit 6b5e4d9
